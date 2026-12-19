@@ -12,6 +12,8 @@
 Components and rules
 - New rule A11Y-059 (SHOULD, source: WAI-ARIA APG): action menus use the ARIA menu button · menu pattern (role="menu", arrow keys, Home/End, type-ahead, Esc returns focus to the button, Tab closes); lists of page links use a disclosure button and Tab. Partly checked by axe-core aria-required-children · aria-required-parent.
 - New spec dropdown-menu (action menu): trigger with aria-haspopup="menu", items with tabindex="-1", disabled items stay focusable (aria-disabled), destructive items last after a separator and confirmed by a dialog (STATE-003), no submenus.
+- New spec popover (non-modal panel for share · filter): built on the HTML `popover` attribute (auto), so opening, Esc, outside click, focus return and Tab order come from the browser with no script. role="group", focus stays on the trigger, positioned with CSS anchor positioning where supported (otherwise centered by the browser). Help content stays in contextual-help (A11Y-055).
+- The component browser check (`trials/check-components.mjs`) now also opens `popovertarget` popovers and checks the open state (axe-core, 320px, focus).
 
 Documentation (entries from here on are written in English)
 - English is now the default for human-facing docs: `README.md`, `docs/theming.md`, `docs/palette-generator.md`, `docs/adoption.md`. The Korean versions moved to `*.ko.md` alongside them, with language links at the top of each file. Rule texts (`rules/`, `conflicts/`, `components/`) stay in Korean for now.

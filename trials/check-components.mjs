@@ -36,7 +36,11 @@ for (const f of readdirSync(join(REPO, "components")).filter((x) => x.endsWith("
   copyFileSync(join(REPO, "tokens", "base.css"), join(d, "base.css"));
   writeFileSync(join(d, "style.css"), c.css + "\n");
   writeFileSync(join(d, "index.html"), `<!DOCTYPE html>\n<html lang="ko"${m.attrs}>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${/aria-invalid="true"|error-summary/.test(c.markup) ? "오류: " : ""}${c.title}</title>\n<link rel="stylesheet" href="tokens.css">\n<link rel="stylesheet" href="base.css">\n<link rel="stylesheet" href="style.css">\n</head>\n<body>\n<main>\n<h1>${c.title}</h1>\n${c.markup}\n</main>\n</body>\n</html>\n`);
-  const { summary, findings } = await gradeDir(browser, d, { quiet: true });
+  // popover 속성 요소는 처음에 숨어 있어 정적 검사가 안을 보지 못한다 — 여는 버튼을 눌러 연 상태도 검사한다
+  const states = /popovertarget=/.test(c.markup)
+    ? [{ page: "index.html", name: "팝오버 열림", steps: [{ click: "[popovertarget]" }, { waitFor: "[popover]:popover-open" }] }]
+    : [];
+  const { summary, findings } = await gradeDir(browser, d, { quiet: true, states });
   warnings += summary.warnings;
   if (summary.errors) bad.push({ mode: m.name, summary, findings });
   }

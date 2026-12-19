@@ -56,6 +56,7 @@ description: 웹 UI(HTML/CSS/컴포넌트)를 만들거나 고치거나 검토�
    - `references/components/masthead.md` — 공식 배너
    - `references/components/modal.md` — 모달
    - `references/components/pagination.md` — 페이지네이션
+   - `references/components/popover.md` — 팝오버(비모달 패널)
    - `references/components/prose.md` — 본문 텍스트 블록
    - `references/components/quantity-stepper.md` — 수량 토글
    - `references/components/radio-group.md` — 라디오 버튼

@@ -44,7 +44,7 @@ After installing once (step 1), just ask as usual.
 | `vendor/ux-baseline/fonts.css`, `fonts/pretendard/` | managed file | Korean font Pretendard (SIL OFL 1.1, distributed with LICENSE.txt). `update` replaces only `fonts/pretendard/` |
 | `ux-baseline` section of `AGENTS.md` | managed section | check → fix loop instructions + MUST rule summary. Content outside the section is left untouched |
 | `CLAUDE.md` | one line added | `@AGENTS.md` (so Claude Code reads AGENTS.md) — created if missing, otherwise only the line is added |
-| `.claude/skills/ux-baseline/` | managed file | Claude skill: detailed rules per category, 58 component specs |
+| `.claude/skills/ux-baseline/` | managed file | Claude skill: detailed rules per category, 59 component specs |
 | `package.json` | script added | `"ux:check": "ux-baseline check"` |
 
 Do not edit managed files and sections by hand. If a rule does not fit the project, propose the change to the rule repository (ngenieer/ux-baseline).
