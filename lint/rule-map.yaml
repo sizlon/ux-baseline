@@ -1,8 +1,8 @@
 # 자동 생성(lint/build-rule-map.mjs). 확정 룰 → 검사 규칙과 설정 반영 여부. 손으로 고치지 않는다.
 summary:
-  confirmed_rules: 486
-  checks: 214
-  configured: 159
+  confirmed_rules: 487
+  checks: 217
+  configured: 162
 unreferenced_config:
   stylelint: []
   html-validate: 55
@@ -498,6 +498,19 @@ rules:
         configured: true
       - tool: axe-core
         rule: aria-required-parent
+        configured: true
+  A11Y-060:
+    strength: SHOULD
+    feasibility: partial
+    checks:
+      - tool: axe-core
+        rule: aria-required-children
+        configured: true
+      - tool: axe-core
+        rule: aria-required-parent
+        configured: true
+      - tool: axe-core
+        rule: aria-valid-attr-value
         configured: true
   AI-001:
     strength: MUST

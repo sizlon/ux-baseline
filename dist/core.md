@@ -102,7 +102,7 @@ WCAG 2.2 성공기준을 그대로 따르는 룰은 'ID 제목 (SC 번호)'만 �
 
 ## 상세 파일
 
-확정 룰 486개 (MUST 68 / SHOULD 335 / MAY 83). 카테고리별 상세: `categories/<CAT>.md`.
+확정 룰 487개 (MUST 68 / SHOULD 336 / MAY 83). 카테고리별 상세: `categories/<CAT>.md`.
 - `categories/LAYOUT.md` — 레이아웃 (60개)
 - `categories/TYPO.md` — 타이포그래피 (32개)
 - `categories/COLOR.md` — 색상·대비 (21개)
@@ -111,7 +111,7 @@ WCAG 2.2 성공기준을 그대로 따르는 룰은 'ID 제목 (SC 번호)'만 �
 - `categories/NAV.md` — 내비게이션 (68개)
 - `categories/FORM.md` — 폼·입력 (76개)
 - `categories/STATE.md` — 피드백·상태 (로딩·에러·빈 화면) (43개)
-- `categories/A11Y.md` — 접근성 (58개)
+- `categories/A11Y.md` — 접근성 (59개)
 - `categories/RESP.md` — 반응형 (17개)
 - `categories/MOTION.md` — 모션 (12개)
 - `categories/COPY.md` — 문구·마이크로카피 (56개)

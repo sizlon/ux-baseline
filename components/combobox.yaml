@@ -275,10 +275,11 @@ rules:
 - FORM-029
 - FORM-080
 - A11Y-059
+- A11Y-060
 - SHAPE-004
 - STATE-001
 notes:
-- KRDS 에는 입력형 콤보박스 컴포넌트가 없다(셀렉트는 브라우저 기본 select). 역할·키보드는 APG Combobox 패턴과 'Editable Combobox With List Autocomplete' 예제를 따른다 — 이를 정리한 룰 A11Y-060 은 아직 2단계(정규화) 후보라 rules 목록에 넣지 않았다. 확정되면 넣는다.
+- KRDS 에는 입력형 콤보박스 컴포넌트가 없다(셀렉트는 브라우저 기본 select). 역할·키보드는 APG Combobox 패턴과 'Editable Combobox With List Autocomplete' 예제를 따른다 — 이를 정리한 룰이 A11Y-060 이다.
 - APG 예제는 목록에 없는 값도 받는다. 이 규격은 단일 선택·목록 값만 받는 쪽으로 정했다(자유 입력이 필요하면 text-field). 여러 개 선택은 다루지 않는다.
 - APG 예제는 마지막 옵션에서 아래 방향키를 누르면 첫 옵션으로 돈다. 패턴 문서는 '입력란으로 돌아가거나 아무것도 하지 않음'도 허용한다. 이 규격은 예제처럼 돈다.
 - 예시 markup 은 열림 상태다. 글자 입력·방향키·Enter·Esc·바깥 클릭 처리 스크립트는 프로젝트가 붙인다 — 위 keyboard 표가 기대 동작이다.

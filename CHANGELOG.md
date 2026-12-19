@@ -10,7 +10,7 @@
 
 ### Added
 - Component spec `combobox`: single choice from a long list (more than 20 options, FORM-037), filtered by typing. Follows the APG combobox pattern with list autocomplete (manual selection): DOM focus stays in the text box and `aria-activedescendant` points at the option. Only list values are accepted (no free text, no multi-select).
-- Candidate rule A11Y-060 (stage 2, normalized): roles, states and keys of an editable combobox with list autocomplete, from the APG Combobox pattern and its list autocomplete example. Not yet confirmed, so no component lists it in `rules` yet.
+- Rule A11Y-060 (confirmed, platformed; SHOULD): roles, states and keys of an editable combobox with list autocomplete, from the APG Combobox pattern and its list autocomplete example. Its axe-core checks (aria-required-children, aria-required-parent, aria-valid-attr-value) are configured, and the combobox spec lists it in `rules`.
 
 ## 0.3.0 — 2026-12-19
 Swappable themes. Token names are unchanged (tokens were only added), but the default look, the default font and some lint rules changed — read **Breaking** before upgrading. From this release on, entries are written in English.

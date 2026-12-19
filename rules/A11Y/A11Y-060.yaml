@@ -1,9 +1,9 @@
 id: A11Y-060
 category: A11Y
 title: 입력으로 거르는 콤보박스는 APG 목록 자동완성 패턴
-stage: normalized
+stage: platformed
 status:
-  value: candidate
+  value: confirmed
 type: rule
 strength: SHOULD
 statement: >-
@@ -102,7 +102,7 @@ examples:
 needs_verification: false
 verification_note: >-
   2026-12-19 원문 대조(WebFetch): APG Combobox Pattern 의 네 가지 자동완성 정의, 키보드 상호작용(Optional 표시 포함), 역할·속성 목록과 Editable Combobox
-  With List Autocomplete 예제(2025-08-12 갱신)의 키보드 표·속성 표 확인. 강도는 APG가 권고 문서라 SHOULD. 2단계(정규화) 후보 — 확정·플랫폼화는 사람 승인 뒤.
+  With List Autocomplete 예제(2025-08-12 갱신)의 키보드 표·속성 표 확인. 강도는 APG가 권고 문서라 SHOULD. 확정은 사용자 승인(2026-12-19). 충돌 관계 없음.
 korean_specific: false
 tags:
 - apg
