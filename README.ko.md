@@ -14,7 +14,7 @@
 > - **시험 범위가 좁다.** AI 적용 시험은 화면 7종, Claude 모델 2종(Opus·Sonnet)으로 했다.
 > - 이 체계는 KRDS·WCAG 의 공식 해석이 아니다. 법적 준수 판단은 원문과 전문가 검토로 한다.
 > - 라이선스: 코드(검사기·명령·스크립트)는 MIT, 룰·결정·규격·문서는 CC BY 4.0 — [LICENSE](LICENSE). 제3자 자료(KRDS 원본 토큰, WCAG 원문 추출본)는 각자의 조건을 따른다.
-> - 미리보기라 이슈·문의 응답이 늦을 수 있다.
+> - 미리보기라 이슈·문의 응답이 늦을 수 있다. 문의: dev@sizlon.io (버그·제안: [GitHub 이슈](https://github.com/sizlon/ux-baseline/issues)).
 > - 출처 자료의 이용 조건과 출처 표기: [NOTICE.md](NOTICE.md) (KRDS 공공누리 제1유형, WCAG W3C Document License). 이 프로젝트는 행정안전부·W3C 등과 관계없는 독립 프로젝트다.
 
 ## 다른 프로젝트에 도입하기

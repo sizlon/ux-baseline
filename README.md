@@ -15,7 +15,7 @@ The end products are not documents to read but **design tokens · component spec
 > - **Trials are narrow.** AI application trials covered 7 screen types and 2 Claude models (Opus, Sonnet).
 > - This system is not an official interpretation of KRDS or WCAG. Legal compliance is judged against the original texts and by expert review.
 > - License: code (checkers, commands, scripts) is MIT; rules, decisions, specs and docs are CC BY 4.0 — [LICENSE](LICENSE). Third-party material (KRDS source tokens, WCAG excerpts, the Pretendard font) follows its own terms.
-> - As a preview, responses to issues and questions may be slow.
+> - As a preview, responses to issues and questions may be slow. Contact: dev@sizlon.io (bugs and proposals: [GitHub issues](https://github.com/sizlon/ux-baseline/issues)).
 > - Terms of use and attribution for source material: [NOTICE.md](NOTICE.md) (KRDS: KOGL Type 1, WCAG: W3C Document License, Pretendard: SIL OFL 1.1). This is an independent project, not affiliated with the Ministry of the Interior and Safety, W3C or others.
 
 ## Adopting it in another project

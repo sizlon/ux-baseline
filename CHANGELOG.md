@@ -17,6 +17,7 @@ Components and rules
 
 Documentation (entries from here on are written in English)
 - The repository moved from `ngenieer/ux-baseline` to `sizlon/ux-baseline` (the old address redirects). Install commands, package metadata (`repository`, `homepage`, `bugs`), schema `$id`s and the release notes template now use the new address. Earlier entries below keep the address that was current at the time.
+- Copyright holder is now Sizlon (LICENSE: MIT and CC BY 4.0 sections, NOTICE.md); contact dev@sizlon.io (README, NOTICE, package.json `author`).
 - English is now the default for human-facing docs: `README.md`, `docs/theming.md`, `docs/palette-generator.md`, `docs/adoption.md`. The Korean versions moved to `*.ko.md` alongside them, with language links at the top of each file. Rule texts (`rules/`, `conflicts/`, `components/`) stay in Korean for now.
 - Theme picker `tools/theme-picker/index.html` (English, single HTML file): pick a primary color, compare the muted · default · vivid palettes on sample screens, and copy or download the theme file. Its generator is checked against the test vectors by `scripts/theme_picker.check.mjs` (run from `tests/test_palette_gen.py`).
 
