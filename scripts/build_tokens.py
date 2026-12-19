@@ -4,6 +4,7 @@
 입력
   tokens/vendor/krds/transformed_tokens.json   KRDS 원본 (Tokens Studio 형식, 1rem = 10px)
   tokens/system.tokens.json                    이 체계가 추가로 정의한 토큰 (DTCG, 1rem = 16px)
+  tokens/theme.overrides.json                  기본 테마 값 덮어쓰기 (KRDS 원본은 그대로 두고 값만 바꾼다)
 출력
   tokens/ux-baseline.tokens.json               통합 DTCG 토큰 (1rem = 16px로 환산)
   tokens/build/tokens.css                      CSS 변수 (:root, 고대비 테마, PC 반응형)
@@ -23,6 +24,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 KRDS = REPO / "tokens/vendor/krds/transformed_tokens.json"
 SYSTEM = REPO / "tokens/system.tokens.json"
+OVERRIDES = REPO / "tokens/theme.overrides.json"
 OUT_JSON = REPO / "tokens/ux-baseline.tokens.json"
 OUT_CSS = REPO / "tokens/build/tokens.css"
 PC_MIN_WIDTH = "1024px"  # KRDS: PC 모드 = large(1024px) 이상 (RESP-004)
@@ -119,7 +121,35 @@ def build() -> dict:
         if k in tokens:
             raise KeyError(f"system 토큰 그룹 {k} 가 KRDS 그룹과 겹친다")
         tokens[k] = v
+    apply_overrides(tokens)
     return tokens
+
+
+def apply_overrides(tokens: dict) -> None:
+    """tokens/theme.overrides.json: 이미 있는 토큰의 값만 바꾼다(이름·구조는 그대로). 없는 경로는 오류."""
+    ov = json.loads(OVERRIDES.read_text(encoding="utf-8"))
+    for dotted, spec in ov["overrides"].items():
+        node = tokens
+        for k in dotted.split("."):
+            if not isinstance(node, dict) or k not in node:
+                raise KeyError(f"덮어쓸 토큰 없음: {dotted}")
+            node = node[k]
+        if "$value" not in node:
+            raise KeyError(f"토큰이 아니라 그룹이다: {dotted}")
+        v = spec["$value"]
+        if isinstance(v, str) and REF.match(v):
+            ref = REF.match(v).group(1).split(".")
+            tgt = tokens
+            for k in ref:
+                if not isinstance(tgt, dict) or k not in tgt:
+                    raise KeyError(f"참조 대상 없음: {dotted} → {v}")
+                tgt = tgt[k]
+            node["$value"] = v
+        elif isinstance(v, str) and v.startswith("#"):
+            node["$value"] = hex_to_color(v)
+        else:
+            node["$value"] = v
+        node["$extensions"] = {"ux-baseline.source": spec["source"]}
 
 
 # ---------------- CSS ----------------
