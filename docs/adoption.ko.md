@@ -44,7 +44,7 @@ npx ux-baseline init
 | `vendor/ux-baseline/fonts.css`, `fonts/pretendard/` | 관리 파일 | 한국어 글꼴 Pretendard(SIL OFL 1.1, LICENSE.txt 함께 배포). `update` 는 `fonts/pretendard/` 만 바꾼다 |
 | `AGENTS.md` 의 `ux-baseline` 구역 | 관리 구역 | 검사→고침 루프 지침 + MUST 룰 요약. 구역 밖의 내용은 건드리지 않는다 |
 | `CLAUDE.md` | 한 줄 추가 | `@AGENTS.md` (Claude Code 가 AGENTS.md 를 읽게) — 없으면 만들고, 있으면 줄만 더한다 |
-| `.claude/skills/ux-baseline/` | 관리 파일 | Claude 스킬: 카테고리별 상세 룰, 컴포넌트 규격 57개 |
+| `.claude/skills/ux-baseline/` | 관리 파일 | Claude 스킬: 카테고리별 상세 룰, 컴포넌트 규격 58개 |
 | `package.json` | 스크립트 추가 | `"ux:check": "ux-baseline check"` |
 
 관리 파일·구역은 손으로 고치지 않는다. 룰이 프로젝트에 맞지 않으면 룰 저장소(ngenieer/ux-baseline)에 고칠 내용을 올린다.

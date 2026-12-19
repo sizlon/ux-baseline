@@ -9,6 +9,10 @@
 ## 0.3.0 — 미배포 (feat/theming)
 테마 교체 구조. 토큰 이름은 그대로다. 컴포넌트 CSS 일부가 바뀌어(아래) 기존 프로젝트의 `check` 에 새 경고가 날 수 있다.
 
+Components and rules
+- New rule A11Y-059 (SHOULD, source: WAI-ARIA APG): action menus use the ARIA menu button · menu pattern (role="menu", arrow keys, Home/End, type-ahead, Esc returns focus to the button, Tab closes); lists of page links use a disclosure button and Tab. Partly checked by axe-core aria-required-children · aria-required-parent.
+- New spec dropdown-menu (action menu): trigger with aria-haspopup="menu", items with tabindex="-1", disabled items stay focusable (aria-disabled), destructive items last after a separator and confirmed by a dialog (STATE-003), no submenus.
+
 Documentation (entries from here on are written in English)
 - English is now the default for human-facing docs: `README.md`, `docs/theming.md`, `docs/palette-generator.md`, `docs/adoption.md`. The Korean versions moved to `*.ko.md` alongside them, with language links at the top of each file. Rule texts (`rules/`, `conflicts/`, `components/`) stay in Korean for now.
 - Theme picker `tools/theme-picker/index.html` (English, single HTML file): pick a primary color, compare the muted · default · vivid palettes on sample screens, and copy or download the theme file. Its generator is checked against the test vectors by `scripts/theme_picker.check.mjs` (run from `tests/test_palette_gen.py`).

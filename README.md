@@ -5,7 +5,7 @@
 A repository that collects UI/UX rules applicable to any web project and turns them into a single system in which the rules do not conflict.
 The end products are not documents to read but **design tokens · component specs · automated checks (lint) · a package for AI agents**.
 
-> **Status: 0.x preview.** 485 confirmed rules (68 MUST), 71 conflict decisions, 57 component specs, 157 of 212 automated checks configured.
+> **Status: 0.x preview.** 486 confirmed rules (68 MUST), 71 conflict decisions, 58 component specs, 159 of 214 automated checks configured.
 >
 > Limitations — know these before you use it
 > - **Rule texts are currently in Korean; translation is in progress.** The rules (`rules/`), conflict decisions (`conflicts/`) and component specs (`components/`) are written in Korean because they are based on Korean public standards (KRDS, KWCAG 2.2) as well as WCAG 2.2. Human-facing docs (this README and `docs/`) are in English with Korean versions alongside (`*.ko.md`).

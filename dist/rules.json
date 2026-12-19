@@ -575,6 +575,12 @@
   "title": "음성지원 요약 낭독·중복 금지",
   "statement": "음성지원은 영역의 텍스트 전체를 그대로 읽지 않고 사용자에게 필요한 정보를 요약해 읽으며, 스크린 리더가 읽는 내용과 같은 내용을 중복해서 제공하지 않는다."
  },
+ "A11Y-059": {
+  "category": "A11Y",
+  "strength": "SHOULD",
+  "title": "동작 메뉴는 ARIA 메뉴 패턴, 이동 링크 목록은 디스클로저",
+  "statement": "버튼으로 여는 목록의 항목이 그 화면에서 실행하는 동작(편집·복사·삭제·내보내기 등)이면 ARIA 메뉴 버튼·메뉴 패턴으로 만들고(여는 버튼에 aria-haspopup=\"menu\"와 aria-expanded, 목록에 role=\"menu\", 항목에 role=\"menuitem\"·menuitemcheckbox·menuitemradio, 위·아래 방향키로 항목 이동, Home·End로 처음·마지막 항목, Esc로 닫고 여는 버튼으로 초점, Tab으로 메뉴를 닫고 다음 요소로 이동), 항목이 다른 페이지로 가는 링크이면 role=\"menu\"를 쓰지 않고 aria-expanded 디스클로저 버튼과 링크 목록으로 만들어 Tab으로 이동하게 한다."
+ },
  "AI-005": {
   "category": "AI",
   "strength": "SHOULD",

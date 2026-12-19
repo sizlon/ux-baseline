@@ -39,6 +39,7 @@ description: 웹 UI(HTML/CSS/컴포넌트)를 만들거나 고치거나 검토�
    - `references/components/data-table.md` — 표
    - `references/components/date-input.md` — 날짜 입력 필드
    - `references/components/disclosure.md` — 디스클로저
+   - `references/components/dropdown-menu.md` — 드롭다운 메뉴(동작 메뉴)
    - `references/components/error-summary.md` — 오류 요약
    - `references/components/feedback.md` — 사용자 피드백(만족도 평가)
    - `references/components/file-upload.md` — 파일 업로드
