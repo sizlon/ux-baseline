@@ -7,7 +7,7 @@ ux-baseline 의 확정 룰을 다른 웹프로젝트에 적용하는 방법. 사
 ## 1. 설치
 
 ```sh
-npm i -D github:ngenieer/ux-baseline#v0.2.1
+npm i -D github:sizlon/ux-baseline#v0.2.1
 npx playwright-core install chromium     # 브라우저 검사용. 이미 있는 Chromium 을 쓰려면 CHROMIUM_PATH 환경 변수
 npx ux-baseline init
 ```
@@ -47,7 +47,7 @@ npx ux-baseline init
 | `.claude/skills/ux-baseline/` | 관리 파일 | Claude 스킬: 카테고리별 상세 룰, 컴포넌트 규격 59개 |
 | `package.json` | 스크립트 추가 | `"ux:check": "ux-baseline check"` |
 
-관리 파일·구역은 손으로 고치지 않는다. 룰이 프로젝트에 맞지 않으면 룰 저장소(ngenieer/ux-baseline)에 고칠 내용을 올린다.
+관리 파일·구역은 손으로 고치지 않는다. 룰이 프로젝트에 맞지 않으면 룰 저장소(sizlon/ux-baseline)에 고칠 내용을 올린다.
 
 페이지는 (`fonts.css` →) `tokens.css` → `base.css` → 프로젝트 CSS 순서로 불러온다. `fonts.css` 를 빼면 시스템 글꼴로 보인다. 언어는 `<html lang>`, 글 방향은 `<html dir>` 로 정한다. 브랜드 색·글꼴을 바꾸려면 [theming.ko.md](theming.ko.md). 번들러를 쓰면 `@import "ux-baseline/tokens.css";` 처럼 패키지에서 바로 가져와도 된다(그때는 `cssDir` 사본을 쓰지 않아도 된다).
 
@@ -96,7 +96,7 @@ AGENTS.md 지침이 AI 에이전트에게 상태를 더할 때 states 도 더하
 ## 4. `update`
 
 ```sh
-npm i -D github:ngenieer/ux-baseline#v<새 버전>
+npm i -D github:sizlon/ux-baseline#v<새 버전>
 npx ux-baseline update
 npx ux-baseline check
 ```

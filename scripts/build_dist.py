@@ -64,7 +64,7 @@ def rule_decisions(r: dict) -> list[str]:
 
 CORE_HEAD = """# UI/UX 기준 — 핵심 요약 (ux-baseline)
 
-이 파일은 ngenieer/ux-baseline 에서 자동 생성된다. 고치려면 룰 저장소를 고친다.
+이 파일은 sizlon/ux-baseline 에서 자동 생성된다. 고치려면 룰 저장소를 고친다.
 웹 UI를 만들거나 고칠 때 아래 MUST 룰을 지킨다. SHOULD·MAY와 상세 측정 기준·예시는 카테고리별 상세 파일을 읽는다.
 
 ## 작업 방식

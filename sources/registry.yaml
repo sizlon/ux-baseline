@@ -819,7 +819,7 @@ sources:
     title: ux-baseline 프로젝트 지침 (claude.ai 프로젝트 "웹프로젝트 를 위한 UI/UX")
     type: guide
     publisher: ngenieer
-    url: https://github.com/ngenieer/ux-baseline/blob/main/docs/charter.md
+    url: https://github.com/sizlon/ux-baseline/blob/main/docs/charter.md
     verified: true
     accessed: '2026-10-18'
     note: 이 체계의 운영 지침 원문(docs/charter.md 에 사본). '디자인 토큰' 절 — 색·간격·타이포·반경·그림자·모션 값은 DTCG 토큰으로만 정의하고 "토큰에 없는 값을 직접 쓰지 말 것"을 MUST 룰로 둔다. 외부 근거가 아니라 체계 내부 결정의 근거로만 인용한다.
@@ -827,7 +827,7 @@ sources:
     title: ux-baseline 체계 선택 결정 기록 (conflicts/CF-###.yaml)
     type: preference
     publisher: ngenieer
-    url: https://github.com/ngenieer/ux-baseline/tree/main/conflicts
+    url: https://github.com/sizlon/ux-baseline/tree/main/conflicts
     verified: true
     accessed: '2026-10-18'
     note: 1차 출처 없이 이 체계가 정한 선택을 결정 기록(CF)으로 남긴 것. 원문은 저장소의 conflicts/ 파일이라 verified true. 인용할 때 locator 에 CF ID를 쓰고, 룰의 decisions 에 같은 CF가 있어야 한다(검증기 검사). 근거 강도는 선호(우선순위 4)이므로 이 출처만으로 MUST가 될 수 없다.

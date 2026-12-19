@@ -254,7 +254,7 @@ def build(content: dict, css_text: str, fonts_text: str | None, modes: list[str]
         "version": content["version"],
         "meta": {
             "source": "local",
-            "repo": "ngenieer/ux-baseline",
+            "repo": "sizlon/ux-baseline",
             "ref": ref if ref is not None else git_ref(),
             "version": pkg["version"],
             "paths": {

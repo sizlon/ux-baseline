@@ -7,7 +7,7 @@ How to apply ux-baseline's confirmed rules to another web project. It assumes th
 ## 1. Install
 
 ```sh
-npm i -D github:ngenieer/ux-baseline#v0.2.1
+npm i -D github:sizlon/ux-baseline#v0.2.1
 npx playwright-core install chromium     # for browser checks. To use an existing Chromium, set CHROMIUM_PATH
 npx ux-baseline init
 ```
@@ -47,7 +47,7 @@ After installing once (step 1), just ask as usual.
 | `.claude/skills/ux-baseline/` | managed file | Claude skill: detailed rules per category, 59 component specs |
 | `package.json` | script added | `"ux:check": "ux-baseline check"` |
 
-Do not edit managed files and sections by hand. If a rule does not fit the project, propose the change to the rule repository (ngenieer/ux-baseline).
+Do not edit managed files and sections by hand. If a rule does not fit the project, propose the change to the rule repository (sizlon/ux-baseline).
 
 Load (`fonts.css` →) `tokens.css` → `base.css` → project CSS, in that order. Without `fonts.css` the page uses system fonts. The language is set by `<html lang>` and the writing direction by `<html dir>`. To change brand colors and fonts, see [theming.md](theming.md). With a bundler you can import straight from the package, e.g. `@import "ux-baseline/tokens.css";` (then the `cssDir` copy is not needed).
 
@@ -96,7 +96,7 @@ The AGENTS.md instructions tell AI agents to add to `states` whenever they add a
 ## 4. `update`
 
 ```sh
-npm i -D github:ngenieer/ux-baseline#v<new version>
+npm i -D github:sizlon/ux-baseline#v<new version>
 npx ux-baseline update
 npx ux-baseline check
 ```

@@ -5,7 +5,9 @@
   "type": "module",
   "license": "(MIT AND CC-BY-4.0)",
   "private": true,
-  "repository": "github:ngenieer/ux-baseline",
+  "repository": "github:sizlon/ux-baseline",
+  "homepage": "https://github.com/sizlon/ux-baseline#readme",
+  "bugs": "https://github.com/sizlon/ux-baseline/issues",
   "engines": { "node": ">=22" },
   "bin": { "ux-baseline": "kit/cli.mjs" },
   "exports": {

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ngenieer/ux-baseline/schema/component.schema.json",
+  "$id": "https://github.com/sizlon/ux-baseline/schema/component.schema.json",
   "title": "ux-baseline 컴포넌트 규격",
   "description": "확정 룰을 한 컴포넌트에 모아 표준 마크업·CSS·상태·키보드로 옮긴 것. 마크업과 CSS 는 lint/ 검사기로 검증한다.",
   "type": "object",
