@@ -25,6 +25,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import contrast_gate as gate  # noqa: E402
+
 REPO = Path(__file__).resolve().parent.parent
 KRDS = REPO / "tokens/vendor/krds/transformed_tokens.json"
 SYSTEM = REPO / "tokens/system.tokens.json"
@@ -110,7 +113,8 @@ def set_in(d: dict, path: tuple, value: dict) -> None:
     d[path[-1]] = value
 
 
-def build(theme: str | Path = DEFAULT_THEME) -> dict:
+def build(theme: str | Path = DEFAULT_THEME, fixes: list | None = None) -> dict:
+    """fixes 에 리스트를 주면 대비 자동 보정 내역을 담는다. 보정 뒤에도 남는 미달은 ContrastError."""
     krds = json.loads(KRDS.read_text(encoding="utf-8"))
     items = list(krds_walk(krds))
     pathmap = {p: map_path(p) for p, _ in items}
@@ -140,7 +144,133 @@ def build(theme: str | Path = DEFAULT_THEME) -> dict:
         tokens[k] = v
     apply_overrides(tokens, json.loads(BASE_FIXES.read_text(encoding="utf-8"))["overrides"])
     apply_overrides(tokens, load_theme(theme)["overrides"])
+    log = autofix_contrast(tokens)
+    if fixes is not None:
+        fixes.extend(log)
     return tokens
+
+
+# ---------------- 대비 게이트·자동 보정 ----------------
+class ContrastError(Exception):
+    pass
+
+
+def mode_values(tokens: dict) -> dict:
+    """{모드 key: {CSS 변수 이름(-- 없이): 값}} — 그 모드에서 실제로 쓰이는 값(:root + 모드 블록)."""
+    flat = list(flatten(tokens))
+    by_path = {".".join(p): p for p, _, _ in flat}
+    root: dict = {}
+    per: dict = {m["key"]: {} for m in MODES if m["selector"]}
+    for p, t, v in flat:
+        if p[0] == "responsive" and p[1] == "pc":
+            continue
+        val = css_value(t, v, lambda r: by_path[r])
+        name = var_name(p)[2:]
+        (per[p[1]] if p[0] == "theme" and p[1] in per else root)[name] = val
+    return {m["key"]: {**root, **per.get(m["key"], {})} for m in MODES}
+
+
+def _node(tokens: dict, path: tuple):
+    n = tokens
+    for k in path:
+        n = n[k]
+    return n
+
+
+def _step_of(v) -> tuple | None:
+    m = REF.match(v) if isinstance(v, str) else None
+    parts = m.group(1).split(".") if m else []
+    return (parts[2], parts[3]) if len(parts) == 4 and parts[0] == "palette" else None
+
+
+def _keep_state_order(tokens: dict, key: str, sem: dict, before: dict, pairs: dict, cfg: dict, log: list) -> None:
+    """X·X-hover·X-pressed 가 보정으로 같은 단계에 모이면, 원래 방향(진해지는 쪽)으로 한 단계씩 벌린다(COLOR-007)."""
+    for base in [n for n in sem if f"{n}-hover" in sem and f"{n}-pressed" in sem]:
+        names = [base, f"{base}-hover", f"{base}-pressed"]
+        orig = [_step_of(before[n]) for n in names]
+        now = [_step_of(_node(tokens, sem[n])["$value"]) for n in names]
+        if None in orig or None in now or len({f for f, _ in orig + now}) != 1:
+            continue
+        fam = orig[0][0]
+        steps = sorted((k for k in _node(tokens, ("palette", key, fam)) if not k.startswith("$")), key=float)
+        oi = [steps.index(s_) for _, s_ in orig]
+        ni = [steps.index(s_) for _, s_ in now]
+        direction = 1 if oi[1] > oi[0] else -1 if oi[1] < oi[0] else 0
+        if not direction or all((ni[i + 1] - ni[i]) * direction > 0 for i in range(2)):
+            continue
+        for i in (1, 2):
+            if (ni[i] - ni[i - 1]) * direction > 0:
+                continue
+            node = _node(tokens, sem[names[i]])
+            old = node["$value"]
+            j = ni[i - 1] + direction
+            while 0 <= j < len(steps):
+                node["$value"] = "{palette.%s.%s.%s}" % (key, fam, steps[j])
+                if not gate.failures(gate.evaluate({key: mode_values(tokens)[key]}, pairs, cfg, only={names[i]})):
+                    break
+                j += direction
+            else:
+                node["$value"] = old
+                raise ContrastError(f"상태 단계를 벌릴 수 없다(palette.{key}.{fam} 끝에 닿음): {names[i]} — 기본색을 덜 극단적인 단계로 정할 것")
+            ni[i] = j
+            node.setdefault("$extensions", {})["ux-baseline.contrast-fix"] = f"{old} → {node['$value']}"
+            log.append({"mode": key, "token": names[i], "from": old, "to": node["$value"],
+                        "because": f"상태 순서 유지(COLOR-007): {names[i - 1]} 과 같은 단계가 됐다"})
+
+
+def autofix_contrast(tokens: dict, cfg: dict | None = None, pairs: dict | None = None) -> list[dict]:
+    """테마가 바꿀 수 있는 모드에서 미달 짝을 같은 팔레트 계열의 가장 가까운 통과 단계로 다시 잇는다.
+    채움 위 글자(반전·static·on-)는 글자 대신 바탕(채움)을 옮긴다. 공통 모드(선명한 화면)는 보정하지 않는다.
+    보정 뒤에도 남은 미달(예외 목록 밖)은 ContrastError."""
+    cfg = cfg or gate.load_config()
+    values = mode_values(tokens)
+    pairs = pairs if pairs is not None else gate.collect_pairs(cfg, tokens=set(values[MODES[0]["key"]]))
+    log: list[dict] = []
+    for m in MODES:
+        if not m["themable"]:
+            continue
+        key = m["key"]
+        sem = {var_name(p)[2:]: p for p, _, _ in flatten(tokens) if p[:2] == ("theme", key)}
+        before = {n: _node(tokens, p)["$value"] for n, p in sem.items()}
+        for _round in range(30):
+            bad = gate.failures(gate.evaluate({key: mode_values(tokens)[key]}, pairs, cfg))
+            if not bad:
+                break
+            r = bad[0]
+            target = r.pair.bg if gate.ON_FILL.search(r.pair.fg) else r.pair.fg
+            path = sem.get(target)
+            ref = REF.match(_node(tokens, path)["$value"]) if path and isinstance(_node(tokens, path)["$value"], str) else None
+            pal = ref.group(1).split(".") if ref else []
+            if not (len(pal) == 4 and pal[0] == "palette" and pal[1] == key):
+                raise ContrastError("자동 보정 불가(팔레트 단계에 바로 연결된 토큰이 아니다): " + gate.describe(r))
+            fam = _node(tokens, ("palette", key, pal[2]))
+            steps = sorted((k for k in fam if not k.startswith("$")), key=lambda x: float(x))
+            cur = steps.index(pal[3])
+            node = _node(tokens, path)
+            old = node["$value"]
+            chosen = None
+            for step in sorted(steps, key=lambda s_: (abs(steps.index(s_) - cur), steps.index(s_))):
+                if step == pal[3]:
+                    continue
+                node["$value"] = "{palette.%s.%s.%s}" % (key, pal[2], step)
+                if not gate.failures(gate.evaluate({key: mode_values(tokens)[key]}, pairs, cfg, only={target})):
+                    chosen = step
+                    break
+            if chosen is None:
+                node["$value"] = old
+                raise ContrastError(f"자동 보정 불가(같은 계열 palette.{key}.{pal[2]} 에 통과 단계가 없다): " + gate.describe(r))
+            node.setdefault("$extensions", {})["ux-baseline.contrast-fix"] = f"{old} → {node['$value']}"
+            log.append({"mode": key, "token": target, "from": old, "to": node["$value"],
+                        "because": gate.describe(r)})
+        else:
+            raise ContrastError("자동 보정이 끝나지 않는다(30회 초과)")
+        if log:
+            _keep_state_order(tokens, key, sem, before, pairs, cfg, log)
+    left = gate.failures(gate.evaluate(mode_values(tokens), pairs, cfg))
+    if left:
+        raise ContrastError("대비 미달(자동 보정 대상 밖 — 공통 모드는 tokens/base.fixes.json, 알려진 미달은 tokens/contrast.yaml exceptions):\n  "
+                            + "\n  ".join(gate.describe(r) for r in left))
+    return log
 
 
 def theme_path(theme: str | Path) -> Path:
@@ -298,6 +428,7 @@ def main() -> int:
     ap.add_argument("--theme", default=DEFAULT_THEME, help="테마 이름(themes/<이름>.theme.json) 또는 .json 경로")
     ap.add_argument("--out-css", type=Path, help="CSS 출력 경로(기본 tokens/build/tokens.css)")
     ap.add_argument("--out-json", type=Path, help="DTCG JSON 출력 경로(기본 tokens/ux-baseline.tokens.json)")
+    ap.add_argument("--report", type=Path, help="대비 자동 보정 보고(Markdown) 출력 경로")
     args = ap.parse_args()
     global OUT_CSS, OUT_JSON
     if args.out_css:
@@ -306,7 +437,18 @@ def main() -> int:
         OUT_JSON = args.out_json.resolve()
     if args.theme != DEFAULT_THEME and not (args.out_css and args.out_json):
         ap.error("기본이 아닌 테마는 --out-css 와 --out-json 을 함께 준다(저장소 기본 산출물은 zinc 테마)")
-    tokens = build(args.theme)
+    fixes: list = []
+    try:
+        tokens = build(args.theme, fixes)
+    except ContrastError as e:
+        print(f"대비 게이트 실패: {e}")
+        return 1
+    for f in fixes:
+        print(f"대비 자동 보정 [{f['mode']}] {f['token']}: {f['from']} → {f['to']}  (원인: {f['because']})")
+    if args.report:
+        args.report.write_text("# 대비 자동 보정 보고\n\n" + ("".join(
+            f"- [{f['mode']}] `{f['token']}`: `{f['from']}` → `{f['to']}` — {f['because']}\n" for f in fixes) or "보정 없음\n"),
+            encoding="utf-8")
     out_json = json.dumps(tokens, ensure_ascii=False, indent=2) + "\n"
     out_css = build_css(tokens)
     if args.check:

@@ -13,6 +13,7 @@ from jsonschema import Draft202012Validator
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
 import build_tokens as bt  # noqa: E402
+import contrast_gate as gate  # noqa: E402
 
 SCHEMA = json.loads((REPO / "schema/theme.schema.json").read_text(encoding="utf-8"))
 
@@ -87,6 +88,58 @@ class ThemeLoading(unittest.TestCase):
                             "--out-css", str(out_css), "--out-json", str(out_json)], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(out_css.read_text(encoding="utf-8"), (REPO / "tokens/build/tokens.css").read_text(encoding="utf-8"))
+
+
+YELLOW = ["#fefce8", "#fef9c3", "#fef08a", "#fde047", "#facc15", "#facc15", "#eab308", "#ca8a04", "#a16207", "#854d0e", "#422006"]
+STEPS = ["5", "10", "20", "30", "40", "50", "60", "70", "80", "90", "95"]
+
+
+class ContrastGate(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.d = Path(self.tmp.name)
+        self.cfg = gate.load_config()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_zinc_has_no_fixes_and_only_known_exceptions(self):
+        fixes: list = []
+        tokens = bt.build(fixes=fixes)
+        self.assertEqual(fixes, [])
+        vals = bt.mode_values(tokens)
+        res = gate.evaluate(vals, gate.collect_pairs(self.cfg, tokens=set(vals["light"])), self.cfg)
+        self.assertEqual(gate.failures(res), [])
+        self.assertEqual(sorted((r.mode, r.pair.fg, r.pair.bg) for r in res if not r.ok),
+                         sorted((e["mode"], e["fg"], e["bg"]) for e in self.cfg["exceptions"]))
+        self.assertEqual(gate.stale_exceptions(res, self.cfg), [])
+
+    def test_hover_rules_inherit_text_color(self):
+        pairs = gate.collect_pairs(self.cfg)
+        self.assertIn(gate.Pair("text", "color-text-inverse-static", "color-button-primary-fill-hover"), pairs)
+        self.assertIn(gate.Pair("text", "color-text-inverse-static", "color-button-primary-fill-pressed"), pairs)
+
+    def test_light_brand_is_fixed_and_states_stay_ordered(self):
+        p = write_theme(self.d, "yellow", {f"palette.light.primary.{k}": {"$value": v, "source": "시험"} for k, v in zip(STEPS, YELLOW)},
+                        extends="zinc")
+        fixes: list = []
+        tokens = bt.build(p, fixes)
+        fixed = {f["token"] for f in fixes}
+        self.assertIn("color-button-primary-fill", fixed)
+        vals = bt.mode_values(tokens)["light"]
+        steps = [float(vals[f"color-button-primary-fill{s}"].split("-")[-1].rstrip(")")) for s in ("", "-hover", "-pressed")]
+        self.assertTrue(steps[0] < steps[1] < steps[2], steps)
+        self.assertGreaterEqual(gate.pair_ratio(vals, "color-text-inverse-static", "color-button-primary-fill"), 4.5)
+        # 선명한 화면은 보정 대상이 아니고 값도 그대로다
+        self.assertTrue(all(f["mode"] == "light" for f in fixes))
+        self.assertEqual(bt.mode_values(tokens)["high-contrast"]["color-button-primary-fill"],
+                         bt.mode_values(bt.build())["high-contrast"]["color-button-primary-fill"])
+
+    def test_unfixable_family_fails(self):
+        p = write_theme(self.d, "flat", {f"palette.light.primary.{k}": {"$value": "#facc15", "source": "시험"} for k in STEPS},
+                        extends="zinc")
+        with self.assertRaises(bt.ContrastError):
+            bt.build(p)
 
 
 if __name__ == "__main__":
