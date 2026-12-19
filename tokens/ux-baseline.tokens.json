@@ -4132,6 +4132,13 @@
             "$extensions": {
               "ux-baseline.source": "KRDS/mode-light/color/text/static"
             }
+          },
+          "on-primary": {
+            "$type": "color",
+            "$value": "{palette.light.gray.0}",
+            "$extensions": {
+              "ux-baseline.source": "ux-baseline: 주조색 채움(color-button-primary-fill) 위 글자. 밝은 화면은 text-inverse-static 과 같은 흰색(테마 교체 설계 결정 (나), 2026-12)"
+            }
           }
         },
         "icon": {
@@ -5549,6 +5556,13 @@
             "$extensions": {
               "ux-baseline.source": "KRDS/mode-high-contrast/color/text/static"
             }
+          },
+          "on-primary": {
+            "$type": "color",
+            "$value": "{palette.high-contrast.gray.0}",
+            "$extensions": {
+              "ux-baseline.source": "ux-baseline: 선명한 화면은 text-inverse-static 과 같은 흰색(테마 교체 설계 결정 (나), 2026-12)"
+            }
           }
         },
         "icon": {
@@ -6491,6 +6505,1422 @@
           },
           "$extensions": {
             "ux-baseline.source": "KRDS/mode-high-contrast/border-width/static-medium"
+          }
+        }
+      }
+    },
+    "dark": {
+      "color": {
+        "surface": {
+          "gray-subtler": {
+            "$type": "color",
+            "$value": "{palette.light.gray.95}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "gray-subtle": {
+            "$type": "color",
+            "$value": "{palette.light.gray.80}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{palette.light.gray.80}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.surface.disabled 에서 생성"
+            }
+          },
+          "primary-subtler": {
+            "$type": "color",
+            "$value": "{palette.light.primary.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.surface.primary-subtler 에서 생성"
+            }
+          },
+          "secondary-subtler": {
+            "$type": "color",
+            "$value": "{palette.light.secondary.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.surface.secondary-subtler 에서 생성"
+            }
+          },
+          "danger-subtler": {
+            "$type": "color",
+            "$value": "{palette.light.danger.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.surface.danger-subtler 에서 생성"
+            }
+          },
+          "warning-subtler": {
+            "$type": "color",
+            "$value": "{palette.light.warning.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.surface.warning-subtler 에서 생성"
+            }
+          },
+          "success-subtler": {
+            "$type": "color",
+            "$value": "{palette.light.success.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.surface.success-subtler 에서 생성"
+            }
+          },
+          "information-subtler": {
+            "$type": "color",
+            "$value": "{palette.light.information.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.surface.information-subtler 에서 생성"
+            }
+          },
+          "point-subtler": {
+            "$type": "color",
+            "$value": "{palette.light.point.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.surface.point-subtler 에서 생성"
+            }
+          },
+          "white": {
+            "$type": "color",
+            "$value": "{palette.light.gray.90}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "inverse": {
+            "$type": "color",
+            "$value": "{palette.light.gray.5}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "white-static": {
+            "$type": "color",
+            "$value": "{palette.light.gray.0}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.surface.white-static 에서 생성(그대로)"
+            }
+          },
+          "inverse-static": {
+            "$type": "color",
+            "$value": "{palette.light.gray.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.surface.inverse-static 에서 생성(그대로)"
+            }
+          },
+          "white-subtle": {
+            "$type": "color",
+            "$value": "{palette.light.gray.90}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "white-subtler": {
+            "$type": "color",
+            "$value": "{palette.light.gray.90}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          }
+        },
+        "border": {
+          "gray-light": {
+            "$type": "color",
+            "$value": "{palette.light.gray.80}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.gray-light 에서 생성"
+            }
+          },
+          "gray": {
+            "$type": "color",
+            "$value": "{palette.light.gray.70}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.gray 에서 생성"
+            }
+          },
+          "secondary-light": {
+            "$type": "color",
+            "$value": "{palette.light.secondary.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.secondary-light 에서 생성"
+            }
+          },
+          "danger-light": {
+            "$type": "color",
+            "$value": "{palette.light.danger.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.danger-light 에서 생성"
+            }
+          },
+          "danger": {
+            "$type": "color",
+            "$value": "{palette.light.danger.50}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.danger 에서 생성"
+            }
+          },
+          "warning-light": {
+            "$type": "color",
+            "$value": "{palette.light.warning.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.warning-light 에서 생성"
+            }
+          },
+          "warning": {
+            "$type": "color",
+            "$value": "{palette.light.warning.30}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.warning 에서 생성"
+            }
+          },
+          "success-light": {
+            "$type": "color",
+            "$value": "{palette.light.success.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.success-light 에서 생성"
+            }
+          },
+          "success": {
+            "$type": "color",
+            "$value": "{palette.light.success.40}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.success 에서 생성"
+            }
+          },
+          "information-light": {
+            "$type": "color",
+            "$value": "{palette.light.information.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.information-light 에서 생성"
+            }
+          },
+          "information": {
+            "$type": "color",
+            "$value": "{palette.light.information.50}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.information 에서 생성"
+            }
+          },
+          "gray-dark": {
+            "$type": "color",
+            "$value": "{palette.light.gray.40}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.gray-dark 에서 생성"
+            }
+          },
+          "primary": {
+            "$type": "color",
+            "$value": "{palette.light.primary.5}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{palette.light.gray.70}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.disabled 에서 생성"
+            }
+          },
+          "gray-darker": {
+            "$type": "color",
+            "$value": "{palette.light.gray.10}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.gray-darker 에서 생성"
+            }
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "{palette.light.secondary.30}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.secondary 에서 생성"
+            }
+          },
+          "inverse": {
+            "$type": "color",
+            "$value": "{palette.light.gray.100}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.inverse 에서 생성"
+            }
+          },
+          "transparency": {
+            "$type": "color",
+            "$value": "{palette.light.alpha.black0}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.transparency 에서 생성(그대로)"
+            }
+          },
+          "primary-light": {
+            "$type": "color",
+            "$value": "{palette.light.primary.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.primary-light 에서 생성"
+            }
+          },
+          "point": {
+            "$type": "color",
+            "$value": "{palette.light.point.50}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.point 에서 생성"
+            }
+          },
+          "point-light": {
+            "$type": "color",
+            "$value": "{palette.light.point.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.border.point-light 에서 생성"
+            }
+          }
+        },
+        "divider": {
+          "gray-light": {
+            "$type": "color",
+            "$value": "{palette.light.gray.80}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.divider.gray-light 에서 생성"
+            }
+          },
+          "gray": {
+            "$type": "color",
+            "$value": "{palette.light.gray.60}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.divider.gray 에서 생성"
+            }
+          },
+          "gray-dark": {
+            "$type": "color",
+            "$value": "{palette.light.gray.50}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.divider.gray-dark 에서 생성"
+            }
+          },
+          "primary": {
+            "$type": "color",
+            "$value": "{palette.light.primary.5}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "secondary-light": {
+            "$type": "color",
+            "$value": "{palette.light.secondary.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.divider.secondary-light 에서 생성"
+            }
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "{palette.light.secondary.30}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.divider.secondary 에서 생성"
+            }
+          },
+          "error": {
+            "$type": "color",
+            "$value": "{palette.light.danger.50}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.divider.error 에서 생성"
+            }
+          },
+          "primary-light": {
+            "$type": "color",
+            "$value": "{palette.light.primary.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.divider.primary-light 에서 생성"
+            }
+          },
+          "inverse": {
+            "$type": "color",
+            "$value": "{palette.light.gray.100}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.divider.inverse 에서 생성"
+            }
+          },
+          "gray-darker": {
+            "$type": "color",
+            "$value": "{palette.light.gray.10}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.divider.gray-darker 에서 생성"
+            }
+          },
+          "point": {
+            "$type": "color",
+            "$value": "{palette.light.point.50}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.divider.point 에서 생성"
+            }
+          }
+        },
+        "text": {
+          "bolder": {
+            "$type": "color",
+            "$value": "{palette.light.gray.0}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "subtle": {
+            "$type": "color",
+            "$value": "{palette.light.gray.40}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{palette.light.gray.60}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.text.disabled 에서 생성"
+            }
+          },
+          "disabled-on": {
+            "$type": "color",
+            "$value": "{palette.light.gray.50}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.text.disabled-on 에서 생성"
+            }
+          },
+          "primary": {
+            "$type": "color",
+            "$value": "{palette.light.primary.5}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "{palette.light.secondary.20}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.text.secondary 에서 생성"
+            }
+          },
+          "danger": {
+            "$type": "color",
+            "$value": "{palette.light.danger.40}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "warning": {
+            "$type": "color",
+            "$value": "{palette.light.warning.40}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "success": {
+            "$type": "color",
+            "$value": "{palette.light.success.40}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "information": {
+            "$type": "color",
+            "$value": "{palette.light.information.40}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "basic": {
+            "$type": "color",
+            "$value": "{palette.light.gray.5}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "point": {
+            "$type": "color",
+            "$value": "{palette.light.point.40}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "bolder-inverse": {
+            "$type": "color",
+            "$value": "{palette.light.gray.100}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.text.bolder-inverse 에서 생성"
+            }
+          },
+          "basic-inverse": {
+            "$type": "color",
+            "$value": "{palette.light.gray.100}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.text.basic-inverse 에서 생성"
+            }
+          },
+          "subtle-inverse": {
+            "$type": "color",
+            "$value": "{palette.light.gray.70}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.text.subtle-inverse 에서 생성"
+            }
+          },
+          "inverse-static": {
+            "$type": "color",
+            "$value": "{palette.light.gray.0}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.text.inverse-static 에서 생성(그대로)"
+            }
+          },
+          "static": {
+            "$type": "color",
+            "$value": "{palette.light.gray.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.text.static 에서 생성(그대로)"
+            }
+          },
+          "on-primary": {
+            "$type": "color",
+            "$value": "{palette.light.gray.90}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          }
+        },
+        "icon": {
+          "gray": {
+            "$type": "color",
+            "$value": "{palette.light.gray.20}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.icon.gray 에서 생성"
+            }
+          },
+          "gray-fill": {
+            "$type": "color",
+            "$value": "{palette.light.gray.80}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.icon.gray-fill 에서 생성"
+            }
+          },
+          "inverse": {
+            "$type": "color",
+            "$value": "{palette.light.gray.100}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.icon.inverse 에서 생성"
+            }
+          },
+          "primary": {
+            "$type": "color",
+            "$value": "{palette.light.primary.5}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "{palette.light.secondary.20}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.icon.secondary 에서 생성"
+            }
+          },
+          "point": {
+            "$type": "color",
+            "$value": "{palette.light.point.40}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "danger": {
+            "$type": "color",
+            "$value": "{palette.light.danger.40}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "warning": {
+            "$type": "color",
+            "$value": "{palette.light.warning.40}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "success": {
+            "$type": "color",
+            "$value": "{palette.light.success.40}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "information": {
+            "$type": "color",
+            "$value": "{palette.light.information.40}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "gray-light": {
+            "$type": "color",
+            "$value": "{palette.light.gray.30}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.icon.gray-light 에서 생성"
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{palette.light.gray.60}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.icon.disabled 에서 생성"
+            }
+          },
+          "disabled-on": {
+            "$type": "color",
+            "$value": "{palette.light.gray.50}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.icon.disabled-on 에서 생성"
+            }
+          },
+          "inverse-static": {
+            "$type": "color",
+            "$value": "{palette.light.gray.0}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.icon.inverse-static 에서 생성(그대로)"
+            }
+          },
+          "primary-static": {
+            "$type": "color",
+            "$value": "{palette.light.primary.50}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.icon.primary-static 에서 생성(그대로)"
+            }
+          },
+          "secondary-static": {
+            "$type": "color",
+            "$value": "{palette.light.secondary.80}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.icon.secondary-static 에서 생성(그대로)"
+            }
+          },
+          "point-static": {
+            "$type": "color",
+            "$value": "{palette.light.point.50}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.icon.point-static 에서 생성(그대로)"
+            }
+          },
+          "danger-static": {
+            "$type": "color",
+            "$value": "{palette.light.danger.50}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.icon.danger-static 에서 생성(그대로)"
+            }
+          },
+          "warning-static": {
+            "$type": "color",
+            "$value": "{palette.light.warning.70}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.icon.warning-static 에서 생성(그대로)"
+            }
+          },
+          "success-static": {
+            "$type": "color",
+            "$value": "{palette.light.success.70}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.icon.success-static 에서 생성(그대로)"
+            }
+          },
+          "information-static": {
+            "$type": "color",
+            "$value": "{palette.light.information.50}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.icon.information-static 에서 생성(그대로)"
+            }
+          },
+          "gray-static": {
+            "$type": "color",
+            "$value": "{palette.light.gray.80}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.icon.gray-static 에서 생성(그대로)"
+            }
+          }
+        },
+        "link": {
+          "default": {
+            "$type": "color",
+            "$value": "{palette.light.information.40}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{palette.light.information.30}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": "{palette.light.information.20}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "visited": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.6549,
+                0.5451,
+                0.9804
+              ],
+              "hex": "#a78bfa"
+            },
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크: 방문한 링크 Tailwind violet-400(#a78bfa). 밝은 화면 #5917b8 은 다크 면 위 1.8:1 이라 바꿈"
+            }
+          }
+        },
+        "button": {
+          "primary-fill": {
+            "$type": "color",
+            "$value": "{palette.light.primary.5}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "primary-fill-hover": {
+            "$type": "color",
+            "$value": "{palette.light.primary.10}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "primary-fill-pressed": {
+            "$type": "color",
+            "$value": "{palette.light.primary.20}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "secondary-fill": {
+            "$type": "color",
+            "$value": "{palette.light.gray.80}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "secondary-fill-hover": {
+            "$type": "color",
+            "$value": "{palette.light.gray.70}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "secondary-fill-pressed": {
+            "$type": "color",
+            "$value": "{palette.light.gray.60}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "secondary-border": {
+            "$type": "color",
+            "$value": "{palette.light.alpha.black0}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.button.secondary-border 에서 생성(그대로)"
+            }
+          },
+          "tertiary-fill": {
+            "$type": "color",
+            "$value": "{palette.light.alpha.white0}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.button.tertiary-fill 에서 생성(그대로)"
+            }
+          },
+          "tertiary-fill-hover": {
+            "$type": "color",
+            "$value": "{palette.light.gray.80}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "tertiary-fill-pressed": {
+            "$type": "color",
+            "$value": "{palette.light.gray.70}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "tertiary-border": {
+            "$type": "color",
+            "$value": "{palette.light.gray.80}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "disabled-fill": {
+            "$type": "color",
+            "$value": "{palette.light.gray.80}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "text-fill-hover": {
+            "$type": "color",
+            "$value": "{palette.light.secondary.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.button.text-fill-hover 에서 생성"
+            }
+          },
+          "text-fill-pressed": {
+            "$type": "color",
+            "$value": "{palette.light.secondary.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.button.text-fill-pressed 에서 생성"
+            }
+          },
+          "text-fill": {
+            "$type": "color",
+            "$value": "{palette.light.alpha.white0}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.button.text-fill 에서 생성(그대로)"
+            }
+          },
+          "text-border": {
+            "$type": "color",
+            "$value": "{palette.light.alpha.black0}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.button.text-border 에서 생성(그대로)"
+            }
+          },
+          "disabled-border": {
+            "$type": "color",
+            "$value": "{palette.light.gray.70}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          }
+        },
+        "background": {
+          "white": {
+            "$type": "color",
+            "$value": "{palette.light.gray.95}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "inverse": {
+            "$type": "color",
+            "$value": "{palette.light.gray.5}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "gray-subtler": {
+            "$type": "color",
+            "$value": "{palette.light.gray.90}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "gray-subtle": {
+            "$type": "color",
+            "$value": "{palette.light.gray.80}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "dim": {
+            "$type": "color",
+            "$value": "{palette.light.alpha.black75}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.background.dim 에서 생성(그대로)"
+            }
+          }
+        },
+        "element": {
+          "disabled-light": {
+            "$type": "color",
+            "$value": "{palette.light.gray.80}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.disabled-light 에서 생성"
+            }
+          },
+          "disabled-dark": {
+            "$type": "color",
+            "$value": "{palette.light.gray.60}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.disabled-dark 에서 생성"
+            }
+          },
+          "gray-lighter": {
+            "$type": "color",
+            "$value": "{palette.light.gray.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.gray-lighter 에서 생성"
+            }
+          },
+          "gray-light": {
+            "$type": "color",
+            "$value": "{palette.light.gray.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.gray-light 에서 생성"
+            }
+          },
+          "gray": {
+            "$type": "color",
+            "$value": "{palette.light.gray.50}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.gray 에서 생성"
+            }
+          },
+          "primary-lighter": {
+            "$type": "color",
+            "$value": "{palette.light.primary.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.primary-lighter 에서 생성"
+            }
+          },
+          "primary-light": {
+            "$type": "color",
+            "$value": "{palette.light.primary.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.primary-light 에서 생성"
+            }
+          },
+          "primary": {
+            "$type": "color",
+            "$value": "{palette.light.primary.5}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "secondary-lighter": {
+            "$type": "color",
+            "$value": "{palette.light.secondary.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.secondary-lighter 에서 생성"
+            }
+          },
+          "secondary-light": {
+            "$type": "color",
+            "$value": "{palette.light.secondary.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.secondary-light 에서 생성"
+            }
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "{palette.light.secondary.30}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.secondary 에서 생성"
+            }
+          },
+          "point-lighter": {
+            "$type": "color",
+            "$value": "{palette.light.point.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.point-lighter 에서 생성"
+            }
+          },
+          "point-light": {
+            "$type": "color",
+            "$value": "{palette.light.point.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.point-light 에서 생성"
+            }
+          },
+          "point": {
+            "$type": "color",
+            "$value": "{palette.light.point.60}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 흰 글자를 얹는 상태 채움은 600 단계, 어두운 글자를 얹는 경고 채움은 밝은 화면과 같은 300 단계, 차트 색은 다크 면 위 3:1 이상"
+            }
+          },
+          "danger-lighter": {
+            "$type": "color",
+            "$value": "{palette.light.danger.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.danger-lighter 에서 생성"
+            }
+          },
+          "danger": {
+            "$type": "color",
+            "$value": "{palette.light.danger.60}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 흰 글자를 얹는 상태 채움은 600 단계, 어두운 글자를 얹는 경고 채움은 밝은 화면과 같은 300 단계, 차트 색은 다크 면 위 3:1 이상"
+            }
+          },
+          "warning-lighter": {
+            "$type": "color",
+            "$value": "{palette.light.warning.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.warning-lighter 에서 생성"
+            }
+          },
+          "warning": {
+            "$type": "color",
+            "$value": "{palette.light.warning.30}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 흰 글자를 얹는 상태 채움은 600 단계, 어두운 글자를 얹는 경고 채움은 밝은 화면과 같은 300 단계, 차트 색은 다크 면 위 3:1 이상"
+            }
+          },
+          "success-lighter": {
+            "$type": "color",
+            "$value": "{palette.light.success.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.success-lighter 에서 생성"
+            }
+          },
+          "success": {
+            "$type": "color",
+            "$value": "{palette.light.success.40}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.success 에서 생성"
+            }
+          },
+          "information-lighter": {
+            "$type": "color",
+            "$value": "{palette.light.information.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.information-lighter 에서 생성"
+            }
+          },
+          "information": {
+            "$type": "color",
+            "$value": "{palette.light.information.60}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 흰 글자를 얹는 상태 채움은 600 단계, 어두운 글자를 얹는 경고 채움은 밝은 화면과 같은 300 단계, 차트 색은 다크 면 위 3:1 이상"
+            }
+          },
+          "inverse": {
+            "$type": "color",
+            "$value": "{palette.light.gray.100}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.inverse 에서 생성"
+            }
+          },
+          "gray-dark": {
+            "$type": "color",
+            "$value": "{palette.light.gray.40}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.gray-dark 에서 생성"
+            }
+          },
+          "inverse-static": {
+            "$type": "color",
+            "$value": "{palette.light.gray.0}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.element.inverse-static 에서 생성(그대로)"
+            }
+          }
+        },
+        "action": {
+          "white": {
+            "$type": "color",
+            "$value": "{palette.light.gray.100}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.action.white 에서 생성"
+            }
+          },
+          "primary": {
+            "$type": "color",
+            "$value": "{palette.light.alpha.white0}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.action.primary 에서 생성(그대로)"
+            }
+          },
+          "primary-hover": {
+            "$type": "color",
+            "$value": "{palette.light.primary.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.action.primary-hover 에서 생성"
+            }
+          },
+          "primary-pressed": {
+            "$type": "color",
+            "$value": "{palette.light.primary.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.action.primary-pressed 에서 생성"
+            }
+          },
+          "secondary": {
+            "$type": "color",
+            "$value": "{palette.light.alpha.white0}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.action.secondary 에서 생성(그대로)"
+            }
+          },
+          "secondary-hover": {
+            "$type": "color",
+            "$value": "{palette.light.secondary.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.action.secondary-hover 에서 생성"
+            }
+          },
+          "secondary-pressed": {
+            "$type": "color",
+            "$value": "{palette.light.secondary.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.action.secondary-pressed 에서 생성"
+            }
+          },
+          "secondary-selected": {
+            "$type": "color",
+            "$value": "{palette.light.secondary.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.action.secondary-selected 에서 생성"
+            }
+          },
+          "secondary-on": {
+            "$type": "color",
+            "$value": "{palette.light.alpha.white0}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.action.secondary-on 에서 생성(그대로)"
+            }
+          },
+          "secondary-on-hover": {
+            "$type": "color",
+            "$value": "{palette.light.gray.100}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.action.secondary-on-hover 에서 생성"
+            }
+          },
+          "secondary-on-pressed": {
+            "$type": "color",
+            "$value": "{palette.light.secondary.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.action.secondary-on-pressed 에서 생성"
+            }
+          },
+          "secondary-on-selected": {
+            "$type": "color",
+            "$value": "{palette.light.gray.100}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.action.secondary-on-selected 에서 생성"
+            }
+          },
+          "secondary-active": {
+            "$type": "color",
+            "$value": "{palette.light.secondary.60}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 흰 글자를 얹는 상태 채움은 600 단계, 어두운 글자를 얹는 경고 채움은 밝은 화면과 같은 300 단계, 차트 색은 다크 면 위 3:1 이상"
+            }
+          },
+          "primary-active": {
+            "$type": "color",
+            "$value": "{palette.light.primary.5}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "disabled": {
+            "$type": "color",
+            "$value": "{palette.light.gray.80}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.action.disabled 에서 생성"
+            }
+          },
+          "primary-selected": {
+            "$type": "color",
+            "$value": "{palette.light.primary.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.action.primary-selected 에서 생성"
+            }
+          }
+        },
+        "input": {
+          "border": {
+            "$type": "color",
+            "$value": "{palette.light.gray.50}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "border-disabled": {
+            "$type": "color",
+            "$value": "{palette.light.gray.70}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.input.border-disabled 에서 생성"
+            }
+          },
+          "border-active": {
+            "$type": "color",
+            "$value": "{palette.light.primary.5}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "border-error": {
+            "$type": "color",
+            "$value": "{palette.light.danger.50}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.input.border-error 에서 생성"
+            }
+          },
+          "surface": {
+            "$type": "color",
+            "$value": "{palette.light.gray.95}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 배경 zinc-950·면 900·옅은 면 800, 글자 zinc-50, 보조 글자 zinc-400, 입력 테두리 zinc-500, 링크 blue-400, 상태 색 400 단계, 주조 채움 zinc-50 + 위 글자 zinc-900"
+            }
+          },
+          "surface-disabled": {
+            "$type": "color",
+            "$value": "{palette.light.gray.80}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.input.surface-disabled 에서 생성"
+            }
+          }
+        },
+        "graphic": {
+          "blue-subtler": {
+            "$type": "color",
+            "$value": "{palette.light.graphic.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.graphic.blue-subtler 에서 생성"
+            }
+          },
+          "blue-subtle": {
+            "$type": "color",
+            "$value": "{palette.light.graphic.70}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.graphic.blue-subtle 에서 생성"
+            }
+          },
+          "blue": {
+            "$type": "color",
+            "$value": "{palette.light.graphic.50}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.graphic.blue 에서 생성"
+            }
+          },
+          "blue-dark": {
+            "$type": "color",
+            "$value": "{palette.light.graphic.30}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.graphic.blue-dark 에서 생성"
+            }
+          },
+          "blue-darker": {
+            "$type": "color",
+            "$value": "{palette.light.graphic.10}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.graphic.blue-darker 에서 생성"
+            }
+          },
+          "red-subtler": {
+            "$type": "color",
+            "$value": "{palette.light.point.95}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.graphic.red-subtler 에서 생성"
+            }
+          },
+          "red-subtle": {
+            "$type": "color",
+            "$value": "{palette.light.point.90}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.graphic.red-subtle 에서 생성"
+            }
+          },
+          "red": {
+            "$type": "color",
+            "$value": "{palette.high-contrast.point.50}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 흰 글자를 얹는 상태 채움은 600 단계, 어두운 글자를 얹는 경고 채움은 밝은 화면과 같은 300 단계, 차트 색은 다크 면 위 3:1 이상"
+            }
+          },
+          "red-dark": {
+            "$type": "color",
+            "$value": "{palette.high-contrast.point.40}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 흰 글자를 얹는 상태 채움은 600 단계, 어두운 글자를 얹는 경고 채움은 밝은 화면과 같은 300 단계, 차트 색은 다크 면 위 3:1 이상"
+            }
+          },
+          "red-darker": {
+            "$type": "color",
+            "$value": "{palette.high-contrast.point.30}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 흰 글자를 얹는 상태 채움은 600 단계, 어두운 글자를 얹는 경고 채움은 밝은 화면과 같은 300 단계, 차트 색은 다크 면 위 3:1 이상"
+            }
+          },
+          "brand": {
+            "$type": "color",
+            "$value": "{palette.light.primary.40}",
+            "$extensions": {
+              "ux-baseline.source": "zinc 다크(테마 교체 설계 2026-12): 흰 글자를 얹는 상태 채움은 600 단계, 어두운 글자를 얹는 경고 채움은 밝은 화면과 같은 300 단계, 차트 색은 다크 면 위 3:1 이상"
+            }
+          }
+        },
+        "alpha": {
+          "base100": {
+            "$type": "color",
+            "$value": "{palette.light.alpha.white100}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.alpha.base100 에서 생성(그대로)"
+            }
+          },
+          "base50": {
+            "$type": "color",
+            "$value": "{palette.light.alpha.white50}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.alpha.base50 에서 생성(그대로)"
+            }
+          },
+          "base25": {
+            "$type": "color",
+            "$value": "{palette.high-contrast.alpha.white25}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.alpha.base25 에서 생성(그대로)"
+            }
+          },
+          "base0": {
+            "$type": "color",
+            "$value": "{palette.light.alpha.white0}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.alpha.base0 에서 생성(그대로)"
+            }
+          },
+          "inverse100": {
+            "$type": "color",
+            "$value": "{palette.light.alpha.black100}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.alpha.inverse100 에서 생성(그대로)"
+            }
+          },
+          "inverse50": {
+            "$type": "color",
+            "$value": "{palette.light.alpha.black50}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.alpha.inverse50 에서 생성(그대로)"
+            }
+          },
+          "inverse25": {
+            "$type": "color",
+            "$value": "{palette.light.alpha.black25}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.alpha.inverse25 에서 생성(그대로)"
+            }
+          },
+          "inverse0": {
+            "$type": "color",
+            "$value": "{palette.light.alpha.black0}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.alpha.inverse0 에서 생성(그대로)"
+            }
+          },
+          "base75": {
+            "$type": "color",
+            "$value": "{palette.light.alpha.white75}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.alpha.base75 에서 생성(그대로)"
+            }
+          },
+          "inverse75": {
+            "$type": "color",
+            "$value": "{palette.light.alpha.black75}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.alpha.inverse75 에서 생성(그대로)"
+            }
+          },
+          "inverse10": {
+            "$type": "color",
+            "$value": "{palette.light.alpha.black10}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.alpha.inverse10 에서 생성(그대로)"
+            }
+          },
+          "base10": {
+            "$type": "color",
+            "$value": "{palette.high-contrast.alpha.white10}",
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.alpha.base10 에서 생성(그대로)"
+            }
+          },
+          "shadow1": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hex": "#000000",
+              "alpha": 0.051
+            },
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.alpha.shadow1 에서 생성(그대로)"
+            }
+          },
+          "shadow2": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hex": "#000000",
+              "alpha": 0.102
+            },
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.alpha.shadow2 에서 생성(그대로)"
+            }
+          },
+          "shadow3": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "srgb",
+              "components": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "hex": "#000000",
+              "alpha": 0.1216
+            },
+            "$extensions": {
+              "ux-baseline.source": "다크: theme.light.color.alpha.shadow3 에서 생성(그대로)"
+            }
+          }
+        }
+      },
+      "border-width": {
+        "variable-regular": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0.0625,
+            "unit": "rem"
+          },
+          "$extensions": {
+            "ux-baseline.source": "다크: theme.light.border-width.variable-regular 에서 생성(그대로)"
+          }
+        },
+        "variable-medium": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0.125,
+            "unit": "rem"
+          },
+          "$extensions": {
+            "ux-baseline.source": "다크: theme.light.border-width.variable-medium 에서 생성(그대로)"
+          }
+        },
+        "static-regular": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0.0625,
+            "unit": "rem"
+          },
+          "$extensions": {
+            "ux-baseline.source": "다크: theme.light.border-width.static-regular 에서 생성(그대로)"
+          }
+        },
+        "static-medium": {
+          "$type": "dimension",
+          "$value": {
+            "value": 0.125,
+            "unit": "rem"
+          },
+          "$extensions": {
+            "ux-baseline.source": "다크: theme.light.border-width.static-medium 에서 생성(그대로)"
           }
         }
       }

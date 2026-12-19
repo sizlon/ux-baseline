@@ -4,11 +4,13 @@
 //   - init 이 설정·토큰·AGENTS.md 구역·스킬·CLAUDE.md·package.json 스크립트를 만든다
 //   - 프로젝트 설정(extends 프리셋)으로 검사가 실제로 돈다: 좋은 화면 오류 0·종료 0, 나쁜 화면은 기대한 룰이 걸리고 종료 1
 //   - init 두 번·update 가 AGENTS.md 구역을 늘리지 않고, 사용자가 쓴 내용은 남긴다
+//   - 설치된 tokens.css·color-scheme.js 로 색 모드가 바뀐다: 시스템 설정, 사용자 선택(새로 고쳐도 유지), 선명한 화면 우선
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync, existsSync, cpSync, rmSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { tmpdir } from "node:os";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { createRequire } from "node:module";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const work = mkdtempSync(join(process.env.E2E_TMP || tmpdir(), "uxb-e2e-"));
@@ -29,7 +31,7 @@ try {
   const i1 = run(["init"], proj);
   ok(i1.status === 0, "init 성공");
   for (const f of ["ux-baseline.config.json", "stylelint.config.mjs", ".htmlvalidate.json", "vendor/ux-baseline/tokens.css",
-    "vendor/ux-baseline/base.css", ".claude/skills/ux-baseline/SKILL.md", ".claude/skills/ux-baseline/references/core.md", "CLAUDE.md"]) {
+    "vendor/ux-baseline/base.css", "vendor/ux-baseline/color-scheme.js", ".claude/skills/ux-baseline/SKILL.md", ".claude/skills/ux-baseline/references/core.md", "CLAUDE.md"]) {
     ok(existsSync(join(proj, f)), `init 이 ${f} 를 만든다`);
   }
   const agents = () => readFileSync(join(proj, "AGENTS.md"), "utf8");
@@ -41,6 +43,42 @@ try {
   for (const d of ["good", "bad", "state"]) {
     const p = join(proj, "pages", d, "index.html");
     writeFileSync(p, readFileSync(p, "utf8").replaceAll('href="../vendor/', 'href="../../vendor/'));
+  }
+
+  // 색 모드 — 설치된 파일로 실제 브라우저에서
+  {
+    // 설치된 꾸러미가 쓰는 playwright-core 를 그대로 쓴다
+    const pwPath = createRequire(join(proj, "node_modules/ux-baseline/kit/cli.mjs")).resolve("playwright-core");
+    const pw = await import(pathToFileURL(pwPath).href);
+    const chromium = pw.chromium || pw.default.chromium;
+    const exe = process.env.CHROMIUM_PATH || (existsSync("/opt/pw-browsers/chromium") ? "/opt/pw-browsers/chromium" : undefined);
+    const browser = await chromium.launch(exe ? { executablePath: exe } : {});
+    const page0 = join(proj, "pages", "scheme.html");
+    writeFileSync(page0, `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>색 모드</title>
+<script src="../vendor/ux-baseline/color-scheme.js"></script>
+<link rel="stylesheet" href="../vendor/ux-baseline/tokens.css"><link rel="stylesheet" href="../vendor/ux-baseline/base.css">
+<script>window.__attrAtHead = document.documentElement.getAttribute("data-color-scheme");</script>
+</head><body><main><h1>색 모드</h1><p>본문</p></main></body></html>`);
+    const url = pathToFileURL(page0).href;
+    const bg = (p) => p.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const ctx = await browser.newContext({ colorScheme: "dark" });
+    const p = await ctx.newPage();
+    await p.goto(url);
+    ok(await bg(p) === "rgb(24, 24, 27)", `색 모드: 시스템 설정이 다크면 다크 면 색 (${await bg(p)})`);
+    ok(await p.evaluate(() => uxbColorScheme.get() === "system" && uxbColorScheme.resolved() === "dark"), "색 모드: 선택이 없으면 system, 실제 모드는 dark");
+    await p.evaluate(() => uxbColorScheme.set("light"));
+    ok(await bg(p) === "rgb(255, 255, 255)", "색 모드: 시스템이 다크여도 사용자가 밝은 화면을 고르면 밝은 화면");
+    await p.reload();
+    ok(await p.evaluate(() => window.__attrAtHead) === "light" && await bg(p) === "rgb(255, 255, 255)", "색 모드: 새로 고쳐도 선택이 유지되고, CSS 보다 먼저 적용된다(깜빡임 없음)");
+    await p.evaluate(() => document.documentElement.setAttribute("data-theme", "high-contrast"));
+    ok(await bg(p) === "rgb(0, 0, 0)", "색 모드: 선명한 화면이 다크·밝은 화면 선택보다 우선");
+    await p.evaluate(() => { document.documentElement.removeAttribute("data-theme"); uxbColorScheme.set("system"); });
+    ok(await bg(p) === "rgb(24, 24, 27)" && await p.evaluate(() => !document.documentElement.hasAttribute("data-color-scheme")), "색 모드: system 으로 되돌리면 속성을 지우고 시스템 설정을 따른다");
+    const lp = await (await browser.newContext({ colorScheme: "light" })).newPage();
+    await lp.goto(url);
+    await lp.evaluate(() => uxbColorScheme.set("dark"));
+    ok(await bg(lp) === "rgb(24, 24, 27)" && await lp.evaluate(() => getComputedStyle(document.documentElement).colorScheme) === "dark", "색 모드: 시스템이 밝은 화면이어도 다크를 고르면 다크, color-scheme: dark");
+    await browser.close();
   }
 
   // check — 좋은 화면

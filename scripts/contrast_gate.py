@@ -239,7 +239,7 @@ def main() -> int:
     root = blocks.pop("root")
     values = {"light": root}
     for sel, vals in blocks.items():
-        m = re.search(r'data-theme="([a-z-]+)"', sel)
+        m = re.search(r'data-(?:theme|color-scheme)="([a-z-]+)"', sel)
         values[m.group(1) if m else sel] = {**root, **vals}
     pairs = collect_pairs(cfg, tokens=set(root))
     res = evaluate(values, pairs, cfg)

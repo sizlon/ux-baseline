@@ -147,7 +147,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   padding-inline: var(--space-padding-6);
   border-radius: var(--radius-medium1);
   background-color: var(--color-button-primary-fill);
-  color: var(--color-text-inverse-static);
+  color: var(--color-text-on-primary);
   font-size: var(--font-size-label-medium);
   font-weight: var(--font-weight-bold);
   text-decoration: none;

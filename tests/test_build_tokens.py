@@ -116,8 +116,8 @@ class ContrastGate(unittest.TestCase):
 
     def test_hover_rules_inherit_text_color(self):
         pairs = gate.collect_pairs(self.cfg)
-        self.assertIn(gate.Pair("text", "color-text-inverse-static", "color-button-primary-fill-hover"), pairs)
-        self.assertIn(gate.Pair("text", "color-text-inverse-static", "color-button-primary-fill-pressed"), pairs)
+        self.assertIn(gate.Pair("text", "color-text-on-primary", "color-button-primary-fill-hover"), pairs)
+        self.assertIn(gate.Pair("text", "color-text-on-primary", "color-button-primary-fill-pressed"), pairs)
 
     def test_light_brand_is_fixed_and_states_stay_ordered(self):
         p = write_theme(self.d, "yellow", {f"palette.light.primary.{k}": {"$value": v, "source": "시험"} for k, v in zip(STEPS, YELLOW)},
@@ -129,7 +129,7 @@ class ContrastGate(unittest.TestCase):
         vals = bt.mode_values(tokens)["light"]
         steps = [float(vals[f"color-button-primary-fill{s}"].split("-")[-1].rstrip(")")) for s in ("", "-hover", "-pressed")]
         self.assertTrue(steps[0] < steps[1] < steps[2], steps)
-        self.assertGreaterEqual(gate.pair_ratio(vals, "color-text-inverse-static", "color-button-primary-fill"), 4.5)
+        self.assertGreaterEqual(gate.pair_ratio(vals, "color-text-on-primary", "color-button-primary-fill"), 4.5)
         # 선명한 화면은 보정 대상이 아니고 값도 그대로다
         self.assertTrue(all(f["mode"] == "light" for f in fixes))
         self.assertEqual(bt.mode_values(tokens)["high-contrast"]["color-button-primary-fill"],
@@ -140,6 +140,51 @@ class ContrastGate(unittest.TestCase):
                         extends="zinc")
         with self.assertRaises(bt.ContrastError):
             bt.build(p)
+
+
+class DarkMode(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tokens = bt.build()
+        cls.vals = bt.mode_values(cls.tokens)
+        cls.css = bt.build_css(cls.tokens)
+
+    def test_mirror_step(self):
+        gray = ["0", "5", "10", "20", "30", "40", "50", "60", "70", "80", "90", "95", "100"]
+        self.assertEqual([bt.mirror_step(gray, x) for x in ("0", "5", "30", "50", "95")], ["100", "95", "70", "50", "5"])
+        self.assertEqual(bt.mirror_step(["10", "30", "50", "70", "90"], "20"), "70")   # 없는 단계는 가장 가까운 단계
+
+    def test_dark_values(self):
+        d = self.vals["dark"]
+        self.assertEqual(d["color-text-basic"], "var(--palette-gray-5)")          # zinc 테마 선택
+        self.assertEqual(d["color-border-gray"], "var(--palette-gray-70)")        # 규칙으로 뒤집음(30 → 70)
+        self.assertEqual(d["color-text-inverse-static"], self.vals["light"]["color-text-inverse-static"])  # static 은 그대로
+        self.assertEqual(d["color-text-on-primary"], "var(--palette-gray-90)")    # 결정 (나): 다크 주조 채움 위 zinc-900
+        self.assertEqual(self.vals["light"]["color-text-on-primary"], "var(--palette-gray-0)")
+        self.assertEqual(self.vals["high-contrast"]["color-text-on-primary"], "var(--palette-hc-gray-0)")
+
+    def test_css_order_and_selectors(self):
+        i_media = self.css.index("@media (prefers-color-scheme: dark)")
+        i_attr = self.css.index(':root[data-color-scheme="dark"] {')
+        i_hc = self.css.index(':root[data-theme="high-contrast"] {')
+        self.assertLess(i_media, i_attr)
+        self.assertLess(i_attr, i_hc)                       # 선명한 화면이 뒤 — 같은 우선순위에서 이긴다
+        self.assertIn(':root:not([data-color-scheme="light"]) {', self.css)
+        self.assertIn("color-scheme: dark;", self.css[i_hc:])  # KRDS 선명한 화면은 검은 바탕
+
+    def test_dark_contrast_all_pass(self):
+        cfg = gate.load_config()
+        res = gate.evaluate({"dark": self.vals["dark"]}, gate.collect_pairs(cfg, tokens=set(self.vals["light"])), cfg)
+        self.assertEqual(gate.failures(res), [])
+        self.assertFalse([r for r in res if not r.ok])     # 다크는 예외 없이 통과
+
+    def test_other_brand_gets_dark_automatically(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = write_theme(Path(d), "yellow", {f"palette.light.primary.{k}": {"$value": v, "source": "시험"} for k, v in zip(STEPS, YELLOW)},
+                            extends="zinc")
+            fixes: list = []
+            vals = bt.mode_values(bt.build(p, fixes))
+            self.assertGreaterEqual(gate.pair_ratio(vals["dark"], "color-text-on-primary", "color-button-primary-fill"), 4.5)
 
 
 if __name__ == "__main__":

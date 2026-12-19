@@ -30,6 +30,15 @@ body {
   overflow-wrap: anywhere;
 }
 
+/* 클래스 없는 링크도 링크 토큰 색을 쓴다 — 브라우저 기본 파랑(#0000ee)·보라는 다크·선명한 화면 바탕에서 대비가 모자란다 (COLOR-002).
+   :where() 라 우선순위가 0 이어서 컴포넌트·프로젝트 CSS 가 그대로 덮어쓴다. */
+:where(a:link) {
+  color: var(--color-link-default);
+}
+:where(a:visited) {
+  color: var(--color-link-visited);
+}
+
 img,
 svg,
 video {

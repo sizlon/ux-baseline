@@ -4,12 +4,19 @@
 입력
   tokens/vendor/krds/transformed_tokens.json   KRDS 원본 (Tokens Studio 형식, 1rem = 10px)
   tokens/system.tokens.json                    이 체계가 추가로 정의한 토큰 (DTCG, 1rem = 16px)
+  tokens/semantic.additions.json               KRDS 에 없는 의미 토큰(예: color-text-on-primary)
   tokens/base.fixes.json                       모든 테마에 먼저 적용하는 접근성 보정(선명한 화면 연결 등)
   themes/<이름>.theme.json                     테마 — 브랜드·집 스타일 값 덮어쓰기(기본 zinc). extends 로 다른 테마를 물려받는다.
   (KRDS 원본은 그대로 두고 값·연결만 바꾼다. 토큰 이름·구조는 바꾸지 않는다.)
 출력
   tokens/ux-baseline.tokens.json               통합 DTCG 토큰 (1rem = 16px로 환산)
-  tokens/build/tokens.css                      CSS 변수 (:root, 고대비 테마, PC 반응형)
+  tokens/build/tokens.css                      CSS 변수 (:root, 다크, 고대비 테마, PC 반응형)
+
+다크 모드: KRDS 에 없다. 밝은 화면 의미 토큰에서 만든다(derive_dark) — 같은 팔레트 계열 안에서 단계를 뒤집는다
+  (5↔95, 0↔100, 50 은 그대로). static·on- 토큰, alpha 계열, 팔레트를 거치지 않은 값은 그대로 둔다.
+  테마는 theme.dark.* 로 값을 고르고, 대비 게이트가 다크도 검사·보정한다.
+  런타임: 시스템 설정(prefers-color-scheme: dark) 또는 <html data-color-scheme="dark">. data-color-scheme="light" 는 시스템 설정을 끈다.
+  선명한 화면(data-theme="high-contrast")은 맨 뒤에 와서 다크보다 우선한다.
 
 사용
   python scripts/build_tokens.py           # 생성
@@ -30,6 +37,7 @@ import contrast_gate as gate  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 KRDS = REPO / "tokens/vendor/krds/transformed_tokens.json"
+ADDITIONS = REPO / "tokens/semantic.additions.json"
 SYSTEM = REPO / "tokens/system.tokens.json"
 BASE_FIXES = REPO / "tokens/base.fixes.json"
 THEMES = REPO / "themes"
@@ -44,13 +52,20 @@ REF = re.compile(r"^\{([^}]+)\}$")
 # krds: KRDS 원본에서 이 모드를 읽는 이름(primitive.color.<krds>, mode-<krds>). palette_prefix: CSS 변수 접두어.
 # selector: 이 모드의 의미 토큰(theme.<key>.*)을 담는 CSS 블록. None 이면 :root(기본 모드).
 # 테마가 바꿀 수 있는지(themable): 선명한 화면은 브랜드와 무관하게 공통으로 둔다.
+# palette: 이 모드의 의미 토큰이 가리키는 팔레트 모드(자동 보정이 단계를 찾는 곳). derive: KRDS 에 없어 다른 모드에서 만든다.
+# media: 이 블록을 시스템 설정 미디어 쿼리 안에도 한 번 더 낸다(media_selector 로).
 MODES = [
-    {"key": "light", "krds": "light", "palette_prefix": "", "selector": None, "themable": True,
+    {"key": "light", "krds": "light", "palette_prefix": "", "palette": "light", "selector": None, "themable": True,
      "comment": None},
-    {"key": "high-contrast", "krds": "high-contrast", "palette_prefix": "hc", "selector": ':root[data-theme="high-contrast"]',
+    {"key": "dark", "krds": None, "palette_prefix": None, "palette": "light", "derive": "light",
+     "selector": ':root[data-color-scheme="dark"]', "media": "(prefers-color-scheme: dark)",
+     "media_selector": ':root:not([data-color-scheme="light"])', "color_scheme": "dark", "themable": True,
+     "comment": "/* 다크 모드: 시스템 설정(prefers-color-scheme: dark) 또는 <html data-color-scheme=\"dark\">. data-color-scheme=\"light\" 는 시스템 설정을 끈다 */"},
+    {"key": "high-contrast", "krds": "high-contrast", "palette_prefix": "hc", "palette": "high-contrast",
+     "selector": ':root[data-theme="high-contrast"]', "color_scheme": "dark",   # KRDS 선명한 화면은 검은 바탕
      "themable": False, "comment": "/* 고대비(선명한 화면) 모드: <html data-theme=\"high-contrast\"> */"},
 ]
-MODE_BY_KRDS = {m["krds"]: m for m in MODES}
+MODE_BY_KRDS = {m["krds"]: m for m in MODES if m["krds"]}
 MODE_BY_KEY = {m["key"]: m for m in MODES}
 
 
@@ -142,12 +157,71 @@ def build(theme: str | Path = DEFAULT_THEME, fixes: list | None = None) -> dict:
         if k in tokens:
             raise KeyError(f"system 토큰 그룹 {k} 가 KRDS 그룹과 겹친다")
         tokens[k] = v
+    add_tokens(tokens, json.loads(ADDITIONS.read_text(encoding="utf-8"))["tokens"])
     apply_overrides(tokens, json.loads(BASE_FIXES.read_text(encoding="utf-8"))["overrides"])
-    apply_overrides(tokens, load_theme(theme)["overrides"])
+    # 테마의 팔레트·밝은 화면 값을 먼저 넣고, 그 결과에서 다크를 만든 뒤, 테마의 다크 값을 넣는다
+    overrides = load_theme(theme)["overrides"]
+    derived = [m for m in MODES if m.get("derive")]
+    later = {k: v for k, v in overrides.items() if any(k.startswith(f"theme.{m['key']}.") for m in derived)}
+    apply_overrides(tokens, {k: v for k, v in overrides.items() if k not in later})
+    for m in derived:
+        tokens["theme"][m["key"]] = derive_dark(tokens, m["derive"], m["key"])
+    apply_overrides(tokens, later)
     log = autofix_contrast(tokens)
     if fixes is not None:
         fixes.extend(log)
     return tokens
+
+
+def add_tokens(tokens: dict, additions: dict) -> None:
+    """KRDS 에 없는 의미 토큰을 더한다. 이미 있으면 오류(값 바꾸기는 base.fixes·테마에서)."""
+    for dotted, spec in additions.items():
+        *parent, leaf = dotted.split(".")
+        node = tokens
+        for k in parent:
+            if k not in node:
+                raise KeyError(f"추가 토큰의 상위 그룹이 없다: {dotted}")
+            node = node[k]
+        if leaf in node:
+            raise KeyError(f"이미 있는 토큰이다(추가가 아니라 덮어쓰기로): {dotted}")
+        node[leaf] = {"$type": spec["$type"], "$value": spec["$value"], "$extensions": {"ux-baseline.source": spec["source"]}}
+
+
+KEEP_IN_DARK = re.compile(r"(^|-)static($|-)|^text-on-")   # 모드와 무관한 값, 채움 위 글자(채움 쪽을 바꾼다)
+
+
+def mirror_step(steps: list[str], step: str) -> str:
+    """팔레트 단계를 밝기 축에서 뒤집는다(100 - 단계). 그 계열에 없는 단계면 가장 가까운 단계."""
+    want = 100 - float(step)
+    return min(steps, key=lambda s_: (abs(float(s_) - want), float(s_)))
+
+
+def derive_dark(tokens: dict, src: str, dst: str) -> dict:
+    """theme.<src> 를 복사해 색 토큰의 팔레트 단계를 뒤집은 theme.<dst> 를 만든다."""
+    import copy
+    out = copy.deepcopy(tokens["theme"][src])
+
+    def walk(node, path):
+        if isinstance(node, dict) and "$value" in node:
+            v = node["$value"]
+            m = REF.match(v) if isinstance(v, str) else None
+            parts = m.group(1).split(".") if m else []
+            name = "-".join(path[1:])
+            node["$extensions"] = {"ux-baseline.source": f"다크: theme.{src}.{'.'.join(path)} 에서 생성"}
+            if (path[0] != "color" or len(parts) != 4 or parts[0] != "palette" or parts[2] == "alpha"
+                    or KEEP_IN_DARK.search(name)):
+                node["$extensions"]["ux-baseline.source"] += "(그대로)"
+                return
+            fam = tokens["palette"][parts[1]][parts[2]]
+            steps = [k for k in fam if not k.startswith("$")]
+            node["$value"] = "{palette.%s.%s.%s}" % (parts[1], parts[2], mirror_step(steps, parts[3]))
+            return
+        if isinstance(node, dict):
+            for k, c in node.items():
+                if not k.startswith("$"):
+                    walk(c, path + [k])
+    walk(out, [])
+    return out
 
 
 # ---------------- 대비 게이트·자동 보정 ----------------
@@ -183,7 +257,7 @@ def _step_of(v) -> tuple | None:
     return (parts[2], parts[3]) if len(parts) == 4 and parts[0] == "palette" else None
 
 
-def _keep_state_order(tokens: dict, key: str, sem: dict, before: dict, pairs: dict, cfg: dict, log: list) -> None:
+def _keep_state_order(tokens: dict, key: str, sem: dict, before: dict, pairs: dict, cfg: dict, log: list, pkey: str) -> None:
     """X·X-hover·X-pressed 가 보정으로 같은 단계에 모이면, 원래 방향(진해지는 쪽)으로 한 단계씩 벌린다(COLOR-007)."""
     for base in [n for n in sem if f"{n}-hover" in sem and f"{n}-pressed" in sem]:
         names = [base, f"{base}-hover", f"{base}-pressed"]
@@ -192,7 +266,7 @@ def _keep_state_order(tokens: dict, key: str, sem: dict, before: dict, pairs: di
         if None in orig or None in now or len({f for f, _ in orig + now}) != 1:
             continue
         fam = orig[0][0]
-        steps = sorted((k for k in _node(tokens, ("palette", key, fam)) if not k.startswith("$")), key=float)
+        steps = sorted((k for k in _node(tokens, ("palette", pkey, fam)) if not k.startswith("$")), key=float)
         oi = [steps.index(s_) for _, s_ in orig]
         ni = [steps.index(s_) for _, s_ in now]
         direction = 1 if oi[1] > oi[0] else -1 if oi[1] < oi[0] else 0
@@ -205,13 +279,13 @@ def _keep_state_order(tokens: dict, key: str, sem: dict, before: dict, pairs: di
             old = node["$value"]
             j = ni[i - 1] + direction
             while 0 <= j < len(steps):
-                node["$value"] = "{palette.%s.%s.%s}" % (key, fam, steps[j])
+                node["$value"] = "{palette.%s.%s.%s}" % (pkey, fam, steps[j])
                 if not gate.failures(gate.evaluate({key: mode_values(tokens)[key]}, pairs, cfg, only={names[i]})):
                     break
                 j += direction
             else:
                 node["$value"] = old
-                raise ContrastError(f"상태 단계를 벌릴 수 없다(palette.{key}.{fam} 끝에 닿음): {names[i]} — 기본색을 덜 극단적인 단계로 정할 것")
+                raise ContrastError(f"상태 단계를 벌릴 수 없다(palette.{pkey}.{fam} 끝에 닿음): {names[i]} — 기본색을 덜 극단적인 단계로 정할 것")
             ni[i] = j
             node.setdefault("$extensions", {})["ux-baseline.contrast-fix"] = f"{old} → {node['$value']}"
             log.append({"mode": key, "token": names[i], "from": old, "to": node["$value"],
@@ -241,9 +315,11 @@ def autofix_contrast(tokens: dict, cfg: dict | None = None, pairs: dict | None =
             path = sem.get(target)
             ref = REF.match(_node(tokens, path)["$value"]) if path and isinstance(_node(tokens, path)["$value"], str) else None
             pal = ref.group(1).split(".") if ref else []
-            if not (len(pal) == 4 and pal[0] == "palette" and pal[1] == key):
+            # 같은 팔레트 모드·계열 안에서만 옮긴다(KRDS 는 일부 밝은 화면 토큰이 선명한 화면 팔레트를 가리킨다)
+            pkey = pal[1] if len(pal) == 4 else m["palette"]
+            if not (len(pal) == 4 and pal[0] == "palette"):
                 raise ContrastError("자동 보정 불가(팔레트 단계에 바로 연결된 토큰이 아니다): " + gate.describe(r))
-            fam = _node(tokens, ("palette", key, pal[2]))
+            fam = _node(tokens, ("palette", pkey, pal[2]))
             steps = sorted((k for k in fam if not k.startswith("$")), key=lambda x: float(x))
             cur = steps.index(pal[3])
             node = _node(tokens, path)
@@ -252,20 +328,20 @@ def autofix_contrast(tokens: dict, cfg: dict | None = None, pairs: dict | None =
             for step in sorted(steps, key=lambda s_: (abs(steps.index(s_) - cur), steps.index(s_))):
                 if step == pal[3]:
                     continue
-                node["$value"] = "{palette.%s.%s.%s}" % (key, pal[2], step)
+                node["$value"] = "{palette.%s.%s.%s}" % (pkey, pal[2], step)
                 if not gate.failures(gate.evaluate({key: mode_values(tokens)[key]}, pairs, cfg, only={target})):
                     chosen = step
                     break
             if chosen is None:
                 node["$value"] = old
-                raise ContrastError(f"자동 보정 불가(같은 계열 palette.{key}.{pal[2]} 에 통과 단계가 없다): " + gate.describe(r))
+                raise ContrastError(f"자동 보정 불가(같은 계열 palette.{pkey}.{pal[2]} 에 통과 단계가 없다): " + gate.describe(r))
             node.setdefault("$extensions", {})["ux-baseline.contrast-fix"] = f"{old} → {node['$value']}"
             log.append({"mode": key, "token": target, "from": old, "to": node["$value"],
                         "because": gate.describe(r)})
         else:
             raise ContrastError("자동 보정이 끝나지 않는다(30회 초과)")
         if log:
-            _keep_state_order(tokens, key, sem, before, pairs, cfg, log)
+            _keep_state_order(tokens, key, sem, before, pairs, cfg, log, m["palette"])
     left = gate.failures(gate.evaluate(mode_values(tokens), pairs, cfg))
     if left:
         raise ContrastError("대비 미달(자동 보정 대상 밖 — 공통 모드는 tokens/base.fixes.json, 알려진 미달은 tokens/contrast.yaml exceptions):\n  "
@@ -404,8 +480,13 @@ def build_css(tokens: dict) -> str:
             root.append(line)
     mode_blocks = []
     for m in MODES:
-        if m["selector"]:
-            mode_blocks += [m["comment"], f'{m["selector"]} {{', *modes[m["key"]], "}", ""]
+        if not m["selector"]:
+            continue
+        body = ([f'  color-scheme: {m["color_scheme"]};'] if m.get("color_scheme") else []) + modes[m["key"]]
+        mode_blocks.append(m["comment"])
+        if m.get("media"):
+            mode_blocks += [f'@media {m["media"]} {{', f'  {m["media_selector"]} {{', *["  " + x for x in body], "  }", "}"]
+        mode_blocks += [f'{m["selector"]} {{', *body, "}", ""]
     return "\n".join([
         "/* ux-baseline 디자인 토큰 — 자동 생성(scripts/build_tokens.py). 직접 고치지 않는다. */",
         "/* 1rem = 16px(브라우저 기본) 기준. 루트 font-size 를 px로 고정하지 않는다(TYPO-026). */",

@@ -77,6 +77,7 @@ HTML·CSS·컴포넌트를 만들거나 고칠 때 이 구역을 따른다.
 
 ### 파일
 - 페이지는 \`${cfg.cssDir}/tokens.css\` → \`${cfg.cssDir}/base.css\` → 프로젝트 CSS 순서로 불러온다. 번들러를 쓰면 \`@import "ux-baseline/tokens.css";\` 로 가져와도 된다.
+- 다크 모드는 시스템 설정을 따른다. 사용자가 고르게 하려면 \`<head>\` 에서 CSS 앞에 \`${cfg.cssDir}/color-scheme.js\` 를 동기 스크립트로 불러오고 \`uxbColorScheme.set("light" | "dark" | "system")\` 을 쓴다(새로 고칠 때 깜빡임 방지).
 - 카테고리별 상세 룰과 컴포넌트 규격(표준 마크업·CSS): \`${SKILL_DIR}/\` — \`SKILL.md\` 부터 읽는다.
 
 ${core.trim()}
@@ -88,7 +89,7 @@ function installManaged(cfg) {
   // 토큰·기본 스타일
   const cssDir = join(CWD, cfg.cssDir);
   mkdirSync(cssDir, { recursive: true });
-  for (const [src, name] of [["tokens/build/tokens.css", "tokens.css"], ["tokens/base.css", "base.css"]]) {
+  for (const [src, name] of [["tokens/build/tokens.css", "tokens.css"], ["tokens/base.css", "base.css"], ["tokens/color-scheme.js", "color-scheme.js"]]) {
     const header = `/* ux-baseline v${VERSION} — npx ux-baseline update 가 다시 쓴다. 손으로 고치지 않는다. */\n`;
     writeFileSync(join(cssDir, name), header + readFileSync(join(PKG_DIR, src), "utf8"));
     log(`  갱신  ${cfg.cssDir}/${name}`);

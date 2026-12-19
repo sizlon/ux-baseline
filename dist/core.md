@@ -5,6 +5,7 @@
 
 ## 작업 방식
 - 페이지는 `tokens.css`(디자인 토큰) → `base.css`(기본 스타일: box-sizing, 한국어 줄바꿈, 행간) → 프로젝트 CSS 순서로 불러온다.
+- 색 모드: 밝은 화면·다크(시스템 설정 또는 `<html data-color-scheme="dark|light">`)·선명한 화면(`data-theme="high-contrast"`, 가장 우선). 색은 의미 토큰만 쓰면 모드가 저절로 바뀐다. 사용자 선택은 `color-scheme.js`.
 - 색·간격·글자·반경·그림자·모션 값은 디자인 토큰(CSS 변수)만 쓴다. 토큰에 없는 값을 직접 쓰지 않는다.
 - 초점 표시(outline)를 없애지 않는다. 스크립트로 초점을 옮기는 제목·영역(tabindex="-1")도 마찬가지다.
 - UI를 만든 뒤 자동 검사(axe-core, stylelint, html-validate 등)를 돌리고 위반을 고친다. "지켰다"는 자기 보고는 검증이 아니다 — 검사 결과를 보고한다.

@@ -54,7 +54,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   border: var(--border-width-variable-regular) solid var(--color-button-primary-fill);
   border-radius: var(--radius-medium1);
   background-color: var(--color-button-primary-fill);
-  color: var(--color-text-inverse-static);
+  color: var(--color-text-on-primary);
   font-size: var(--font-size-label-large);
   font-weight: var(--font-weight-regular);
   line-height: var(--font-line-height-none);

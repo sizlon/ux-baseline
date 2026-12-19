@@ -204,7 +204,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .calendar__day--range-start,
 .calendar__day--range-end {
   background-color: var(--color-button-primary-fill);
-  color: var(--color-text-inverse-static);
+  color: var(--color-text-on-primary);
   font-weight: var(--font-weight-bold);
 }
 .calendar__day--selected:hover,
@@ -275,7 +275,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .calendar__button--primary {
   border-color: var(--color-button-primary-fill);
   background-color: var(--color-button-primary-fill);
-  color: var(--color-text-inverse-static);
+  color: var(--color-text-on-primary);
   font-weight: var(--font-weight-bold);
 }
 ```

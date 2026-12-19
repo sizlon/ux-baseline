@@ -207,7 +207,7 @@ css: |-
   .feedback__button--primary {
     border-color: var(--color-button-primary-fill);
     background-color: var(--color-button-primary-fill);
-    color: var(--color-text-inverse-static);
+    color: var(--color-text-on-primary);
     font-weight: var(--font-weight-bold);
   }
   .feedback__button--primary:hover {
