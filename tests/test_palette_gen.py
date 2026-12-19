@@ -70,6 +70,16 @@ class PaletteGenerator(unittest.TestCase):
         r = subprocess.run([node, str(REPO / "scripts/palette_gen.check.mjs")], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
+    def test_theme_picker_matches_vectors(self):
+        """tools/theme-picker/index.html 의 생성 함수가 시험 벡터와 같은 hex 를 낸다."""
+        import shutil
+        import subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node 없음")
+        r = subprocess.run([node, str(REPO / "scripts/theme_picker.check.mjs")], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
 
 class ThemeBrand(unittest.TestCase):
     def write(self, d, name, data):

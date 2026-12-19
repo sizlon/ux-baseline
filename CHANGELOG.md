@@ -9,6 +9,10 @@
 ## 0.3.0 — 미배포 (feat/theming)
 테마 교체 구조. 토큰 이름은 그대로다. 컴포넌트 CSS 일부가 바뀌어(아래) 기존 프로젝트의 `check` 에 새 경고가 날 수 있다.
 
+Documentation (entries from here on are written in English)
+- English is now the default for human-facing docs: `README.md`, `docs/theming.md`, `docs/palette-generator.md`, `docs/adoption.md`. The Korean versions moved to `*.ko.md` alongside them, with language links at the top of each file. Rule texts (`rules/`, `conflicts/`, `components/`) stay in Korean for now.
+- Theme picker `tools/theme-picker/index.html` (English, single HTML file): pick a primary color, compare the muted · default · vivid palettes on sample screens, and copy or download the theme file. Its generator is checked against the test vectors by `scripts/theme_picker.check.mjs` (run from `tests/test_palette_gen.py`).
+
 테마
 - 테마 파일 `themes/<이름>.theme.json`: `extends`, `brand`(주조색 → 11단계 생성), `overrides`(값 직접 지정), `locales`(글꼴). 스키마 검사. 기본 테마 `zinc`
 - 색 단계 생성기 `scripts/palette_gen.py`: OKLCH, 후보 3벌(muted·default·vivid), 기준 단계 지정. 결정적이며 수치와 시험 벡터를 [docs/palette-generator.md](docs/palette-generator.md)·`tests/vectors/` 에 공개

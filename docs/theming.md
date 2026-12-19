@@ -1,16 +1,18 @@
-# 테마 만들기
+**English** | [한국어](theming.ko.md)
 
-한 사이트의 모습은 세 겹으로 정한다.
+# Making a theme
 
-| 겹 | 바뀌는 것 | 파일 |
+A site's appearance is set in three layers.
+
+| Layer | What changes | File |
 |---|---|---|
-| 브랜드 테마 | 색·반경 같은 토큰 값 | `themes/<이름>.theme.json` |
-| 언어 팩 | 글꼴·줄 간격·줄바꿈 | `locales/<lang>.pack.json` (+ 테마의 `locales`) |
-| 공통 기준 | 접근성 기준(대비·초점·대상 크기)과 선명한 화면 | 바꾸지 않는다 |
+| Brand theme | token values such as colors and radii | `themes/<name>.theme.json` |
+| Language pack | fonts, line height, line breaking | `locales/<lang>.pack.json` (+ the theme's `locales`) |
+| Shared baseline | accessibility thresholds (contrast, focus, target size) and high contrast | not changed |
 
-테마는 토큰의 **값과 연결**만 바꾼다. 토큰 이름·구조·컴포넌트 CSS는 그대로라서, 테마를 바꿔도 컴포넌트 규격과 검사는 같다.
+A theme changes only token **values and references**. Token names, structure and component CSS stay the same, so component specs and checks are unchanged when the theme changes.
 
-## 1. 가장 작은 테마 — 주조색 하나
+## 1. The smallest theme — one primary color
 
 ```json
 {
@@ -26,20 +28,20 @@
 }
 ```
 
-- **`extends`**: 부모 테마. 기본 테마 `zinc`(shadcn/ui 느낌)를 물려받고 다른 것만 적는다.
-- **`brand.colors`**: 계열(primary·secondary·danger·warning·success·information·point)마다 기준색 하나를 적으면 11단계(5…95)를 만든다.
-  - 알고리즘과 정확한 수치: [palette-generator.md](palette-generator.md)
-- **`brand.variant`**: 같은 기준색의 후보 3벌 중 하나. 밝기는 같고 채도만 다르다.
-  - `muted`: 상대 채도 × 0.8
+- **`extends`**: the parent theme. It inherits the default theme `zinc` (shadcn/ui-like) and lists only what differs.
+- **`brand.colors`**: give one base color per family (primary · secondary · danger · warning · success · information · point) and 11 steps (5…95) are generated.
+  - Algorithm and exact numbers: [palette-generator.md](palette-generator.md)
+- **`brand.variant`**: one of three candidates from the same base color. Lightness is the same; only chroma differs.
+  - `muted`: relative chroma × 0.8
   - `default`
   - `vivid`: × 1.2
-  - 미리 보기: `python scripts/palette_gen.py "#4f46e5" --anchor 500 --variant vivid`
-- **`brand.anchor`**: 기준색을 놓을 단계. 버튼 채움 색(`color-button-primary-fill` = `primary.50`)이 기준색과 정확히 같아야 하면 `"500"`(= KRDS 50)으로 둔다.
-  - `auto`(기본)는 밝기가 가장 가까운 단계에 놓는다.
+  - Preview: `python scripts/palette_gen.py "#4f46e5" --anchor 500 --variant vivid`
+- **`brand.anchor`**: the step where the base color is placed. If the button fill (`color-button-primary-fill` = `primary.50`) must equal the base color exactly, use `"500"` (= KRDS 50).
+  - `auto` (default) places it on the step with the nearest lightness.
 
-## 2. 값 직접 지정 — `overrides`
+## 2. Setting values directly — `overrides`
 
-생성한 값이나 물려받은 값을 토큰 경로로 덮는다. 모든 항목에 값의 근거(`source`)를 적는다.
+Overrides generated or inherited values by token path. Every entry states the reason for its value (`source`).
 
 ```json
 "overrides": {
@@ -50,72 +52,72 @@
 }
 ```
 
-| 경로 | 뜻 |
+| Path | Meaning |
 |---|---|
-| `palette.light.<계열>.<단계>` | 팔레트 원색(`#rrggbb`) |
-| `theme.light.color.…` | 밝은 화면 의미 토큰. 팔레트 참조 `{palette.light.…}` 또는 색 |
-| `theme.dark.color.…` | 다크 의미 토큰(아래 3절) |
-| `radius.…`, `shadow.…` 등 | 모드와 무관한 토큰. 크기는 DTCG 형식 `{ "value": 0.5, "unit": "rem" }` |
+| `palette.light.<family>.<step>` | raw palette color (`#rrggbb`) |
+| `theme.light.color.…` | light-mode semantic token. A palette reference `{palette.light.…}` or a color |
+| `theme.dark.color.…` | dark semantic token (section 3) |
+| `radius.…`, `shadow.…` etc. | mode-independent tokens. Dimensions use the DTCG form `{ "value": 0.5, "unit": "rem" }` |
 
-- **적용 순서**: 부모 테마 → 이 테마의 `brand` 생성 값 → 이 테마의 `overrides`. 직접 지정이 언제나 이긴다.
-- **오류가 되는 것**
-  - 없는 토큰 경로
-  - 없는 참조
-  - `source` 빠짐(스키마)
-  - `palette.high-contrast.*`·`theme.high-contrast.*` — 선명한 화면은 브랜드와 무관한 공통 모드라 `tokens/base.fixes.json`에서만 바꾼다.
+- **Order**: parent theme → values generated from this theme's `brand` → this theme's `overrides`. Direct values always win.
+- **Errors**
+  - a token path that does not exist
+  - a reference that does not exist
+  - a missing `source` (schema)
+  - `palette.high-contrast.*` · `theme.high-contrast.*` — high contrast is a shared mode independent of brand and is changed only in `tokens/base.fixes.json`.
 
-## 3. 다크 모드
+## 3. Dark mode
 
-다크 값은 밝은 화면 값에서 저절로 만든다(`derive_dark`).
+Dark values are derived automatically from the light values (`derive_dark`).
 
-1. 의미 토큰이 가리키는 팔레트 단계를 같은 계열 안에서 뒤집는다(`100 − 단계`, 가장 가까운 단계).
-   - 예: `gray.5` → `gray.95`
-2. 그대로 두는 것:
-   - `*-static` 토큰
-   - `text-on-*` 토큰(채움 위 글자)
-   - 반투명(alpha) 계열
-   - 팔레트를 가리키지 않는 값
-3. 그 뒤에 테마의 `theme.dark.*`를 덮는다. 바탕·글자 단계처럼 뒤집기만으로 어색한 곳은 여기서 직접 정한다. `zinc`의 `theme.dark.*`가 예다.
+1. The palette step a semantic token points to is flipped within the same family (`100 − step`, nearest step).
+   - e.g. `gray.5` → `gray.95`
+2. Left unchanged:
+   - `*-static` tokens
+   - `text-on-*` tokens (text on a fill)
+   - the translucent (alpha) family
+   - values that do not point to the palette
+3. Then the theme's `theme.dark.*` is applied on top. Where flipping alone looks wrong, such as background and text steps, set the value here directly. `zinc`'s `theme.dark.*` is an example.
 
-사이트에서는 시스템 설정을 따르거나 `<html data-color-scheme="dark|light">`로 고른다. 사용자 선택 저장은 `color-scheme.js`가 맡는다.
+On the site, follow the system setting or choose with `<html data-color-scheme="dark|light">`. `color-scheme.js` stores the user's choice.
 
-## 4. 대비 게이트 — 빌드가 막는다
+## 4. Contrast gate — the build blocks it
 
-빌드할 때마다 컴포넌트 CSS에서 실제로 함께 쓰는 글자·아이콘·경계 ↔ 바탕 짝을 모드마다 잰다.
+On every build, the text · icon · boundary ↔ background pairs actually used together in component CSS are measured for each mode.
 
-- **기준**
-  - 글자 4.5:1(선명한 화면 7:1)
-  - 아이콘·컨트롤 경계·차트 색 3:1
-- **자동 보정**: 밝은 화면·다크에서 미달이면 같은 계열의 가장 가까운 통과 단계로 옮긴다.
-  - 채움 위 글자는 채움 색을 옮긴다.
-  - 기본 → hover → pressed 순서(COLOR-007)는 유지한다.
-- **보정 기록**: 빌드 출력과 `--report <파일>`에 남는다.
-- **실패**: 보정해도 통과하지 못하면 빌드가 실패한다. 값을 바꾸거나, 근거가 있는 예외만 `tokens/contrast.yaml`에 사유와 함께 적는다.
+- **Thresholds**
+  - text 4.5:1 (high contrast 7:1)
+  - icons · control boundaries · chart colors 3:1
+- **Automatic correction**: if light or dark falls short, the token moves to the nearest passing step in the same family.
+  - Text on a fill moves the fill color.
+  - The default → hover → pressed order (COLOR-007) is kept.
+- **Correction log**: in the build output and in `--report <file>`.
+- **Failure**: if correction cannot make it pass, the build fails. Change the value, or list only justified exceptions with reasons in `tokens/contrast.yaml`.
 
-자세한 규칙: [palette-generator.md 7절](palette-generator.md#7-대비-보정-규칙-생성-뒤-빌드-단계)
+Detailed rules: [palette-generator.md section 7](palette-generator.md#7-contrast-correction-rules-after-generation-at-build-time)
 
-## 5. 모양 — 반경·테두리
+## 5. Shape — radius and borders
 
-반경·테두리 두께는 컴포넌트 종류(`kind`)별 기준표 `tokens/shape-standards.yaml`을 따르고, 검사기가 확인한다.
+Radius and border width follow the per-component-kind (`kind`) table `tokens/shape-standards.yaml`, and the checkers verify it.
 
-- lint `ux-baseline/token-family`: 속성마다 그 계열의 토큰만
-- lint `ux-baseline/radius-by-height`: 높이 × 0.125
+- lint `ux-baseline/token-family`: each property only takes tokens of its own family
+- lint `ux-baseline/radius-by-height`: height × 0.125
 
-테마에서 `radius.*` 값을 바꾸면 같은 종류의 컴포넌트가 함께 바뀐다. 컴포넌트마다 다른 반경을 주지 않는다.
+Changing `radius.*` in a theme changes every component of the same kind together. Do not give individual components different radii.
 
-## 6. 글꼴과 언어 — 언어 팩
+## 6. Fonts and languages — language packs
 
-- **기본 언어 팩**
-  - `ko`: Pretendard(함께 배포, SIL OFL 1.1), `word-break: keep-all`
+- **Default language packs**
+  - `ko`: Pretendard (bundled, SIL OFL 1.1), `word-break: keep-all`
   - `en`: Inter
   - `ja`: Noto Sans JP
-  - Inter·Noto Sans JP는 함께 넣지 않았다. 사이트가 불러오지 않으면 시스템 글꼴로 보인다.
-- **전환**: `<html lang>`으로 바뀐다. 한 페이지 안에서 `<span lang="en">`처럼 섞어 써도 된다.
-  - `tokens.css`의 `[lang|="xx"]` 블록이 글꼴·줄바꿈을 다시 지정한다.
-  - 한국어 안의 다른 언어는 keep-all을 물려받지 않는다.
-- **Pretendard 쓰기**: `fonts.css`를 `tokens.css` 앞에 불러온다. 한글 서브셋이라 쓰인 글자의 파일만 내려받는다.
-- **keep-all**: 언어 팩에만 둔다. 컴포넌트 CSS에 다시 쓰면 lint(`ux-baseline/keep-all-lang-ko`)가 경고한다.
-- **브랜드 글꼴**은 테마의 `locales`로 바꾼다. `font.family.base`를 `overrides`로 바꾸면 오류다.
+  - Inter and Noto Sans JP are not bundled. If the site does not load them, system fonts are used.
+- **Switching**: follows `<html lang>`. Mixing within a page, such as `<span lang="en">`, also works.
+  - The `[lang|="xx"]` blocks in `tokens.css` set the font and line breaking again.
+  - Another language inside Korean text does not inherit keep-all.
+- **Using Pretendard**: load `fonts.css` before `tokens.css`. It is split into Hangul subsets, so only the files for the characters used are downloaded.
+- **keep-all**: lives only in the language pack. Writing it again in component CSS triggers a lint warning (`ux-baseline/keep-all-lang-ko`).
+- **Brand fonts** are changed through the theme's `locales`. Changing `font.family.base` through `overrides` is an error.
 
   ```json
   "locales": {
@@ -124,39 +126,39 @@
   }
   ```
 
-  - 바꿀 수 있는 것은 `font_family`(마지막은 generic family, TYPO-030)와 `line_height`(1.5 이상, TYPO-004)뿐이다.
-  - KRDS 표준형 서비스(TYPO-010)는 `ko.font_family`를 `["Pretendard GOV", …]`로 두고, 그 글꼴은 사이트가 불러온다.
-- **오른쪽에서 왼쪽 언어**: `<html dir="rtl">`. 컴포넌트는 논리 방향 속성(LAYOUT-060)만 써서 배치가 저절로 뒤집힌다.
-  - 방향 아이콘·`translateX`만 `:dir(rtl)`에서 따로 뒤집었다.
+  - Only `font_family` (ending in a generic family, TYPO-030) and `line_height` (1.5 or more, TYPO-004) can change.
+  - KRDS standard-type services (TYPO-010) set `ko.font_family` to `["Pretendard GOV", …]`, and the site loads that font.
+- **Right-to-left languages**: `<html dir="rtl">`. Components use only logical properties (LAYOUT-060), so the layout flips by itself.
+  - Only direction icons and `translateX` are flipped separately under `:dir(rtl)`.
 
-## 7. 빌드와 사용
+## 7. Building and using
 
 ```sh
 python scripts/build_tokens.py --theme themes/acme.theme.json \
   --out-css build/acme/tokens.css --out-json build/acme/tokens.json --report build/acme/contrast.md
 ```
 
-- 저장소 기본 산출물(`tokens/build/tokens.css`)은 `zinc` 테마다. 다른 테마는 출력 경로를 따로 준다.
-- 사이트에서는 빌드한 `tokens.css`를 `vendor/ux-baseline/tokens.css` 대신 불러온다.
-  - `npx ux-baseline update`는 vendor 폴더의 파일만 다시 쓰므로, 테마 산출물은 그 밖에 둔다.
-- 테마를 고치면 같은 명령으로 다시 빌드한다. 대비 게이트·스키마 검사가 함께 돈다.
+- The repository's default output (`tokens/build/tokens.css`) is the `zinc` theme. For other themes, give separate output paths.
+- On the site, load the built `tokens.css` instead of `vendor/ux-baseline/tokens.css`.
+  - `npx ux-baseline update` rewrites only files in the vendor folder, so keep theme outputs outside it.
+- After editing a theme, rebuild with the same command. The contrast gate and schema checks run with it.
 
-## 8. 디자인 시스템(claude.ai)에 반영
+## 8. Syncing to the design system (claude.ai)
 
-claude.ai 의 "UX Baseline design system" 토큰은 저장소에서 만든다.
+The tokens of the "UX Baseline design system" on claude.ai are generated from this repository.
 
 ```sh
-python scripts/ds_sync.py --out build/design-system     # tokens.json·tokens.css·fonts/pretendard/
-python scripts/ds_sync.py --check                       # 만들지 않고 검사만(validate.py 도 같은 검사를 돌린다)
+python scripts/ds_sync.py --out build/design-system     # tokens.json · tokens.css · fonts/pretendard/
+python scripts/ds_sync.py --check                       # check only, generate nothing (validate.py runs the same check)
 ```
 
-- **정본은 `tokens/design-system.yaml`**이다. 토큰 설명 문구, 대비를 잴 짝, 글자 스타일 묶음과 견본 문구가 들어 있다. 설명을 고칠 때는 디자인 시스템이 아니라 이 파일을 고친다.
-- **생성하는 것**
-  - 모든 값
-  - 테마 3개(기본·다크·선명한 화면)의 대비 수치. 계산은 대비 게이트와 같다.
-  - 기준 미달 문장. KRDS 원본 미달은 선명한 화면과 `tokens/contrast.yaml` 예외로 판단한다.
-  - 테두리 3:1 분류
-  - 팔레트의 흰색·검정 대비
-  - 글자 스타일 설명
-- **토큰을 더하면** 이 파일에도 설명을 더해야 한다. 빠지면 `validate.py`가 오류를 낸다.
-- **올리는 일(design-sync)은 사람이 한다.** 나온 폴더를 확인한 뒤 올린다. 컴포넌트 미리보기(디자인 시스템의 components/)는 이 스크립트 범위 밖이다.
+- **The source is `tokens/design-system.yaml`.** It holds the token descriptions, the pairs to measure contrast for, and the type style groups with sample text. To change a description, edit this file, not the design system.
+- **What is generated**
+  - every value
+  - contrast figures for the three themes (기본 default · 다크 dark · 선명한 화면 high contrast), computed the same way as the contrast gate
+  - below-threshold notes. Failures of original KRDS values are identified by high-contrast mode and the `tokens/contrast.yaml` exceptions.
+  - the 3:1 boundary classification
+  - white and black contrast for palette colors
+  - type style descriptions
+- **When you add a token**, add its description to this file too. If it is missing, `validate.py` reports an error.
+- **Uploading (design-sync) is done by a person**, after checking the output folder. Component previews (components/ in the design system) are outside this script's scope.

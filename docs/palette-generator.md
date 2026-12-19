@@ -1,30 +1,32 @@
-# 색 단계 생성기 — 알고리즘 명세 (버전 1)
+**English** | [한국어](palette-generator.ko.md)
 
-기준색 하나에서 팔레트 11단계를 만든다. 규칙 기반이며 결정적이다. 같은 입력을 넣으면 언제나 같은 출력이 나오고, AI나 난수는 쓰지 않는다.
+# Palette generator — algorithm specification (version 1)
 
-- 구현(정본): `scripts/palette_gen.py`
-- 기대 출력: `tests/vectors/palette-generator.json`
-  - 다른 구현(예: claude.ai 고르기 도구)은 이 파일의 모든 경우에서 hex가 같아야 한다.
-- 상수를 바꾸면 `ALGORITHM_VERSION`을 올리고, 이 문서와 벡터(`python scripts/palette_gen.py --write-vectors`)를 함께 고친다.
+Generates an 11-step palette from one base color. It is rule-based and deterministic: the same input always gives the same output, and no AI or randomness is involved.
 
-## 1. 입력과 출력
+- Implementation (canonical): `scripts/palette_gen.py`
+- Expected output: `tests/vectors/palette-generator.json`
+  - Other implementations (e.g. the claude.ai picker tool) must produce identical hex values for every case in this file.
+- If you change a constant, bump `ALGORITHM_VERSION` and update this document and the vectors (`python scripts/palette_gen.py --write-vectors`) together.
 
-| 입력 | 값 | 기본 |
+## 1. Input and output
+
+| Input | Value | Default |
 |---|---|---|
-| 기준색 | `#rrggbb`. `#rgb`는 펼쳐서 읽고, 출력 `input`은 소문자 6자리다 | — |
+| base color | `#rrggbb`. `#rgb` is expanded; the output `input` is 6 lowercase digits | — |
 | `variant` | `muted` · `default` · `vivid` | `default` |
-| `anchor` | `auto`, KRDS 단계(`5` `10` `20` … `90` `95`), Tailwind 이름(`100` `200` … `900` `950`) | `auto` |
+| `anchor` | `auto`, a KRDS step (`5` `10` `20` … `90` `95`), a Tailwind name (`100` `200` … `900` `950`) | `auto` |
 
-- `anchor` 해석 순서: KRDS 단계 목록에 있으면 KRDS 단계로 읽는다. 그래서 `"50"`은 KRDS 50(= Tailwind 500)이다. Tailwind 50은 KRDS `"5"`로 준다.
-- 출력은 11단계 hex다.
+- How `anchor` is read: if it is in the KRDS step list, it is a KRDS step. So `"50"` is KRDS 50 (= Tailwind 500). Give Tailwind 50 as KRDS `"5"`.
+- The output is 11 hex steps.
 
 | KRDS | 5 | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 | 95 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Tailwind | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950 |
 
-## 2. 상수
+## 2. Constants
 
-| 단계 | 목표 밝기 `L_TARGET` (OKLCH L) | 상대 채도 곡선 `REL_CURVE` |
+| Step | Target lightness `L_TARGET` (OKLCH L) | Relative chroma curve `REL_CURVE` |
 |---|---|---|
 | 5 | 0.975 | 0.60 |
 | 10 | 0.935 | 0.70 |
@@ -38,24 +40,24 @@
 | 90 | 0.370 | 0.90 |
 | 95 | 0.270 | 0.85 |
 
-| 이름 | 값 | 뜻 |
+| Name | Value | Meaning |
 |---|---|---|
-| `VARIANTS` | muted **0.80**, default **1.00**, vivid **1.20** | 상대 채도에 곱한다 |
-| `GAMUT_EPS` | 1e-9 | sRGB 안인지 판정할 때의 허용 오차 |
-| `BISECT_STEPS` | 30 | 이분 탐색 횟수 |
-| `CMAX_HI` | 0.5 | 최대 채도 탐색의 상한 |
+| `VARIANTS` | muted **0.80**, default **1.00**, vivid **1.20** | multiplies the relative chroma |
+| `GAMUT_EPS` | 1e-9 | tolerance when deciding whether a color is inside sRGB |
+| `BISECT_STEPS` | 30 | number of bisection iterations |
+| `CMAX_HI` | 0.5 | upper bound of the maximum-chroma search |
 
-**상대 채도**는 C / Cmax(L, H)다. Cmax는 그 밝기와 색상에서 sRGB가 낼 수 있는 최대 채도다. 절대 채도에 계수를 곱하면 원래 진한 색은 sRGB 경계에서 잘려 변형끼리 차이가 사라지므로, 상대 채도를 쓴다.
+**Relative chroma** is C / Cmax(L, H), where Cmax is the largest chroma sRGB can show at that lightness and hue. Multiplying absolute chroma by a factor would clip already-saturated colors at the sRGB boundary so the variants would stop differing; relative chroma avoids that.
 
-## 3. 색 공간 변환
+## 3. Color space conversion
 
-모든 계산은 IEEE 754 배정밀도(64비트) 실수로 한다.
+All arithmetic uses IEEE 754 double precision (64-bit).
 
-**sRGB ↔ 선형 sRGB** (채널값은 0~1)
-- 선형으로: `c <= 0.04045` 이면 `c / 12.92`, 아니면 `((c + 0.055) / 1.055) ^ 2.4`
-- sRGB로: `x <= 0.0031308` 이면 `12.92 * x`, 아니면 `1.055 * x ^ (1/2.4) - 0.055`
+**sRGB ↔ linear sRGB** (channel values 0–1)
+- to linear: `c / 12.92` if `c <= 0.04045`, otherwise `((c + 0.055) / 1.055) ^ 2.4`
+- to sRGB: `12.92 * x` if `x <= 0.0031308`, otherwise `1.055 * x ^ (1/2.4) - 0.055`
 
-**선형 sRGB ↔ OKLab**: Björn Ottosson, "A perceptual color space for image processing"(2020-12-23 게시, 2021-01-25 갱신 행렬), https://bottosson.github.io/posts/oklab/ (2026-12-19 원문 확인). 코드는 공개 도메인, 또는 MIT 라이선스다.
+**linear sRGB ↔ OKLab**: Björn Ottosson, "A perceptual color space for image processing" (published 2020-12-23, matrices updated 2021-01-25), https://bottosson.github.io/posts/oklab/ (original checked 2026-12-19). The code is public domain or MIT licensed.
 
 ```
 l = 0.4122214708*r + 0.5363325363*g + 0.0514459929*b
@@ -70,62 +72,62 @@ b = 0.0259040371*l_ + 0.7827717662*m_ - 0.8086757660*s_
 l_ = L + 0.3963377774*a + 0.2158037573*b
 m_ = L - 0.1055613458*a - 0.0638541728*b
 s_ = L - 0.0894841775*a - 1.2914855480*b
-l = l_^3; m = m_^3; s = s_^3            (l_*l_*l_ 로 계산)
+l = l_^3; m = m_^3; s = s_^3            (computed as l_*l_*l_)
 r = +4.0767416621*l - 3.3077115913*m + 0.2309699292*s
 g = -1.2684380046*l + 2.6097574011*m - 0.3413193965*s
 b = -0.0041960863*l - 0.7034186147*m + 1.7076147010*s
 ```
 
-`cbrt`는 실수 세제곱근이다. Python은 `math.cbrt`, JavaScript는 `Math.cbrt`를 쓴다.
+`cbrt` is the real cube root: `math.cbrt` in Python, `Math.cbrt` in JavaScript.
 
 **OKLab ↔ OKLCH**
 - `C = hypot(a, b)`
-- `H = atan2(b, a)`를 도(degree)로 바꾸고 `mod 360`(결과는 0 이상). 단 `C < 1e-4`이면 `H = 0`이다.
-- `a = C * cos(H)`, `b = C * sin(H)`. 각도는 라디안으로 바꿔서 넣는다.
+- `H = atan2(b, a)` converted to degrees, then `mod 360` (result ≥ 0). If `C < 1e-4`, `H = 0`.
+- `a = C * cos(H)`, `b = C * sin(H)`, with the angle converted to radians.
 
-**sRGB 안인지(in_gamut)**: 선형 r, g, b가 모두 `-1e-9` 이상 `1 + 1e-9` 이하.
+**Inside sRGB (in_gamut)**: linear r, g, b are all ≥ `-1e-9` and ≤ `1 + 1e-9`.
 
-**hex로**
-1. 선형값을 sRGB로 바꾼다.
-2. [0, 1]로 자른다.
-3. `floor(x * 255 + 0.5)`로 정수를 만든다(0.5는 올림).
-4. 두 자리 소문자 16진수로 쓴다.
+**To hex**
+1. Convert the linear value to sRGB.
+2. Clamp to [0, 1].
+3. Make an integer with `floor(x * 255 + 0.5)` (0.5 rounds up).
+4. Write two lowercase hex digits.
 
-## 4. 생성 절차
+## 4. Generation procedure
 
-1. **기준색 정규화**: 입력 hex를 0~1로 읽고 `round(c*255)`로 되돌려 `input`(소문자 6자리)을 만든다.
-2. **OKLCH 계산**: `input`을 OKLCH `(L0, C0, H0)`로 바꾼다.
-3. **기준 단계**
-   - `anchor`가 `auto`면 `|L_TARGET[s] - L0|`가 가장 작은 단계다. 같으면 표에서 앞(밝은) 단계다.
-   - 아니면 지정한 단계다.
-4. **단계 밝기** `L[s]`: 기준 단계는 `L0`다. 나머지는 양 끝(5단계 0.975, 95단계 0.270)을 고정하고 구간별 선형으로 옮긴다.
-   - 기준보다 밝은 단계: `0.975 + (L_TARGET[s] - 0.975) * (L0 - 0.975) / (L_TARGET[a] - 0.975)`
-   - 기준보다 어두운 단계: `0.270 + (L_TARGET[s] - 0.270) * (L0 - 0.270) / (L_TARGET[a] - 0.270)`
-   - 결과가 단계 순서대로 줄어들지 않으면(같거나 커지는 곳이 있으면) 오류다. 예: 흰색을 95단계에 지정한 경우.
-5. **최대 채도** `Cmax(L, H)`: `lo = 0`, `hi = 0.5`로 두고 30회 이분 탐색한다.
+1. **Normalize the base color**: read the input hex as 0–1 and convert back with `round(c*255)` to get `input` (6 lowercase digits).
+2. **Compute OKLCH**: convert `input` to OKLCH `(L0, C0, H0)`.
+3. **Anchor step**
+   - If `anchor` is `auto`, the step with the smallest `|L_TARGET[s] - L0|`. On a tie, the earlier (lighter) step in the table.
+   - Otherwise the given step.
+4. **Step lightness** `L[s]`: the anchor step is `L0`. The other steps keep both ends fixed (step 5 0.975, step 95 0.270) and are moved piecewise-linearly.
+   - Steps lighter than the anchor: `0.975 + (L_TARGET[s] - 0.975) * (L0 - 0.975) / (L_TARGET[a] - 0.975)`
+   - Steps darker than the anchor: `0.270 + (L_TARGET[s] - 0.270) * (L0 - 0.270) / (L_TARGET[a] - 0.270)`
+   - If the result does not decrease strictly in step order (some step equal or larger), it is an error. Example: white anchored at step 95.
+5. **Maximum chroma** `Cmax(L, H)`: start with `lo = 0`, `hi = 0.5` and bisect 30 times.
    - `mid = (lo + hi) / 2`
-   - `(L, mid, H)`가 sRGB 안이면 `lo = mid`, 아니면 `hi = mid`
-   - 결과는 `lo`다.
-6. **기준색의 상대 채도**: `r0 = min(1, C0 / Cmax(L0, H0))`. Cmax가 0이면 `r0 = 0`이다.
-7. **단계 채도**
+   - if `(L, mid, H)` is inside sRGB, `lo = mid`, otherwise `hi = mid`
+   - the result is `lo`.
+6. **Relative chroma of the base color**: `r0 = min(1, C0 / Cmax(L0, H0))`. If Cmax is 0, `r0 = 0`.
+7. **Step chroma**
    - `rel = min(1, r0 * REL_CURVE[s] / REL_CURVE[a] * VARIANTS[variant])`
    - `C[s] = rel * Cmax(L[s], H0)`
-8. **단계 색**
-   - `variant`가 `default`이고 기준 단계면 `input`을 그대로 쓴다(변환 왕복 오차를 없애려고).
-   - 그 밖에는 `(L[s], C[s], H0)`을 hex로 바꾼다. 7단계에서 이미 Cmax 이하라 보통 sRGB 안이다.
-   - 계산 오차로 밖에 나가면, 같은 방식(lo = 0, hi = C, 30회)으로 C만 줄인다.
-   - 색상 H는 모든 단계에서 `H0`로 같다.
+8. **Step color**
+   - If `variant` is `default` and this is the anchor step, use `input` unchanged (to remove round-trip error).
+   - Otherwise convert `(L[s], C[s], H0)` to hex. After step 7 the chroma is already ≤ Cmax, so it is normally inside sRGB.
+   - If rounding error puts it outside, reduce only C the same way (lo = 0, hi = C, 30 iterations).
+   - The hue H is `H0` at every step.
 
-## 5. 후보 고르기 (muted · default · vivid)
+## 5. Choosing a candidate (muted · default · vivid)
 
-- 같은 기준색에서 `variant`만 바꾼 3벌이다. 밝기는 3벌 모두 같고 채도만 다르다.
-- muted는 상대 채도 × 0.8이라 덜 쨍하다. 기준 단계 색도 기준색보다 채도가 낮아진다.
-- vivid는 × 1.2이지만 상대 채도는 1(sRGB 한계)을 넘지 않는다.
-  - 원래 sRGB 경계까지 진한 색(예: #4f46e5, #f97316)은 vivid와 default가 거의 같다.
-  - 옅은 색이나 채도가 낮은 색일수록 차이가 크다.
-- 미리 보기: `python scripts/palette_gen.py "#4f46e5" [--anchor 500] [--json]`
+- Three sets from the same base color that differ only in `variant`. Lightness is identical across the three; only chroma differs.
+- muted is relative chroma × 0.8, so it is less intense. Even the anchor step's color has lower chroma than the base color.
+- vivid is × 1.2, but relative chroma never exceeds 1 (the sRGB limit).
+  - For colors already at the sRGB boundary (e.g. #4f46e5, #f97316), vivid and default are almost the same.
+  - The paler or less saturated the color, the larger the difference.
+- Preview: `python scripts/palette_gen.py "#4f46e5" [--anchor 500] [--json]`
 
-## 6. 테마 파일에서 쓰기
+## 6. Using it in a theme file
 
 ```json
 {
@@ -140,42 +142,42 @@ b = -0.0041960863*l - 0.7034186147*m + 1.7076147010*s
 }
 ```
 
-- **계열**: primary, secondary, danger, warning, success, information, point. gray·alpha·graphic은 생성하지 않는다.
-- **덮어쓰기 순서**: 부모 테마(extends)의 값 → 이 테마의 `brand` 생성 값 → 이 테마의 `overrides`.
-  - **직접 지정 탈출구**: 특정 단계만 손으로 고치려면 `overrides`에 `palette.light.<계열>.<단계>`를 적는다.
-- **주조색이 정확히 버튼 색이어야 할 때**: KRDS 의미 토큰은 `primary.50`을 주조색으로 쓴다(버튼 채움 `color-button-primary-fill`). 이럴 때는 `anchor`를 `"500"`(= KRDS 50)으로 둔다. `auto`면 기준색이 밝기가 가까운 단계로 가므로, 주조색 자리에 다른 단계 색이 올 수 있다.
-- **다크 모드**: 생성된 밝은 화면 팔레트에서 저절로 만들어진다(`scripts/build_tokens.py`의 `derive_dark`).
+- **Families**: primary, secondary, danger, warning, success, information, point. gray · alpha · graphic are not generated.
+- **Override order**: values of the parent theme (extends) → values generated from this theme's `brand` → this theme's `overrides`.
+  - **Manual escape hatch**: to hand-tune a single step, put `palette.light.<family>.<step>` in `overrides`.
+- **When the primary color must be exactly the button color**: KRDS semantic tokens use `primary.50` as the primary color (button fill `color-button-primary-fill`). In that case set `anchor` to `"500"` (= KRDS 50). With `auto` the base color goes to the step with the nearest lightness, so a different step's color may end up in the primary slot.
+- **Dark mode**: derived automatically from the generated light palette (`derive_dark` in `scripts/build_tokens.py`).
 
-## 7. 대비 보정 규칙 (생성 뒤, 빌드 단계)
+## 7. Contrast correction rules (after generation, at build time)
 
-생성기는 대비를 보지 않는다. 대비는 `scripts/build_tokens.py`가 빌드할 때 `tokens/contrast.yaml` 기준으로 검사하고 보정한다.
+The generator does not look at contrast. `scripts/build_tokens.py` checks and corrects contrast at build time against `tokens/contrast.yaml`.
 
-- **짝**: 컴포넌트 CSS에서 실제로 같이 쓰는 글자·아이콘·컨트롤 경계 ↔ 바탕(`scripts/contrast_gate.py`). 모드(밝은 화면·다크·선명한 화면)마다 계산한다.
-- **계산**: WCAG 2.x 상대 휘도 대비다.
-  - 반투명 색은 아래 바탕 위에 합성한다. 바탕이 반투명이면 먼저 페이지 바탕 위에 합성한다.
-  - 결과는 소수 첫째 자리에서 **버림**한다(4.49 → 4.4).
-- **기준**
-  - 글자 4.5:1, 선명한 화면은 7:1
-  - 아이콘·컨트롤 경계·차트 색 3:1
-  - 비활성 토큰은 제외
-- **보정 대상**: 테마가 바꿀 수 있는 모드(밝은 화면·다크)만 보정한다. 선명한 화면은 공통 모드라 보정하지 않는다.
-- **보정 방법**
-  1. 미달 짝마다, 채움 위 글자(이름에 `inverse`·`static`·`-on-`)는 **바탕(채움)을** 옮기고, 그 밖에는 글자·아이콘을 옮긴다.
-  2. 옮길 토큰이 가리키는 같은 팔레트 계열 안에서, 현재 단계에서 가장 가까운 단계부터 차례로 시험한다(거리가 같으면 표에서 앞 단계). 그 토큰이 들어간 모든 짝을 통과하는 첫 단계를 고른다.
-  3. 통과하는 단계가 없으면 빌드 실패다.
-  4. 기본·hover·pressed 세 토큰이 보정 뒤 같은 단계가 되면, 원래 방향(진해지는 쪽)으로 한 단계 이상씩 벌린다(COLOR-007). 끝에 닿으면 빌드 실패다.
-- **알려진 미달**(KRDS 원본 값)은 `tokens/contrast.yaml`의 `exceptions`에 사유와 함께 둔다. 목록 밖 미달은 빌드 실패다.
-- **보정 기록**: 빌드 출력, `--report <파일>`, 토큰 `$extensions["ux-baseline.contrast-fix"]`에 남는다.
+- **Pairs**: text · icon · control boundary ↔ background combinations actually used together in component CSS (`scripts/contrast_gate.py`). Computed per mode (light · dark · high contrast).
+- **Computation**: WCAG 2.x relative luminance contrast.
+  - Translucent colors are composited onto the background beneath. A translucent background is first composited onto the page background.
+  - The result is **truncated** at the first decimal place (4.49 → 4.4).
+- **Thresholds**
+  - text 4.5:1, high contrast 7:1
+  - icons · control boundaries · chart colors 3:1
+  - disabled tokens are excluded
+- **What is corrected**: only modes a theme can change (light · dark). High contrast is a shared mode and is not corrected.
+- **How**
+  1. For each failing pair, text on a fill (names containing `inverse` · `static` · `-on-`) moves **the background (fill)**; otherwise the text or icon moves.
+  2. Within the palette family the token points to, try steps starting from the one nearest the current step (on a tie, the earlier step in the table). Pick the first step that passes every pair that token appears in.
+  3. If no step passes, the build fails.
+  4. If the default · hover · pressed tokens end up on the same step after correction, spread them at least one step apart in the original direction (darker) (COLOR-007). If that hits the end of the scale, the build fails.
+- **Known failures** (original KRDS values) are listed with reasons under `exceptions` in `tokens/contrast.yaml`. Any failure not in the list fails the build.
+- **Correction log**: in the build output, in `--report <file>`, and in the token's `$extensions["ux-baseline.contrast-fix"]`.
 
-## 8. 시험 벡터
+## 8. Test vectors
 
-`tests/vectors/palette-generator.json`의 구성:
+Contents of `tests/vectors/palette-generator.json`:
 
-- `algorithm`: 알고리즘 버전
+- `algorithm`: algorithm version
 - `cases[]`:
-  - `input`, `variant`, `anchor_option`(입력. `auto` 또는 Tailwind 이름)
-  - `anchor`(결정된 KRDS 단계), `input_oklch`
-  - `steps.<KRDS 단계>`: `{hex, tailwind, oklch:[L, C, H]}`. oklch는 소수 6자리 반올림이다.
-- 입력 10색 × 3변형, 기준 단계 지정 3색 × 3변형으로 모두 39건이다. 흰색·검정·거의 무채색(#18181b)도 넣었다.
-- **맞춤 기준**: hex가 모두 같아야 한다. oklch는 참고값이다(차이 1e-6 이내).
-- `python -m unittest tests.test_palette_gen`이 정본 구현과 벡터가 같은지 확인한다.
+  - `input`, `variant`, `anchor_option` (inputs; `auto` or a Tailwind name)
+  - `anchor` (the resolved KRDS step), `input_oklch`
+  - `steps.<KRDS step>`: `{hex, tailwind, oklch:[L, C, H]}`. oklch is rounded to 6 decimals.
+- 10 input colors × 3 variants, plus 3 colors with an explicit anchor × 3 variants: 39 cases in total. White, black and a near-neutral (#18181b) are included.
+- **Match criterion**: every hex must be identical. oklch is for reference (within 1e-6).
+- `python -m unittest tests.test_palette_gen` checks that the canonical implementation matches the vectors. `node scripts/palette_gen.check.mjs` is an independent JavaScript implementation written from this specification alone.
