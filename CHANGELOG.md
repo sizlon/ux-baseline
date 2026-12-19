@@ -6,6 +6,35 @@
 - 패치: 문구·예시·오탐 수정
 0.x 동안은 마이너 버전에서도 검사가 강화될 수 있다.
 
+## 0.3.0 — 미배포 (feat/theming)
+테마 교체 구조. 토큰 이름은 그대로다. 컴포넌트 CSS 일부가 바뀌어(아래) 기존 프로젝트의 `check` 에 새 경고가 날 수 있다.
+
+테마
+- 테마 파일 `themes/<이름>.theme.json`: `extends`, `brand`(주조색 → 11단계 생성), `overrides`(값 직접 지정), `locales`(글꼴). 스키마 검사. 기본 테마 `zinc`
+- 색 단계 생성기 `scripts/palette_gen.py`: OKLCH, 후보 3벌(muted·default·vivid), 기준 단계 지정. 결정적이며 수치와 시험 벡터를 [docs/palette-generator.md](docs/palette-generator.md)·`tests/vectors/` 에 공개
+- 다크 모드: `data-color-scheme="dark|light"` 또는 시스템 설정. 밝은 화면에서 저절로 만들고 테마가 덮는다. `color-scheme.js`(사용자 선택 저장)
+- 대비 게이트: 빌드마다 컴포넌트 CSS 의 실제 색 짝을 모드별로 재고, 미달은 같은 계열 안에서 자동 보정하거나 빌드를 막는다
+- 새 토큰 `color-text-on-primary`, `layout-help-panel-width`
+
+모양
+- 컴포넌트 규격에 `kind`(control·compact·row·container·overlay·feedback·composite), 기준표 `tokens/shape-standards.yaml`
+- 새 lint: `ux-baseline/token-family`(오류 — 속성마다 그 계열 토큰만), `ux-baseline/radius-by-height`(경고, SHAPE-002)
+- 테두리 두께 리터럴·크기 리터럴도 토큰 검사 대상
+
+글꼴·언어
+- 기본 글꼴을 Pretendard GOV → Pretendard 1.3.9(SIL OFL 1.1, 400·700 한글 서브셋 함께 배포, `fonts.css`)
+- 언어 팩 `locales/`(ko·en·ja): `<html lang>` 으로 글꼴·줄바꿈 전환. keep-all 은 한국어 블록에만(컴포넌트 10개에서 제거), `overflow-wrap: anywhere` 는 전역
+- 새 룰 LAYOUT-060(가로 방향 논리 속성, SHOULD) + lint(물리 방향 속성·값 경고), 결정 CF-071
+- 새 lint `ux-baseline/keep-all-lang-ko`(경고, TYPO-017·TYPO-024)
+- 최소 RTL: 방향 아이콘·꺾쇠·토글·툴팁·스낵바가 `dir="rtl"` 을 따른다
+
+컴포넌트
+- tag: 줄바꿈 허용(nowrap 제거). breadcrumb: 축약 상태 마지막 링크 말줄임이 실제로 걸리게 수정
+- 테두리: 컨트롤 14곳 `border-width-variable-*`, 컨테이너 7곳 `static-regular`. 반경: breadcrumb 링크·icon-button 툴팁
+
+검사
+- 브라우저 검사: 색 모드 4조합(밝은·다크·선명한·다크+선명한) + 언어·글꼴·ltr/rtl 기하 검사(`trials/check-i18n.mjs`)
+
 ## 0.2.1 — 2026-10-19
 공개 저장소(github.com/ngenieer/ux-baseline)로 옮긴 첫 판. 룰·검사 내용은 0.2.0 과 같다.
 - 라이선스: 코드 MIT, 룰·결정·규격·문서 CC BY 4.0 (LICENSE). 제3자 자료 조건과 출처 표기는 NOTICE.md

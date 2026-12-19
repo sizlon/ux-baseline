@@ -392,6 +392,12 @@ def load_theme(theme: str | Path, _seen: tuple = ()) -> dict:
               and k.split(".")[1] in MODE_BY_KEY and not MODE_BY_KEY[k.split(".")[1]]["themable"]]
     if locked:
         raise ValueError(f"테마 {path.name}: 공통 모드 토큰은 테마에서 바꿀 수 없다(tokens/base.fixes.json 에서만): " + ", ".join(locked))
+    from jsonschema import Draft202012Validator
+    schema = json.loads((REPO / "schema/theme.schema.json").read_text(encoding="utf-8"))
+    errs = sorted(Draft202012Validator(schema).iter_errors(t), key=lambda e: list(e.absolute_path))
+    if errs:
+        raise ValueError(f"테마 {path.name} 형식 오류(schema/theme.schema.json): " + "; ".join(
+            f"{'.'.join(map(str, e.absolute_path)) or '(최상위)'}: {e.message}" for e in errs[:5]))
     merged: dict = {}
     if t.get("extends"):
         merged.update(load_theme(t["extends"], _seen + (path,))["overrides"])

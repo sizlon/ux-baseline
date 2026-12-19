@@ -77,14 +77,14 @@ class ThemeLocales(unittest.TestCase):
 
     def test_theme_errors(self):
         with tempfile.TemporaryDirectory() as d:
-            p = self.write(d, "a", {"extends": "zinc", "overrides": {"font.family.base": {"$value": ["X", "sans-serif"]}}})
+            p = self.write(d, "a", {"extends": "zinc", "overrides": {"font.family.base": {"$value": ["X", "sans-serif"], "source": "t"}}})
             with self.assertRaisesRegex(ValueError, "locales"):
                 bt.build(p)
             p = self.write(d, "b", {"extends": "zinc", "overrides": {}, "locales": {"fr": {"line_height": 1.6}}})
             with self.assertRaisesRegex(KeyError, "fr"):
                 bt.build(p)
             p = self.write(d, "c", {"extends": "zinc", "overrides": {}, "locales": {"ja": {"word_break": "keep-all"}}})
-            with self.assertRaisesRegex(KeyError, "word_break"):
+            with self.assertRaisesRegex(ValueError, "word_break"):  # 스키마: 테마가 바꿀 수 있는 것은 font_family·line_height 뿐
                 bt.build(p)
             p = self.write(d, "e", {"extends": "zinc", "overrides": {}, "locales": {"ko": {"font_family": ["X"]}}})
             with self.assertRaises(ValueError):

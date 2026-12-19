@@ -3,7 +3,7 @@
 어느 웹프로젝트에도 적용할 수 있는 UI/UX 룰을 모으고, 룰끼리 충돌하지 않는 하나의 체계로 만드는 저장소입니다.
 최종 산출물은 읽는 문서가 아니라 **디자인 토큰 · 컴포넌트 규격 · 자동 검사(린트) · AI 에이전트용 패키지**입니다.
 
-> **상태: 0.x 미리보기.** 확정 룰 484개(MUST 68), 충돌 결정 70건, 컴포넌트 규격 56개, 자동 검사 201개 중 146개 설정 반영.
+> **상태: 0.x 미리보기.** 확정 룰 485개(MUST 68), 충돌 결정 71건, 컴포넌트 규격 56개, 자동 검사 212개 중 157개 설정 반영.
 >
 > 한계 — 쓰기 전에 알아 둘 것
 > - **사람 전문가 검토 전이다.** 출처 원문(WCAG 2.2, KWCAG 2.2, KRDS 가이드라인 2025.08 PDF, AI 투명성 가이드라인)과의 대조와 결정 검토를 모두 AI 에이전트가 했다. 검토 과정과 찾아 고친 오류는 [trials/README.md](trials/README.md) 에 있다.
@@ -36,6 +36,20 @@ npx ux-baseline check                         # 모든 검사 → 위반을 룰 
 
 자세한 내용: [docs/adoption.md](docs/adoption.md). 변경 기록: [CHANGELOG.md](CHANGELOG.md).
 
+### 테마 만들기
+브랜드 색·반경·글꼴은 테마 파일 하나로 바꾼다.
+- 주조색 하나만 적으면 11단계 팔레트를 만든다. 후보 3벌: muted·default·vivid.
+- 다크 모드는 밝은 화면 값에서 저절로 만든다.
+- 빌드할 때 대비 게이트가 WCAG 기준 미달을 보정하거나 막는다.
+- 글꼴·줄바꿈은 언어 팩(`<html lang>`: ko·en·ja)이 맡고, 오른쪽에서 왼쪽 언어는 `<html dir="rtl">`로 뒤집힌다.
+
+```json
+{ "name": "acme", "extends": "zinc", "overrides": {},
+  "brand": { "colors": { "primary": "#4f46e5" }, "anchor": { "primary": "500" } } }
+```
+
+안내: [docs/theming.md](docs/theming.md). 색 단계 생성 알고리즘(다른 구현용 수치·시험 벡터): [docs/palette-generator.md](docs/palette-generator.md).
+
 ## 진행 단계
 
 1. **수집** — 룰 후보를 모은다. 출처를 반드시 남긴다.
@@ -52,7 +66,9 @@ schema/        룰·충돌 기록·출처 레지스트리의 JSON 스키마, 카
 rules/<CAT>/   룰 1개 = YAML 1개 (예: rules/A11Y/A11Y-001.yaml)
 sources/       출처 레지스트리 (registry.yaml) — 룰은 여기 ID로 출처를 참조
 conflicts/     충돌 해소 기록 (CF-###.yaml)
-tokens/        디자인 토큰 (W3C DTCG JSON → tokens/build/tokens.css) — 4단계
+tokens/        디자인 토큰 (W3C DTCG JSON → tokens/build/tokens.css), 글꼴(fonts.css·fonts/) — 4단계
+themes/        브랜드 테마 (기본 zinc) — docs/theming.md
+locales/       언어 팩 (ko·en·ja: 글꼴·줄바꿈)
 components/    컴포넌트 규격: 표준 마크업·CSS·상태·키보드·적용 룰 (YAML, 검사기로 검증) — 4단계
 lint/          stylelint(자체 규칙 포함)·html-validate·axe-core 설정, 룰↔검사 대응표 rule-map.yaml — 4단계
 dist/          AI용 산출물: 핵심 요약(AGENTS.md/CLAUDE.md용), 카테고리별 상세, 컴포넌트 규격, Claude 스킬 패키지 — 4단계

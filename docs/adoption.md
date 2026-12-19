@@ -38,6 +38,8 @@ npx ux-baseline init
 | `stylelint.config.mjs` | 프로젝트가 고친다 | `extends: ["ux-baseline/stylelint"]` + `ignoreFiles`. 이미 있으면 건드리지 않는다 |
 | `.htmlvalidate.json` | 프로젝트가 고친다 | 플러그인 `ux-baseline/html-validate` + 프리셋 `ux-baseline:recommended`. 이미 있으면 건드리지 않는다 |
 | `vendor/ux-baseline/tokens.css`, `base.css` | 관리 파일 | 디자인 토큰(CSS 변수)과 기본 스타일. `update` 가 다시 쓴다 |
+| `vendor/ux-baseline/color-scheme.js` | 관리 파일 | 색 모드 사용자 선택(밝은 화면·다크·시스템) 저장. `update` 가 다시 쓴다 |
+| `vendor/ux-baseline/fonts.css`, `fonts/pretendard/` | 관리 파일 | 한국어 글꼴 Pretendard(SIL OFL 1.1, LICENSE.txt 함께 배포). `update` 는 `fonts/pretendard/` 만 바꾼다 |
 | `AGENTS.md` 의 `ux-baseline` 구역 | 관리 구역 | 검사→고침 루프 지침 + MUST 룰 요약. 구역 밖의 내용은 건드리지 않는다 |
 | `CLAUDE.md` | 한 줄 추가 | `@AGENTS.md` (Claude Code 가 AGENTS.md 를 읽게) — 없으면 만들고, 있으면 줄만 더한다 |
 | `.claude/skills/ux-baseline/` | 관리 파일 | Claude 스킬: 카테고리별 상세 룰, 컴포넌트 규격 56개 |
@@ -45,7 +47,7 @@ npx ux-baseline init
 
 관리 파일·구역은 손으로 고치지 않는다. 룰이 프로젝트에 맞지 않으면 룰 저장소(ngenieer/ux-baseline)에 고칠 내용을 올린다.
 
-페이지는 `tokens.css` → `base.css` → 프로젝트 CSS 순서로 불러온다. 번들러를 쓰면 `@import "ux-baseline/tokens.css";` 처럼 패키지에서 바로 가져와도 된다(그때는 `cssDir` 사본을 쓰지 않아도 된다).
+페이지는 (`fonts.css` →) `tokens.css` → `base.css` → 프로젝트 CSS 순서로 불러온다. `fonts.css` 를 빼면 시스템 글꼴로 보인다. 언어는 `<html lang>`, 글 방향은 `<html dir>` 로 정한다. 브랜드 색·글꼴을 바꾸려면 [theming.md](theming.md). 번들러를 쓰면 `@import "ux-baseline/tokens.css";` 처럼 패키지에서 바로 가져와도 된다(그때는 `cssDir` 사본을 쓰지 않아도 된다).
 
 ## 3. `check`
 
