@@ -37,6 +37,7 @@ description: 웹 UI(HTML/CSS/컴포넌트)를 만들거나 고치거나 검토�
    - `references/components/combobox.md` — 콤보박스(입력 자동완성 목록)
    - `references/components/contextual-help.md` — 맥락적 도움말
    - `references/components/critical-alert.md` — 긴급 공지
+   - `references/components/data-table-toolbar.md` — 표 도구 모음(필터·결과 수·일괄 동작)
    - `references/components/data-table.md` — 표
    - `references/components/date-input.md` — 날짜 입력 필드
    - `references/components/disclosure.md` — 디스클로저

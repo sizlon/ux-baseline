@@ -9,6 +9,8 @@ strength: SHOULD
 statement: 표의 행·셀 자체를 클릭·선택하는 대화형 요소로 만들지 않고(열 헤더 정렬 컨트롤 제외), 데이터에 복잡한 상호작용이 필요하면 표 대신 구조화 목록을 쓴다.
 measurement:
   criteria: table 안 tr·td·th 요소에 click 핸들러, role(button·link·row 선택), tabindex가 없다. 열 헤더(thead th) 안의 정렬 버튼만 예외.
+    셀 안에 둔 네이티브 링크(a[href])·행 선택 체크박스(input[type=checkbox])는 셀 자체가 아니라 셀 안의 컨트롤로 보아 허용한다 — 이때도 행·셀에는 click
+    핸들러·role·tabindex 를 주지 않고, 행을 누르는 것으로 체크박스를 바꾸지 않는다.
   method: 개발자 도구의 이벤트 리스너 패널과 DOM 속성으로 행·셀의 대화형 여부를 확인한다.
 automation:
   feasibility: partial
@@ -40,6 +42,11 @@ examples:
 
       '
     note: 행 자체가 아니라 셀 안 링크로 이동한다.
+  - lang: html
+    code: '<tr><td><input type="checkbox" name="facility" value="small-room" aria-label="소회의실 선택"></td><th scope="row">소회의실</th><td>2시간</td></tr>
+
+      '
+    note: 행 선택은 셀 안의 네이티브 체크박스로 한다. tr·td 에는 핸들러·role·tabindex 가 없다.
   bad:
   - lang: html
     code: '<tr onclick="location.href=''/notice/1''"><td>10월 민원 처리 안내</td><td><time datetime="2026-10-18">2026.
@@ -47,11 +54,17 @@ examples:
 
       '
     note: 표 행 전체를 클릭 대상으로 만들었다.
+  - lang: html
+    code: '<tr aria-selected="true" tabindex="0" onclick="toggleRow(this)"><td>소회의실</td><td>2시간</td></tr>
+
+      '
+    note: 행을 눌러 선택한다 — 행이 대화형이 되고 선택 상태를 키보드·보조기술로 알 수 없다. 셀 안 체크박스로 바꾼다.
 needs_verification: false
 verification_note: '2026-10-18 원문 대조(curl로 KRDS 페이지 HTML을 받아 본문 텍스트를 직접 확인): 표(component_04_11) 개요 ''기본적으로 대화형 요소가
   아니기 때문에 열 제목에 데이터를 정렬하기 위한 컨트롤 요소가 포함된 상황 외에 행 전체나 데이터 셀이 대화형으로 작동하지 않는다.'', 용례 ''데이터와 관련하여 복잡한 상호작용이 필요한 경우 표
   컴포넌트 대신 구조화 목록 컴포넌트를 사용해야 한다.'' 확인. ''사용해야 한다'' → SHOULD + public-sector-must. 셀 안 링크(게시물 제목 링크)는 원문이 금지하지 않음
-  — 좋은 예로 둠.'
+  — 좋은 예로 둠. 2026-12-20 사람 결정: 셀 안의 행 선택 체크박스도 셀 안 링크와 같이 ''행·셀 자체''의 대화형이 아닌 것으로 해석해 허용(원문은 체크박스를
+  따로 언급하지 않음). 행 클릭으로 선택하는 방식은 계속 금지.'
 korean_specific: false
 tags:
 - krds

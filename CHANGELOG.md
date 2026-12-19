@@ -11,6 +11,11 @@
 ### Added
 - Component spec `combobox`: single choice from a long list (more than 20 options, FORM-037), filtered by typing. Follows the APG combobox pattern with list autocomplete (manual selection): DOM focus stays in the text box and `aria-activedescendant` points at the option. Only list values are accepted (no free text, no multi-select).
 - Rule A11Y-060 (confirmed, platformed; SHOULD): roles, states and keys of an editable combobox with list autocomplete, from the APG Combobox pattern and its list autocomplete example. Its axe-core checks (aria-required-children, aria-required-parent, aria-valid-attr-value) are configured, and the combobox spec lists it in `rules`.
+- Component spec `data-table-toolbar`: sits above a `data-table`. It has a filter form that applies only when the Apply button is pressed (FORM-002), a `role="status"` summary with the total, filtered count and visible range, an empty-result message (STATE-041), and a bulk-action form. Bulk-action buttons are never disabled; pressing one with nothing selected explains how to select (FORM-080). It is used with `pagination` below the table; page links keep the filter and sort, and the page size is fixed.
+
+### Changed
+- `data-table`: optional row selection. A native checkbox goes in a first-column cell, named by the row header through `aria-labelledby`. A visible "전체 선택" (select all) checkbox goes in the header row and turns mixed when only some rows are selected (FORM-042). The selected row also gets a background. Selection covers only the current page. The root (the scroll region) and the existing classes are unchanged.
+- LAYOUT-045: measurement now treats native controls inside a cell (links, row-selection checkboxes) as allowed. The row and the cell themselves still get no handler, role or tabindex, and clicking a row does not toggle its checkbox. This is a human decision (2026-12-20); the KRDS source does not mention checkboxes.
 
 ## 0.3.0 — 2026-12-19
 Swappable themes. Token names are unchanged (tokens were only added), but the default look, the default font and some lint rules changed — read **Breaking** before upgrading. From this release on, entries are written in English.
