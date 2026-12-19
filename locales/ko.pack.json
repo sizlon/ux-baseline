@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/locale-pack.schema.json",
+  "lang": "ko",
+  "name": "한국어",
+  "font_family": ["Pretendard", "-apple-system", "BlinkMacSystemFont", "Apple SD Gothic Neo", "Malgun Gothic", "sans-serif"],
+  "bundled_font": "Pretendard 1.3.9 (tokens/fonts.css, fonts/pretendard/) — 굵기 400·700, 한글 dynamic subset",
+  "line_height": null,
+  "word_break": "keep-all",
+  "direction": "ltr",
+  "notes": "어절 단위 줄바꿈(TYPO-017). 긴 URL·영문 어절은 base.css 의 overflow-wrap: anywhere 가 끊는다(TYPO-019)."
+}

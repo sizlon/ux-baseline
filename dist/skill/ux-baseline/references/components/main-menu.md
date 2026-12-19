@@ -207,7 +207,6 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   padding-inline: var(--space-padding-2);
   color: var(--color-text-subtle);
   font-size: var(--font-size-body-small);
-  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 .main-menu__close:focus-visible,

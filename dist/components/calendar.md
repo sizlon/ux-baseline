@@ -162,6 +162,9 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .calendar__nav:hover {
   background-color: var(--color-button-tertiary-fill-hover);
 }
+.calendar__icon:dir(rtl) {
+  scale: -1 1;
+}
 .calendar__icon {
   inline-size: var(--space-scale-10);
   block-size: var(--space-scale-10);

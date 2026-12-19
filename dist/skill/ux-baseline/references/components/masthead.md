@@ -51,7 +51,6 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .masthead__text {
   color: var(--color-text-basic);
   font-size: var(--font-size-body-small);
-  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 @media (min-width: 768px) {

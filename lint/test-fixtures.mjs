@@ -26,6 +26,7 @@ for (const r of [
   "ux-baseline/radius-percent-allowlist", "ux-baseline/feedback-not-fixed",
   "ux-baseline/flex-grid-child-no-break-word", "ux-baseline/prose-max-inline-size",
   "ux-baseline/token-family", "ux-baseline/radius-by-height", "property-disallowed-list",
+  "ux-baseline/keep-all-lang-ko",
 ]) {
   if (!badCss.includes(r)) fail(`bad.css 에서 ${r} 가 걸리지 않음 (걸린 것: ${[...new Set(badCss)].join(", ")})`);
 }

@@ -8985,12 +8985,15 @@
       "$type": "fontFamily",
       "base": {
         "$value": [
-          "Pretendard GOV",
           "Pretendard",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Apple SD Gothic Neo",
+          "Malgun Gothic",
           "sans-serif"
         ],
         "$extensions": {
-          "ux-baseline.source": "KRDS primitive.typo.font.type(Pretendard GOV) + TYPO-030(마지막에 generic family)"
+          "ux-baseline.source": "기본 언어 팩 locales/ko.pack.json 의 font_family(일반 Pretendard — 테마 교체 결정 2026-12, KRDS 는 Pretendard GOV) + TYPO-030(마지막에 generic family)"
         }
       }
     },

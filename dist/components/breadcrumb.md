@@ -70,6 +70,9 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   border-inline-end: var(--border-width-static-medium) solid var(--color-icon-gray);
   transform: rotate(45deg);
 }
+.breadcrumb__list > li + li:dir(rtl)::before {
+  transform: rotate(-45deg);
+}
 .breadcrumb__link {
   display: inline-flex;
   align-items: center;
@@ -98,7 +101,13 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .breadcrumb--collapsed .breadcrumb__ellipsis {
   display: inline-flex;
 }
+.breadcrumb--collapsed .breadcrumb__item:last-child {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
 .breadcrumb--collapsed .breadcrumb__item:last-child .breadcrumb__link {
+  display: block;
+  align-content: center;
   max-inline-size: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -120,6 +129,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 - 첫 항목은 방문 중인 서비스의 메인 화면 링크다(상위 기관 사이트 메인이 아니다)(NAV-029).
 - 경로는 한 줄로 표시한다(NAV-030). 스크립트(ResizeObserver)로 목록이 한 줄을 넘는지 재서 넘으면 breadcrumb--collapsed 를 붙여 첫 링크·마지막 링크만 보이고 사이에 말줄임표를 둔다(RESP-008).
 - 축약하지 않는 너비에서 경로 링크가 5개 이상이면 메인 화면 링크 다음 수준부터 말줄임표로 줄여 링크를 4개 이하로 보인다(NAV-031). 링크 4개 이하인데도 넘치면 마지막 링크 텍스트를 말줄임한다.
+- 축약 상태의 마지막 항목은 줄어들 수 있고(flex-shrink 1, 최소 너비 0), 마지막 링크는 block 으로 바꿔 넘치는 글자를 말줄임표로 줄인다 — inline-flex 안의 글자에는 text-overflow 가 걸리지 않는다. 링크의 최소 높이(layout-target-min, 24 CSS px)는 그대로이고 글자는 align-content center 로 가운데에 둔다(LAYOUT-002).
 - 축약된 항목은 display none 으로 숨겨 화면에 보이지 않는 링크가 초점을 받지 않게 한다(A11Y-016). 말줄임표는 장식이라 aria-hidden 으로 숨긴다(A11Y-001).
 - 경로는 ol·li 로 마크업하고 nav 의 aria-label 로 영역을 알린다(A11Y-007, A11Y-025).
 - 링크는 밑줄로 표시해 색에만 의존하지 않는다. 링크가 아닌 텍스트에는 밑줄을 쓰지 않는다(COLOR-001, TYPO-008).

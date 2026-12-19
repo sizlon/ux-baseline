@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ux-baseline/locale-pack.schema.json",
+  "title": "ux-baseline 언어 팩",
+  "description": "브랜드 테마와 따로 갈아 끼우는 언어별 글자 설정. 한 사이트 = 브랜드 테마 하나 + 언어 팩 여러 개(lang 속성으로 전환). 접근성 기준(대비 등)은 언어와 무관하게 공통이라 여기 넣지 않는다.",
+  "type": "object",
+  "required": ["lang", "name", "font_family", "word_break", "direction"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "lang": { "type": "string", "pattern": "^[a-z]{2,3}$", "description": "BCP 47 주 언어 부호. [lang|=\"xx\"]·:lang(xx) 로 쓰인다" },
+    "name": { "type": "string" },
+    "font_family": { "type": "array", "minItems": 2, "items": { "type": "string" }, "description": "글꼴 목록. 마지막은 generic family(TYPO-030)" },
+    "bundled_font": { "type": ["string", "null"], "description": "이 저장소가 함께 배포하는 글꼴(없으면 null — 사이트가 불러오거나 시스템 글꼴)" },
+    "line_height": { "type": ["number", "null"], "minimum": 1.5, "description": "본문 줄 간격 덮어쓰기. null 이면 기본(1.5). 1.5 미만 불가(TYPO-004)" },
+    "word_break": { "enum": ["normal", "keep-all"], "description": "keep-all 은 한국어에만(TYPO-017). 띄어쓰기 없는 언어에 쓰면 줄이 끊기지 않는다" },
+    "direction": { "enum": ["ltr", "rtl"], "description": "글자 방향. CSS 로 정하지 않고 html 의 dir 속성으로 정한다(W3C 국제화, LAYOUT-060)" },
+    "notes": { "type": "string" }
+  }
+}

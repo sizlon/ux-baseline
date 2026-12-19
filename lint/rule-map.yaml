@@ -1,8 +1,8 @@
 # 자동 생성(lint/build-rule-map.mjs). 확정 룰 → 검사 규칙과 설정 반영 여부. 손으로 고치지 않는다.
 summary:
   confirmed_rules: 485
-  checks: 210
-  configured: 155
+  checks: 212
+  configured: 157
 unreferenced_config:
   stylelint: []
   html-validate: 55
@@ -2478,8 +2478,11 @@ rules:
     checks: []
   TYPO-017:
     strength: MAY
-    feasibility: none
-    checks: []
+    feasibility: partial
+    checks:
+      - tool: stylelint
+        rule: ux-baseline/keep-all-lang-ko
+        configured: true
   TYPO-018:
     strength: SHOULD
     feasibility: partial
@@ -2518,8 +2521,11 @@ rules:
     checks: []
   TYPO-024:
     strength: MAY
-    feasibility: none
-    checks: []
+    feasibility: partial
+    checks:
+      - tool: stylelint
+        rule: ux-baseline/keep-all-lang-ko
+        configured: true
   TYPO-025:
     strength: SHOULD
     feasibility: partial

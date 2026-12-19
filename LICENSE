@@ -16,6 +16,7 @@ ux-baseline 라이선스
 예외
 - sources/extracts/WCAG22-A-AA.yaml — W3C 문서 원문. W3C Document License 를 따르며 위 라이선스로 다시 허락하지 않는다.
 - tokens/vendor/krds/ — KRDS 원본(공공누리 제1유형). 출처 표기 조건은 NOTICE.md.
+- tokens/fonts/pretendard/, tokens/fonts.css — Pretendard 글꼴(SIL Open Font License 1.1). tokens/fonts/pretendard/LICENSE.txt 와 NOTICE.md.
 
 -------------------------------------------------------------------------------
 

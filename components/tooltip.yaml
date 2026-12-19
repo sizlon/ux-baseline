@@ -117,6 +117,9 @@ css: |-
     inset-inline-start: 50%;
     transform: translateX(-50%);
   }
+  .tooltip--vertical .tooltip__bubble:dir(rtl) {
+    transform: translateX(50%);
+  }
   .tooltip--vertical .tooltip__bubble--below {
     inset-block: calc(100% + var(--space-gap-3)) auto;
   }
@@ -169,5 +172,6 @@ kit_differences:
 - KRDS 키트 아이콘 버튼은 sr-only '도움말'로 이름을 따로 주고 툴팁 문구와 다르다 — 이 규격은 아이콘 단독 버튼의 이름을 말풍선 문구 하나로 쓴다(A11Y-025, A11Y-054).
 - KRDS 툴팁 상자형 설명은 '150자 내외'다 — 이 규격은 한 문장·150자 이하로 정한다(COPY-011, CF-029).
 notes:
+- 세로형 말풍선은 inset-inline-start 50% 와 translateX 로 가운데에 둔다. translateX 는 물리 방향이라 오른쪽에서 왼쪽으로 쓰는 문서(dir="rtl")에서는 :dir(rtl) 에서 반대로 옮긴다(LAYOUT-060).
 - 상자형 최대 너비 22.5rem 은 KRDS 키트 tooltip-box max-width(36rem, 루트 62.5% 기준 360px)를 16px 루트로 옮긴 값이다. 색·반경·그림자(반전 표면, small3, 상자형 xlarge2·흰 표면, shadow3)는 KRDS 키트 값과 SHAPE-004(툴팁 shadow3)를 따랐다.
 - 가로형 말풍선은 white-space nowrap 이다. 한 문장 이하라는 COPY-011 조건을 지키면 짧은 이름·설명만 들어간다. 줄바꿈이 필요한 길이면 tooltip__bubble--box 를 쓴다.

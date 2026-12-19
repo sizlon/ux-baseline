@@ -9,7 +9,6 @@
   font-size: var(--font-size-body-medium);
   line-height: var(--font-line-height-base);
   transition: opacity var(--motion-duration-fast) var(--motion-easing-standard);
-  word-break: keep-all;
 }
 
 /* 초점 표시: outline 을 없애면 같은 상태에 대체 표시 (A11Y-016) */
@@ -71,3 +70,6 @@
 /* token-family·radius-by-height 통과 예 */
 .good-control { min-block-size: var(--size-height-6); border: var(--border-width-variable-regular) solid var(--color-input-border); border-radius: var(--radius-medium1); }
 .good-pill { min-block-size: var(--size-height-4); border-radius: var(--radius-max); inline-size: 100%; max-block-size: 90dvh; }
+
+/* TYPO-017·TYPO-024 한국어 범위의 어절 단위 줄바꿈 */
+.good-prose:lang(ko) { word-break: keep-all; word-break: auto-phrase; }

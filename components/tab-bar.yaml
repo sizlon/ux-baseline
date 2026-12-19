@@ -163,7 +163,6 @@ css: |-
     fill: currentColor;
   }
   .tab-bar__label {
-    word-break: keep-all;
     overflow-wrap: anywhere;
   }
   @media (max-width: 1023px) {

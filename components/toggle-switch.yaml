@@ -122,6 +122,9 @@ css: |-
     border-color: var(--color-element-primary);
     transform: translateX(var(--space-scale-8));
   }
+  .toggle-switch__input:checked + .toggle-switch__track .toggle-switch__thumb:dir(rtl) {
+    transform: translateX(calc(var(--space-scale-8) * -1));
+  }
   .toggle-switch__input:focus-visible + .toggle-switch__track {
     outline: var(--space-scale-2) solid var(--color-border-primary);
     outline-offset: var(--space-scale-1);
@@ -216,3 +219,5 @@ kit_differences:
 - KRDS 키트는 input[type=checkbox] 에 role="switch" 가 없어 체크박스로 읽힌다 — 이 규격은 role="switch" 를 준다(A11Y-025).
 - KRDS 키트는 스위치 모양(switch-toggle)을 label 안에 넣고 입력 위치와 맞추지 않는다 — 이 규격은 입력과 트랙을 같은 칸에 겹쳐 초점 표시가 트랙 위에 보이게 한다(CF-051, A11Y-016).
 - KRDS 키트는 핸들 위치를 left 값으로 옮긴다 — 이 규격은 transform 으로 옮긴다(MOTION-012).
+notes:
+- 켜면 핸들이 글 진행 방향 끝(inline-end)으로 간다. translateX 는 물리 방향이라 오른쪽에서 왼쪽으로 쓰는 문서(dir="rtl")에서는 :dir(rtl) 에서 반대로 옮긴다(LAYOUT-060).

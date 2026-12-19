@@ -120,7 +120,6 @@ css: |-
     flex-direction: column;
     gap: var(--space-gap-2);
     font-style: normal;
-    word-break: keep-all;
     overflow-wrap: anywhere;
   }
   .footer__link-list {

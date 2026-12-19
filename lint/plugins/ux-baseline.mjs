@@ -362,9 +362,38 @@ const radiusByHeight = makeRule(
   }
 );
 
+// TYPO-017·TYPO-024 — 어절 단위 줄바꿈(keep-all·auto-phrase)은 한국어 범위(:lang(ko))에서만, auto-phrase 앞에는 keep-all
+// 띄어쓰기가 없는 언어(일본어·중국어 등)에 keep-all 이 걸리면 문장 전체가 한 덩어리가 되어 줄이 끊기지 않는다.
+const LANG_KO = /:lang\(\s*["']?ko(-[\w-]+)?["']?\s*\)|\[lang\|=["']?ko["']?\]/i;
+const keepAllLangKo = makeRule(
+  "keep-all-lang-ko",
+  {
+    scope: (sel, v) => `word-break: ${v} 는 한국어 범위에서만 쓴다 — "${sel}" 에 :lang(ko) 를 붙이거나 tokens.css 언어 팩(:lang(ko))에 맡긴다 (TYPO-017)`,
+    order: (sel) => `"${sel}": word-break: auto-phrase 앞에 같은 블록에서 word-break: keep-all 을 먼저 선언한다 (TYPO-024)`,
+  },
+  ({ root, result, ruleName, msgs }) => {
+    root.walkDecls("word-break", (d) => {
+      const v = d.value.trim().toLowerCase();
+      if (v !== "keep-all" && v !== "auto-phrase") return;
+      let r = d.parent;
+      while (r && r.type !== "rule") r = r.parent;
+      if (!r || !r.selectors.every((sel) => LANG_KO.test(sel))) {
+        report({ ruleName, result, node: d, message: msgs.scope(r ? r.selector : "(규칙 밖)", v) });
+      }
+      if (v === "auto-phrase") {
+        let ok = false;
+        for (let n = d.prev(); n; n = n.prev()) {
+          if (n.type === "decl" && n.prop.toLowerCase() === "word-break" && n.value.trim().toLowerCase() === "keep-all") { ok = true; break; }
+        }
+        if (!ok) report({ ruleName, result, node: d, message: msgs.order(r ? r.selector : "(규칙 밖)") });
+      }
+    });
+  }
+);
+
 export default [
   noOutlineNone, srNoHidden, srNoZero, noAnimatedPosition,
   tableNoVerticalBorder, fileNameEllipsis, menuPanelHeight, textFieldSpacing,
   radiusPercent, feedbackNotFixed, flexGridBreakWord, proseMeasure,
-  tokenFamily, radiusByHeight,
+  tokenFamily, radiusByHeight, keepAllLangKo,
 ];

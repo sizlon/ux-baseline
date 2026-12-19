@@ -101,6 +101,9 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   inset-inline-start: 50%;
   transform: translateX(-50%);
 }
+.tooltip--vertical .tooltip__bubble:dir(rtl) {
+  transform: translateX(50%);
+}
 .tooltip--vertical .tooltip__bubble--below {
   inset-block: calc(100% + var(--space-gap-3)) auto;
 }

@@ -31,7 +31,8 @@ try {
   const i1 = run(["init"], proj);
   ok(i1.status === 0, "init 성공");
   for (const f of ["ux-baseline.config.json", "stylelint.config.mjs", ".htmlvalidate.json", "vendor/ux-baseline/tokens.css",
-    "vendor/ux-baseline/base.css", "vendor/ux-baseline/color-scheme.js", ".claude/skills/ux-baseline/SKILL.md", ".claude/skills/ux-baseline/references/core.md", "CLAUDE.md"]) {
+    "vendor/ux-baseline/base.css", "vendor/ux-baseline/color-scheme.js", "vendor/ux-baseline/fonts.css",
+    "vendor/ux-baseline/fonts/pretendard/LICENSE.txt", "vendor/ux-baseline/fonts/pretendard/Pretendard-Regular.subset.0.woff2", ".claude/skills/ux-baseline/SKILL.md", ".claude/skills/ux-baseline/references/core.md", "CLAUDE.md"]) {
     ok(existsSync(join(proj, f)), `init 이 ${f} 를 만든다`);
   }
   const agents = () => readFileSync(join(proj, "AGENTS.md"), "utf8");

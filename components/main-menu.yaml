@@ -277,7 +277,6 @@ css: |-
     padding-inline: var(--space-padding-2);
     color: var(--color-text-subtle);
     font-size: var(--font-size-body-small);
-    word-break: keep-all;
     overflow-wrap: anywhere;
   }
   .main-menu__close:focus-visible,

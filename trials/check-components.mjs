@@ -1,12 +1,14 @@
 // 컴포넌트 규격을 실제 Chromium 에서 검사한다 (jsdom 으로 못 보는 것: 색 대비, 320px 리플로, 초점 표시).
 //   node check-components.mjs [id,...]
 // 색 모드 4조합(밝은 화면·다크·선명한 화면·다크+선명한 화면)을 모두 검사한다. UXB_MODES=light,dark 처럼 줄일 수 있다.
+// 끝으로 언어 팩·글꼴·글 방향을 검사한다(check-i18n.mjs).
 import { readFileSync, readdirSync, mkdirSync, writeFileSync, copyFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { tmpdir } from "node:os";
 import { createRequire } from "node:module";
 import { gradeDir, launch } from "./grade.mjs";
+import { checkI18n } from "./check-i18n.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, "..");
@@ -45,6 +47,13 @@ for (const f of readdirSync(join(REPO, "components")).filter((x) => x.endsWith("
       for (const x of b.findings.filter((y) => y.severity === "error")) console.log(`    ${x.tool}/${x.rule} ${x.message.slice(0, 120)} @ ${String(x.where).slice(0, 90)}`);
     }
   } else console.log(`✓ ${c.id} (${MODES.map((m) => m.name).join("·")})${warnings ? ` (경고 ${warnings})` : ""}`);
+}
+// 언어 팩·글꼴·글 방향(ltr·rtl) — 컴포넌트를 골라 검사할 때는 건너뛴다
+if (!only) {
+  const errs = await checkI18n(browser);
+  for (const e of errs) console.log(`✗ 언어·방향: ${e}`);
+  if (errs.length) failed++;
+  else console.log("✓ 언어 팩·글꼴·글 방향(ltr·rtl)");
 }
 await browser.close();
 console.log(failed ? `실제 브라우저 검사 실패 ${failed}개` : "실제 브라우저 검사 통과");

@@ -8,6 +8,7 @@
   tokens/base.fixes.json                       모든 테마에 먼저 적용하는 접근성 보정(선명한 화면 연결 등)
   themes/<이름>.theme.json                     테마 — 브랜드·집 스타일 값 덮어쓰기(기본 zinc). extends 로 다른 테마를 물려받는다.
                                                brand.colors 의 기준색에서 팔레트를 생성할 수 있다(scripts/palette_gen.py).
+  locales/<lang>.pack.json                     언어 팩 — 글꼴·줄 간격·줄바꿈(브랜드 테마와 따로). tokens.css 끝에 언어 블록으로 나간다.
   (KRDS 원본은 그대로 두고 값·연결만 바꾼다. 토큰 이름·구조는 바꾸지 않는다.)
 출력
   tokens/ux-baseline.tokens.json               통합 DTCG 토큰 (1rem = 16px로 환산)
@@ -40,6 +41,8 @@ import palette_gen  # noqa: E402
 REPO = Path(__file__).resolve().parent.parent
 KRDS = REPO / "tokens/vendor/krds/transformed_tokens.json"
 ADDITIONS = REPO / "tokens/semantic.additions.json"
+LOCALES = REPO / "locales"
+DEFAULT_LOCALE = "ko"
 SYSTEM = REPO / "tokens/system.tokens.json"
 BASE_FIXES = REPO / "tokens/base.fixes.json"
 THEMES = REPO / "themes"
@@ -130,8 +133,9 @@ def set_in(d: dict, path: tuple, value: dict) -> None:
     d[path[-1]] = value
 
 
-def build(theme: str | Path = DEFAULT_THEME, fixes: list | None = None) -> dict:
-    """fixes 에 리스트를 주면 대비 자동 보정 내역을 담는다. 보정 뒤에도 남는 미달은 ContrastError."""
+def build(theme: str | Path = DEFAULT_THEME, fixes: list | None = None, locales: list | None = None) -> dict:
+    """fixes 에 리스트를 주면 대비 자동 보정 내역을 담는다. 보정 뒤에도 남는 미달은 ContrastError.
+    locales 에 리스트를 주면 테마 값을 반영한 언어 팩을 담는다(build_css 에 넘긴다)."""
     krds = json.loads(KRDS.read_text(encoding="utf-8"))
     items = list(krds_walk(krds))
     pathmap = {p: map_path(p) for p, _ in items}
@@ -162,7 +166,20 @@ def build(theme: str | Path = DEFAULT_THEME, fixes: list | None = None) -> dict:
     add_tokens(tokens, json.loads(ADDITIONS.read_text(encoding="utf-8"))["tokens"])
     apply_overrides(tokens, json.loads(BASE_FIXES.read_text(encoding="utf-8"))["overrides"])
     # 테마의 팔레트·밝은 화면 값을 먼저 넣고, 그 결과에서 다크를 만든 뒤, 테마의 다크 값을 넣는다
-    overrides = load_theme(theme)["overrides"]
+    loaded = load_theme(theme)
+    overrides = loaded["overrides"]
+    if "font.family.base" in overrides:
+        raise ValueError("font.family.base 는 테마 overrides 에서 바꾸지 않는다 — 테마의 locales.<lang>.font_family 로 바꾼다")
+    packs = load_locales()
+    default = next((p for p in packs if p["lang"] == DEFAULT_LOCALE), None)
+    if default is None:
+        raise FileNotFoundError(f"기본 언어 팩 없음: locales/{DEFAULT_LOCALE}.pack.json")
+    if tokens["font"]["family"]["base"]["$value"] != default["font_family"]:
+        raise ValueError(f"tokens/system.tokens.json 의 font.family.base 가 기본 언어 팩({DEFAULT_LOCALE})의 font_family 와 다르다 — 둘을 같게 맞출 것")
+    packs = merge_locales(packs, loaded.get("locales", {}))
+    tokens["font"]["family"]["base"]["$value"] = next(p for p in packs if p["lang"] == DEFAULT_LOCALE)["font_family"]
+    if locales is not None:
+        locales.extend(packs)
     derived = [m for m in MODES if m.get("derive")]
     later = {k: v for k, v in overrides.items() if any(k.startswith(f"theme.{m['key']}.") for m in derived)}
     apply_overrides(tokens, {k: v for k, v in overrides.items() if k not in later})
@@ -382,7 +399,13 @@ def load_theme(theme: str | Path, _seen: tuple = ()) -> dict:
     if t.get("brand"):
         merged.update(palette_gen.brand_overrides(t["brand"], path.name))
     merged.update(t["overrides"])
-    return {**t, "overrides": merged}
+    locales: dict = {}
+    if t.get("extends"):
+        for lang, vals in load_theme(t["extends"], _seen + (path,)).get("locales", {}).items():
+            locales.setdefault(lang, {}).update(vals)
+    for lang, vals in t.get("locales", {}).items():
+        locales.setdefault(lang, {}).update(vals)
+    return {**t, "overrides": merged, "locales": locales}
 
 
 def apply_overrides(tokens: dict, overrides: dict) -> None:
@@ -466,7 +489,62 @@ def css_value(t: str, v, lookup) -> str:
     raise ValueError(f"CSS 변환 불가 타입 {t}: {v}")
 
 
-def build_css(tokens: dict) -> str:
+LOCALE_THEMABLE = ("font_family", "line_height")
+
+
+def check_locale(p: dict, where: str) -> None:
+    """언어 팩 검사: 스키마, TYPO-030(마지막 generic family), TYPO-004(줄 간격 1.5 이상), keep-all 은 ko 만(TYPO-017)."""
+    from jsonschema import Draft202012Validator
+    v = Draft202012Validator(json.loads((REPO / "schema/locale-pack.schema.json").read_text(encoding="utf-8")))
+    errs = [e.message for e in v.iter_errors(p)]
+    if errs:
+        raise ValueError(f"{where}: " + "; ".join(errs))
+    if p["font_family"][-1] not in ("sans-serif", "serif", "monospace", "system-ui", "cursive", "fantasy"):
+        raise ValueError(f"{where}: font_family 마지막은 generic family(TYPO-030)")
+    if p["word_break"] == "keep-all" and p["lang"] != "ko":
+        raise ValueError(f"{where}: keep-all 은 한국어에만 쓴다(TYPO-017)")
+
+
+def load_locales(directory: Path = LOCALES) -> list[dict]:
+    packs = []
+    for f in sorted(directory.glob("*.pack.json")):
+        p = json.loads(f.read_text(encoding="utf-8"))
+        check_locale(p, f"언어 팩 {f.name}")
+        if f.name != f"{p['lang']}.pack.json":
+            raise ValueError(f"언어 팩 파일 이름은 <lang>.pack.json: {f.name} (lang {p['lang']})")
+        packs.append(p)
+    return packs
+
+
+def merge_locales(packs: list[dict], theme_locales: dict) -> list[dict]:
+    """테마의 locales.<lang> 값(font_family·line_height)을 언어 팩에 덮는다. 없는 언어·다른 키는 오류."""
+    by = {p["lang"]: dict(p) for p in packs}
+    for lang, vals in theme_locales.items():
+        if lang not in by:
+            raise KeyError(f"테마 locales.{lang}: 언어 팩 locales/{lang}.pack.json 이 없다")
+        bad = set(vals) - set(LOCALE_THEMABLE)
+        if bad:
+            raise KeyError(f"테마 locales.{lang}: 바꿀 수 있는 것은 {', '.join(LOCALE_THEMABLE)} 뿐 — {', '.join(sorted(bad))}")
+        by[lang].update(vals)
+        check_locale(by[lang], f"테마 locales.{lang}")
+    return [by[p["lang"]] for p in packs]
+
+
+def locale_css(packs: list[dict]) -> list[str]:
+    fam = lambda xs: css_value("fontFamily", xs, None)  # noqa: E731
+    out = ["/* 언어 팩(locales/*.pack.json) — lang 속성으로 전환한다. lang 을 단 요소에서 글꼴·줄바꿈을 다시 지정해 자손이 물려받게 한다",
+           "   (:lang() 으로 모든 요소에 걸면 code 의 고정폭 같은 기본 글꼴까지 덮는다). 한국어 안의 다른 언어(lang=\"ja\" 등)는 자기 블록의",
+           "   word-break 로 keep-all 상속을 끊는다. keep-all 은 [lang|=\"ko\"] 블록에서만 쓴다(TYPO-017). 글자 방향은 dir 속성으로 정한다. */"]
+    for p in packs:
+        body = [f"  --font-family-base: {fam(p['font_family'])};", "  font-family: var(--font-family-base);"]
+        if p.get("line_height") is not None:
+            body += [f"  --font-line-height-base: {p['line_height']:g};", "  line-height: var(--font-line-height-base);"]
+        body.append(f"  word-break: {p['word_break']};")
+        out += [f'[lang|="{p["lang"]}"] {{', *body, "}"]
+    return out + [""]
+
+
+def build_css(tokens: dict, locales: list | None = None) -> str:
     flat = list(flatten(tokens))
     by_path = {".".join(p): p for p, _, _ in flat}
 
@@ -498,7 +576,8 @@ def build_css(tokens: dict) -> str:
         ":root {", *root, "}", "",
         *mode_blocks,
         f"/* PC(뷰포트 {PC_MIN_WIDTH} 이상) 글자·레이아웃 간격 */",
-        f"@media (min-width: {PC_MIN_WIDTH}) {{", "  :root {", *["  " + x for x in pc], "  }", "}", ""])
+        f"@media (min-width: {PC_MIN_WIDTH}) {{", "  :root {", *["  " + x for x in pc], "  }", "}", "",
+        *locale_css(load_locales() if locales is None else locales)])
 
 
 def rel(p: Path) -> str:
@@ -524,8 +603,9 @@ def main() -> int:
     if args.theme != DEFAULT_THEME and not (args.out_css and args.out_json):
         ap.error("기본이 아닌 테마는 --out-css 와 --out-json 을 함께 준다(저장소 기본 산출물은 zinc 테마)")
     fixes: list = []
+    packs: list = []
     try:
-        tokens = build(args.theme, fixes)
+        tokens = build(args.theme, fixes, packs)
     except ContrastError as e:
         print(f"대비 게이트 실패: {e}")
         return 1
@@ -536,7 +616,7 @@ def main() -> int:
             f"- [{f['mode']}] `{f['token']}`: `{f['from']}` → `{f['to']}` — {f['because']}\n" for f in fixes) or "보정 없음\n"),
             encoding="utf-8")
     out_json = json.dumps(tokens, ensure_ascii=False, indent=2) + "\n"
-    out_css = build_css(tokens)
+    out_css = build_css(tokens, packs)
     if args.check:
         bad = [rel(p) for p, c in ((OUT_JSON, out_json), (OUT_CSS, out_css))
                if not p.exists() or p.read_text(encoding="utf-8") != c]

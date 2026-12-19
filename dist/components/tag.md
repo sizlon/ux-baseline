@@ -73,8 +73,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   background-color: var(--color-action-white);
   color: var(--color-text-basic);
   font-size: var(--font-size-label-small);
-  line-height: var(--font-line-height-none);
-  white-space: nowrap;
+  line-height: var(--font-line-height-base);
 }
 .tag:has(.tag__remove) {
   padding-inline-end: var(--space-padding-2);

@@ -221,6 +221,9 @@ css: |-
   .calendar__nav:hover {
     background-color: var(--color-button-tertiary-fill-hover);
   }
+  .calendar__icon:dir(rtl) {
+    scale: -1 1;
+  }
   .calendar__icon {
     inline-size: var(--space-scale-10);
     block-size: var(--space-scale-10);
@@ -408,4 +411,5 @@ kit_differences:
 - KRDS 키트는 바닥 버튼을 '확인' 으로 쓴다 — 이 규격은 실행할 동작 '선택' 을 쓴다(COPY-006).
 - KRDS 키트는 연·월을 드롭다운 목록 버튼으로 고른다 — 이 규격은 APG 의 이전·다음 해 버튼과 Shift+PageUp·PageDown 으로 대신한다. 연 드롭다운을 더하면 A11Y-040(바깥 클릭·Esc 로 닫기)을 지킨다.
 notes:
+- 이전·다음(달·해) 꺾쇠는 방향 아이콘이다. 오른쪽에서 왼쪽으로 쓰는 문서(dir="rtl")에서는 버튼 순서가 flex 로 저절로 뒤바뀌고, 아이콘은 :dir(rtl) 에서 좌우를 뒤집는다(scale -1 1)(LAYOUT-060).
 - 대화상자를 여는 버튼과 입력 박스는 components/date-input.yaml 에 있다. 선택 불가 이유 텍스트는 .sr-only 유틸리티(components/sr-only.yaml)를 쓴다.

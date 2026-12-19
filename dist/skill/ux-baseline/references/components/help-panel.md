@@ -105,6 +105,9 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   font-size: var(--font-size-heading-small);
   font-weight: var(--font-weight-bold);
 }
+.help-panel__toggle-icon:dir(rtl) {
+  scale: -1 1;
+}
 .help-panel__toggle-icon {
   inline-size: var(--size-height-3);
   block-size: var(--size-height-3);

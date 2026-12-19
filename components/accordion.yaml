@@ -120,6 +120,12 @@ css: |-
   .accordion__trigger[aria-expanded="true"]::after {
     transform: rotate(-135deg);
   }
+  .accordion__trigger:dir(rtl)::after {
+    transform: rotate(-45deg);
+  }
+  .accordion__trigger[aria-expanded="true"]:dir(rtl)::after {
+    transform: rotate(135deg);
+  }
   .accordion__panel {
     padding-block: var(--space-padding-6) var(--space-padding-8);
     padding-inline: var(--space-padding-7);
@@ -171,5 +177,6 @@ kit_differences:
 - KRDS 키트는 헤더를 h5 로 고정한다 — 이 규격은 페이지 구조에 맞는 수준의 헤딩을 쓴다(A11Y-007).
 - KRDS 키트는 패널 div 에 aria-labelledby 만 주고 역할은 주지 않는다 — 역할 없는 div 에는 이름을 줄 수 없으므로 이 규격은 패널에 이름 속성을 쓰지 않는다. 패널을 region 으로 만들려면 section 요소와 aria-labelledby 를 쓰되, WAI-ARIA APG 는 동시에 펼칠 수 있는 패널이 약 6개를 넘으면 랜드마크가 늘어나므로 region 을 피하라고 한다(A11Y-025).
 notes:
+- 꺾쇠는 논리 방향 테두리(border-inline-end)로 그려 오른쪽에서 왼쪽으로 쓰는 문서(dir="rtl")에서 테두리가 반대편으로 간다 — 그래서 :dir(rtl) 에서 회전 각을 반대로(45° → -45°, -135° → 135°) 해 아래·위를 가리키게 한다(LAYOUT-060).
 - 예시는 h1 아래에 놓인 경우라 h2 를 쓴다.
 - 기본 스타일은 KRDS 키트의 선형(type-line) 변형을 따른다.

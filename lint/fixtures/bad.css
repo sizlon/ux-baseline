@@ -44,3 +44,6 @@
 .bad-size { block-size: 40px; border-width: 2px; }
 /* LAYOUT-060 물리 방향 속성·값 */
 .bad-physical { margin-left: var(--space-gap-3); text-align: right; }
+/* TYPO-017 keep-all 을 언어 범위 없이 · TYPO-024 auto-phrase 앞에 keep-all 없음 */
+.bad-keep-all { word-break: keep-all; }
+.bad-phrase:lang(ko) { word-break: auto-phrase; }

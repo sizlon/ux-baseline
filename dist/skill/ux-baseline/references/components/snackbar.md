@@ -38,19 +38,20 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .snackbar {
   position: fixed;
   inset-block-end: var(--space-gap-7);
-  inset-inline-start: 50%;
+  inset-inline: 0;
   z-index: 1000;
   display: flex;
   align-items: center;
   gap: var(--space-gap-3);
   inline-size: max-content;
   max-inline-size: calc(100% - var(--layout-screen-margin-small) * 2);
-  padding: var(--space-padding-3) var(--space-padding-3) var(--space-padding-3) var(--space-padding-6);
+  margin-inline: auto;
+  padding-block: var(--space-padding-3);
+  padding-inline: var(--space-padding-6) var(--space-padding-3);
   border-radius: var(--radius-medium3);
   background-color: var(--color-surface-inverse);
   box-shadow: var(--shadow-3);
   color: var(--color-text-basic-inverse);
-  transform: translateX(-50%);
 }
 .snackbar[hidden] {
   display: none;

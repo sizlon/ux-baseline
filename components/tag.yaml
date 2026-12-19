@@ -97,8 +97,7 @@ css: |-
     background-color: var(--color-action-white);
     color: var(--color-text-basic);
     font-size: var(--font-size-label-small);
-    line-height: var(--font-line-height-none);
-    white-space: nowrap;
+    line-height: var(--font-line-height-base);
   }
   .tag:has(.tag__remove) {
     padding-inline-end: var(--space-padding-2);
@@ -210,3 +209,4 @@ kit_differences:
 notes:
 - 첫 번째 태그를 지우면 새 첫 번째 태그로 초점을 옮긴다(A11Y-039, CF-060).
 - 삭제형 태그 높이는 KRDS 키트 medium(32px, size-height-5)을 기본으로 했다.
+- 문구는 줄바꿈을 막지 않는다(white-space nowrap 없음). 텍스트 확대·좁은 화면·긴 언어(영어·독일어 등)에서 태그가 칸을 넘지 않고 여러 줄이 된다 — 그래서 줄 간격은 본문 1.5(TYPO-004)다. 높이는 최소 높이(min-block-size)로만 정한다.

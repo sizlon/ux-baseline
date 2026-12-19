@@ -82,7 +82,6 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   flex-direction: column;
   gap: var(--space-gap-2);
   font-style: normal;
-  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 .footer__link-list {

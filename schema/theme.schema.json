@@ -143,6 +143,36 @@
           }
         }
       }
+    },
+    "locales": {
+      "type": "object",
+      "description": "언어 팩(locales/<lang>.pack.json) 값 덮어쓰기. 브랜드 글꼴을 쓰는 사이트용. font.family.base 는 overrides 가 아니라 여기(기본 언어 ko 의 font_family)에서 바꾼다.",
+      "propertyNames": {
+        "pattern": "^[a-z]{2,3}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "font_family": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string"
+            },
+            "description": "마지막은 generic family(TYPO-030)"
+          },
+          "line_height": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 1.5,
+            "description": "TYPO-004 1.5 이상"
+          }
+        }
+      }
     }
   }
 }

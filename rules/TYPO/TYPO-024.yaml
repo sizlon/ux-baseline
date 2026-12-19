@@ -12,8 +12,12 @@ measurement:
     ko(또는 ko-로 시작)다.'
   method: stylelint 커스텀(선언 순서) + DOM 검사(:lang(ko) 일치 여부).
 automation:
-  feasibility: none
-  note: '기존 규칙 없음. 4단계: stylelint 커스텀 + 커스텀 DOM 검사.'
+  feasibility: partial
+  checks:
+  - tool: stylelint
+    rule: ux-baseline/keep-all-lang-ko
+    method: 'word-break: auto-phrase 선언은 같은 블록 앞쪽에 word-break: keep-all 이 있어야 하고, 블록의 모든 선택자에 :lang(ko)(또는 [lang|="ko"])가 있어야 한다 (lint/plugins/ux-baseline.mjs)'
+  note: 요소·조상의 lang 속성은 정적 CSS 로 알 수 없어, 선택자의 :lang(ko) 로 대신 확인한다(측정 기준보다 엄격 — 체계는 keep-all·auto-phrase 를 :lang(ko) 블록에만 둔다). lang 속성 자체는 DOM 검사로 확인한다.
 rationale: auto-phrase는 실험 기능이라 미지원 브라우저는 선언을 무시하므로 앞의 keep-all이 폴백이 된다. 지원 브라우저도 content language를 모르면 normal(음절
   단위)로 동작해 keep-all보다 나빠지므로 lang 지정이 전제다.
 sources:

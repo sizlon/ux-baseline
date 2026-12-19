@@ -91,7 +91,6 @@ css: |-
     color: var(--color-text-bolder);
     font-size: var(--font-size-navigation-title-medium);
     font-weight: var(--font-weight-bold);
-    word-break: keep-all;
   }
   .side-navigation__item {
     border-block-end: var(--border-width-static-regular) solid var(--color-divider-gray-light);
@@ -122,6 +121,12 @@ css: |-
   }
   .side-navigation__toggle[aria-expanded="true"]::after {
     transform: rotate(-135deg);
+  }
+  .side-navigation__toggle:dir(rtl)::after {
+    transform: rotate(-45deg);
+  }
+  .side-navigation__toggle[aria-expanded="true"]:dir(rtl)::after {
+    transform: rotate(135deg);
   }
   .side-navigation__toggle:hover,
   .side-navigation__link:hover {
@@ -216,4 +221,5 @@ kit_differences:
 - KRDS 키트는 3·4수준 팝업 하위 메뉴(lnb-submenu-lv2)를 둔다 — 이 규격은 2수준까지만 쓴다(NAV-034).
 - KRDS 키트는 펼침·현재 위치를 active 클래스로 따로 표시한다 — 이 규격은 aria-expanded·aria-current 값을 기준으로 스타일을 바꿔 보조기술에 전달되는 상태와 화면 표시가 어긋나지 않게 한다(A11Y-025).
 notes:
+- 꺾쇠는 논리 방향 테두리로 그려 오른쪽에서 왼쪽으로 쓰는 문서(dir="rtl")에서 테두리가 반대편으로 간다 — :dir(rtl) 에서 회전 각을 반대로 한다(LAYOUT-060).
 - 꺾쇠 아이콘은 테두리 의사 요소로 그린다. 아이콘 색 토큰(color-icon-gray)과 버튼 배경의 대비 3:1 이상을 디자인 리뷰에서 확인한다(COLOR-003).

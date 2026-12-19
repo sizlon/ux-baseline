@@ -71,7 +71,6 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   background-color: var(--color-action-secondary);
   color: var(--color-text-subtle);
   font-size: var(--font-size-navigation-depth-small);
-  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 .in-page-navigation__link:hover {

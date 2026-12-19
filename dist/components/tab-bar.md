@@ -140,7 +140,6 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   fill: currentColor;
 }
 .tab-bar__label {
-  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 @media (max-width: 1023px) {

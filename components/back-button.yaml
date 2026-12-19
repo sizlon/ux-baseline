@@ -60,7 +60,6 @@ css: |-
     font-size: var(--font-size-heading-xsmall);
     font-weight: var(--font-weight-bold);
     line-height: var(--font-line-height-base);
-    word-break: keep-all;
     overflow-wrap: anywhere;
   }
   .back-button {
@@ -84,6 +83,9 @@ css: |-
   .back-button:focus-visible {
     outline: var(--space-scale-2) solid var(--color-border-primary);
     outline-offset: var(--space-scale-1);
+  }
+  .back-button__icon:dir(rtl) {
+    scale: -1 1;
   }
   .back-button__icon {
     inline-size: var(--space-scale-10);
@@ -133,6 +135,7 @@ rules:
 - NAV-066
 - STATE-032
 notes:
+- 뒤로 화살표는 방향 아이콘이다. 오른쪽에서 왼쪽으로 쓰는 문서(dir="rtl")에서는 :dir(rtl) 에서 좌우를 뒤집는다(scale -1 1)(LAYOUT-060).
 - KRDS HTML 키트 v1.1.0 에는 뒤로가기 버튼 마크업이 없다 — 구조(뒤로가기 버튼 + 제목)는 KRDS 컴포넌트 페이지를 따랐다.
 - KRDS 예시 이미지는 아이콘만 쓴다. 이 규격은 보이는 텍스트 '뒤로'를 함께 둔다 — 아이콘만 쓰면 COPY-020(공통 인지 아이콘 목록)과 A11Y-054(툴팁)를 함께 지켜야 한다.
 - 상단바(.top-bar)는 이 규격 안의 보조 블록이다. 상단바·헤더 규격이 따로 생기면 클래스 이름을 그쪽에 맞춘다.

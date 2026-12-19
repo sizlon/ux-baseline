@@ -68,7 +68,8 @@ CORE_HEAD = """# UI/UX 기준 — 핵심 요약 (ux-baseline)
 웹 UI를 만들거나 고칠 때 아래 MUST 룰을 지킨다. SHOULD·MAY와 상세 측정 기준·예시는 카테고리별 상세 파일을 읽는다.
 
 ## 작업 방식
-- 페이지는 `tokens.css`(디자인 토큰) → `base.css`(기본 스타일: box-sizing, 한국어 줄바꿈, 행간) → 프로젝트 CSS 순서로 불러온다.
+- 페이지는 `tokens.css`(디자인 토큰) → `base.css`(기본 스타일: box-sizing, 긴 단어 줄바꿈, 행간) → 프로젝트 CSS 순서로 불러온다. 한국어 글꼴 Pretendard 는 `fonts.css` 를 그 앞에 불러온다.
+- 언어는 `<html lang>`(언어 팩 ko·en·ja 가 글꼴·줄바꿈을 바꾼다. 한국어만 keep-all — 컴포넌트에 다시 쓰지 않는다), 글 방향은 `<html dir>`(논리 방향 속성만 쓰면 rtl 에서 저절로 뒤집힌다).
 - 색 모드: 밝은 화면·다크(시스템 설정 또는 `<html data-color-scheme="dark|light">`)·선명한 화면(`data-theme="high-contrast"`, 가장 우선). 색은 의미 토큰만 쓰면 모드가 저절로 바뀐다. 사용자 선택은 `color-scheme.js`.
 - 색·간격·글자·반경·그림자·모션 값은 디자인 토큰(CSS 변수)만 쓴다. 토큰에 없는 값을 직접 쓰지 않는다.
 - 초점 표시(outline)를 없애지 않는다. 스크립트로 초점을 옮기는 제목·영역(tabindex="-1")도 마찬가지다.

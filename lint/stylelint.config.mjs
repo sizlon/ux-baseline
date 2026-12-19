@@ -57,6 +57,7 @@ export default {
     "ux-baseline/token-family": true,
     // SHAPE-002 높이 × 0.125 반경 [MAY]
     "ux-baseline/radius-by-height": [true, warn],
+    "ux-baseline/keep-all-lang-ko": [true, warn],                // TYPO-017 [MAY]·TYPO-024 [MAY] keep-all·auto-phrase 는 :lang(ko) 에서만
     // TYPO-006 가는·아주 굵은 두께 · TYPO-019 break-word · TYPO-020 break-all · TYPO-021 line-break anywhere
     // TYPO-025 양쪽 정렬 · PERF-001 font-display block·auto · LAYOUT-060 정렬·float·clear 의 left·right [SHOULD·MAY]
     "declaration-property-value-disallowed-list": [

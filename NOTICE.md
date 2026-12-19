@@ -32,6 +32,13 @@
 
 - 국립전파연구원 방송통신표준. 원문 파일은 저장소에 넣지 않았다. 룰에는 검사항목 번호와 짧은 인용만 있다.
 
+## Pretendard — 글꼴 (SIL Open Font License 1.1)
+
+- Pretendard 1.3.9, Copyright (c) 2021, Kil Hyung-jin, with Reserved Font Name Pretendard. <https://github.com/orioncactus/pretendard>
+- `tokens/fonts/pretendard/` 의 WOFF2 서브셋 184개(굵기 400·700)는 공식 배포본(npm `pretendard@1.3.9`)의 파일을 **수정 없이** 넣었다. 라이선스 원문 `tokens/fonts/pretendard/LICENSE.txt`, 출처·체크섬 `tokens/fonts/pretendard/SOURCE.md`·`SHA256SUMS`.
+- `tokens/fonts.css` 는 배포본 CSS 에서 굵기 400·700 규칙을 고르고 src 를 WOFF2 하나로 줄인 것이다(머리말에 저작권 고지).
+- 글꼴은 OFL 1.1 로만 배포된다. 이 저장소의 MIT·CC BY 4.0 으로 다시 허락하지 않는다.
+
 ## 그 밖의 출처
 
 - 인공지능 투명성 확보 가이드라인(과학기술정보통신부·한국지능정보사회진흥원): 원문 파일을 넣지 않았고 짧은 인용만 있다.

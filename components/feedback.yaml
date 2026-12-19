@@ -153,7 +153,6 @@ css: |-
     font-size: var(--font-size-heading-xsmall);
     font-weight: var(--font-weight-bold);
     line-height: var(--font-line-height-base);
-    word-break: keep-all;
     overflow-wrap: anywhere;
   }
   .feedback__desc,
@@ -163,7 +162,6 @@ css: |-
     color: var(--color-text-subtle);
     font-size: var(--font-size-body-small);
     line-height: var(--font-line-height-base);
-    word-break: keep-all;
   }
   .feedback__more-title {
     color: var(--color-text-basic);
