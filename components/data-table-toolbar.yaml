@@ -1,0 +1,250 @@
+id: data-table-toolbar
+title: 표 도구 모음(필터·결과 수·일괄 동작)
+status: confirmed
+kind: composite
+summary: 데이터 표(data-table) 위에 두어 조건으로 행을 거르고(적용 버튼으로 제출), 결과 수와 보고 있는 범위를 알리고, 표에서 고른 행에 일괄 동작을 실행한다. 표 아래 페이지네이션(pagination)과 함께 쓴다.
+use_instead:
+- when: 행이 20개 이하이고 거를 필요가 없음
+  use: 데이터 표(data-table)만
+  rule: NAV-007
+- when: 고른 항목마다 여러 동작·편집 등 복잡한 상호작용이 필요함
+  use: 구조화 목록(structured-list)
+  rule: LAYOUT-045
+- when: 적용한 필터 조건을 하나씩 보여 주고 해제하게 함
+  use: 태그(tag)
+  rule: NAV-052
+anatomy:
+- part: 루트
+  class: data-table-toolbar
+  element: div
+  required: true
+  note: 필터 form·결과 요약·일괄 동작 form 을 이 순서로 묶는다. 표(data-table)와 페이지네이션은 이 뒤에 형제로 둔다(A11Y-008).
+- part: 필터 form
+  class: data-table-toolbar__filter
+  element: form
+  required: true
+  note: role="search" 와 aria-label 로 이름을 준다. method="get" 이라 스크립트 없이도 조건이 주소에 남는다. 값을 바꾸는 것만으로 거르지 않고 적용 버튼으로 제출한다(FORM-002).
+- part: 필터 칸
+  class: data-table-toolbar__field
+  element: div
+  required: true
+  note: 보이는 레이블과 입력 하나를 묶는다(FORM-004).
+- part: 필터 레이블
+  class: data-table-toolbar__label
+  element: label
+  required: true
+  note: for=입력 id.
+- part: 검색어 입력
+  class: data-table-toolbar__input
+  kind: control
+  element: input
+  note: type="search". 표의 이름 열 등 어느 열을 찾는지 레이블에 쓴다.
+- part: 조건 셀렉트
+  class: data-table-toolbar__select
+  kind: control
+  element: select
+  note: 브라우저 기본 select. 첫 옵션은 '전체'(조건 없음).
+- part: 버튼 묶음
+  class: data-table-toolbar__actions
+  element: div
+  required: true
+  note: 적용 버튼과 조건 지우기 링크를 묶는다.
+- part: 적용·일괄 동작 버튼
+  class: data-table-toolbar__button
+  kind: control
+  element: button
+  required: true
+  note: 적용 버튼은 data-table-toolbar__button--primary. 입력 상태와 관계없이 비활성화하지 않는다(FORM-080).
+- part: 조건 지우기 링크
+  class: data-table-toolbar__reset
+  element: a
+  note: 조건 없는 주소로 가는 링크. 필터 속성이 3개 이상이면 반드시 둔다(NAV-008).
+- part: 결과 요약
+  class: data-table-toolbar__summary
+  element: p
+  required: true
+  note: role="status". '전체 24건 중 12건 — 1~10번째' 처럼 전체 수, 걸러진 수, 이 쪽에 보이는 범위를 쓴다(STATE-001).
+- part: 일괄 동작 form
+  class: data-table-toolbar__bulk
+  element: form
+  note: 표의 행 체크박스가 form 속성으로 이 form id 를 가리킨다. 필터 form 과 따로 둔다(form 은 겹칠 수 없다).
+- part: 선택 수
+  class: data-table-toolbar__selected
+  element: p
+  note: role="status". 고른 행 수와 '이 쪽에서 고른 항목만 처리합니다'를 쓴다. 아무것도 고르지 않고 동작 버튼을 누르면 고르는 방법을 쓴다(STATE-001, COPY-005).
+markup: |-
+  <div class="data-table-toolbar">
+    <form class="data-table-toolbar__filter" role="search" aria-label="시설 찾기" method="get" action="/facilities">
+      <div class="data-table-toolbar__field">
+        <label class="data-table-toolbar__label" for="facility-q">시설 이름</label>
+        <input class="data-table-toolbar__input" id="facility-q" name="q" type="search" value="회의실">
+      </div>
+      <div class="data-table-toolbar__field">
+        <label class="data-table-toolbar__label" for="facility-kind">종류</label>
+        <select class="data-table-toolbar__select" id="facility-kind" name="kind">
+          <option value="">전체</option>
+          <option value="indoor" selected>실내</option>
+          <option value="outdoor">야외</option>
+        </select>
+      </div>
+      <div class="data-table-toolbar__actions">
+        <button class="data-table-toolbar__button data-table-toolbar__button--primary" type="submit">적용</button>
+        <a class="data-table-toolbar__reset" href="/facilities">조건 지우기</a>
+      </div>
+    </form>
+    <p class="data-table-toolbar__summary" role="status">전체 24건 중 12건 — 1~10번째를 보고 있습니다.</p>
+    <form class="data-table-toolbar__bulk" id="facility-bulk" method="post" action="/facilities/export">
+      <p class="data-table-toolbar__selected" role="status">1개 선택됨 — 이 쪽에서 고른 항목만 처리합니다.</p>
+      <button class="data-table-toolbar__button" type="submit">고른 시설 내려받기(CSV)</button>
+    </form>
+  </div>
+css: |-
+  .data-table-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-gap-5);
+    margin-block-end: var(--space-gap-5);
+  }
+  .data-table-toolbar__filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-gap-5);
+  }
+  .data-table-toolbar__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-gap-3);
+  }
+  .data-table-toolbar__label {
+    color: var(--color-text-basic);
+    font-size: var(--font-size-label-medium);
+    font-weight: var(--font-weight-bold);
+  }
+  .data-table-toolbar__input,
+  .data-table-toolbar__select {
+    min-block-size: var(--size-height-6);
+    padding-inline: var(--space-padding-6);
+    border: var(--border-width-variable-regular) solid var(--color-input-border);
+    border-radius: var(--radius-medium1);
+    background-color: var(--color-input-surface);
+    color: var(--color-text-basic);
+    font-size: var(--font-size-body-medium);
+  }
+  .data-table-toolbar__input:focus-visible,
+  .data-table-toolbar__select:focus-visible {
+    outline: var(--space-scale-2) solid var(--color-input-border-active);
+    outline-offset: var(--space-scale-1);
+  }
+  .data-table-toolbar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-gap-5);
+  }
+  .data-table-toolbar__button {
+    min-block-size: var(--size-height-6);
+    padding-inline: var(--space-padding-7);
+    border: var(--border-width-variable-regular) solid var(--color-button-secondary-border);
+    border-radius: var(--radius-medium1);
+    background-color: var(--color-button-secondary-fill);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-label-large);
+    cursor: pointer;
+  }
+  .data-table-toolbar__button:hover {
+    background-color: var(--color-button-secondary-fill-hover);
+  }
+  .data-table-toolbar__button:focus-visible,
+  .data-table-toolbar__reset:focus-visible {
+    outline: var(--space-scale-2) solid var(--color-border-primary);
+    outline-offset: var(--space-scale-1);
+  }
+  .data-table-toolbar__button--primary {
+    border-color: var(--color-button-primary-fill);
+    background-color: var(--color-button-primary-fill);
+    color: var(--color-text-on-primary);
+  }
+  .data-table-toolbar__button--primary:hover {
+    background-color: var(--color-button-primary-fill-hover);
+  }
+  .data-table-toolbar__reset {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--layout-target-min);
+    color: var(--color-link-default);
+    font-size: var(--font-size-label-medium);
+  }
+  .data-table-toolbar__summary,
+  .data-table-toolbar__selected {
+    margin: 0;
+    color: var(--color-text-basic);
+    font-size: var(--font-size-body-small);
+  }
+  .data-table-toolbar__summary:empty,
+  .data-table-toolbar__selected:empty {
+    display: none;
+  }
+  .data-table-toolbar__bulk {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-gap-5);
+    padding-block-start: var(--space-padding-5);
+    border-block-start: var(--border-width-static-regular) solid var(--color-divider-gray-light);
+  }
+states:
+- name: 기본(조건 없음)
+  markup_change: 입력은 비고 셀렉트는 '전체'. 결과 요약은 '전체 24건 — 1~10번째를 보고 있습니다.'
+  rule: STATE-001
+- name: 조건 적용
+  markup_change: 적용을 누르면 표·결과 요약·페이지네이션을 걸러진 결과의 1쪽으로 바꾸고 결과 요약 텍스트를 바꾼다. 초점은 적용 버튼에 남는다(NAV-009). 고른 행은 지운다.
+  rule: NAV-009
+- name: 결과 없음
+  markup_change: 표와 페이지네이션을 숨기고 결과 요약에 비어 있는 이유와 다음 행동을 쓴다. 예 '시설 이름에 "회의실"이 들어가고 종류가 야외인 시설이 없습니다. 검색어를 줄이거나 종류를 전체로 바꿔 보세요.' 조건 지우기 링크는 보인다.
+  rule: STATE-041
+- name: 행 선택
+  markup_change: 표의 체크박스를 바꿀 때마다 선택 수 텍스트를 'N개 선택됨 — 이 쪽에서 고른 항목만 처리합니다.'로 바꾼다. 0개이면 텍스트를 비운다.
+  rule: STATE-001
+- name: 고른 것 없이 일괄 동작
+  markup_change: 제출을 막고 선택 수 영역에 '먼저 내려받을 시설을 고르세요. 표 첫 열의 체크박스로 고를 수 있습니다.'를 쓴다. 초점은 버튼에 남는다. 버튼은 비활성화하지 않는다.
+  rule: FORM-080
+keyboard:
+- key: Tab
+  action: 검색어 → 종류 → 적용 → 조건 지우기 → 일괄 동작 버튼 → 표(전체 선택·행 체크박스) → 페이지네이션 순으로 초점이 간다(A11Y-015).
+- key: Enter (검색어 입력)
+  action: 필터 form 을 제출한다 — 적용 버튼과 같다.
+behavior:
+- 필터 입력·셀렉트 값을 바꾸는 것만으로 표를 거르지 않는다. 적용 버튼(또는 검색어 칸의 Enter)으로 제출했을 때만 거른다(FORM-002).
+- 적용하면 페이지를 다시 불러오지 않고 표·결과 요약·페이지네이션을 바꾸며 초점은 적용 버튼에 둔다(NAV-009). 결과 요약은 role="status" 라 바뀐 텍스트가 초점 이동 없이 전달된다(STATE-001). 스크립트가 없으면 method="get" 제출로 같은 결과 화면을 서버가 그린다.
+- 결과 요약에는 전체 수, 조건에 맞는 수, 이 쪽에 보이는 범위를 함께 쓴다. 조건이 없으면 걸러진 수를 빼고 쓴다.
+- 결과가 0건이면 빈 표를 두지 않고 표·페이지네이션을 숨긴 뒤, 결과 요약에 검색·필터 결과가 없다는 것과 조건을 바꾸는 방법을 쓴다(STATE-041).
+- 필터 속성이 3개 이상이면 적용한 조건을 한 번에 지우는 '조건 지우기'를 둔다(NAV-008). 적용한 조건을 하나씩 해제하게 하려면 태그를 쓴다(NAV-052).
+- 페이지네이션(pagination)은 표 바로 아래에 하나만 둔다(LAYOUT-019). 쪽 링크는 적용한 조건·정렬을 주소에 그대로 담는다(예 ?q=회의실&kind=indoor&page=2). 한 쪽의 행 수는 10 이상으로 고정하고 화면 크기에 따라 바꾸지 않는다(NAV-007, RESP-011).
+- 쪽을 옮기거나 조건·정렬을 다시 적용하면 표에서 고른 행을 지운다. 일괄 동작은 이 쪽에서 고른 행에만 적용하고, 그 사실을 선택 수 영역에 쓴다.
+- 일괄 동작 버튼은 고른 행이 없어도 비활성화하지 않는다. 고른 행 없이 누르면 실행하지 않고 고르는 방법을 알린다(FORM-080, COPY-005).
+- 삭제처럼 서비스 안에서 되돌릴 수 없는 일괄 동작은 실행 전에 확인 대화상자(modal)를 띄우고, 본문에 고른 항목 수와 결과를 쓴다(STATE-003).
+- DOM 순서는 필터 form → 결과 요약 → 일괄 동작 form → 표 → 페이지네이션이며 화면 순서와 같다(A11Y-008).
+rules:
+- A11Y-008
+- A11Y-015
+- A11Y-016
+- COPY-005
+- FORM-002
+- FORM-004
+- FORM-080
+- LAYOUT-019
+- LAYOUT-045
+- NAV-007
+- NAV-008
+- NAV-009
+- NAV-052
+- RESP-011
+- STATE-001
+- STATE-003
+- STATE-041
+notes:
+- 표의 행 선택(체크박스)·전체 선택 중간 상태는 data-table 규격에 있다. 이 규격은 표 바깥 부품만 다룬다.
+- 예시 markup 은 '회의실'·실내 조건을 적용하고 행 하나를 고른 상태다. 필터 적용·결과 요약·선택 수 갱신 스크립트는 프로젝트가 붙인다 — states·behavior 가 기대 동작이다.
+- 결과를 표에 즉시 반영하는 방식(입력할 때마다 거르기)은 쓰지 않았다. FORM-002 가 선택한 항목이 뜻하는 기능(정렬 등)을 값 변경만으로 실행하지 말라고 하므로 적용 버튼으로 제출하는 방식을 기본으로 정했다.

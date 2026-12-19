@@ -918,7 +918,7 @@ dialog::-webkit-scrollbar { display: none; }
 
 - 강도: **SHOULD**
 - 룰: 표의 행·셀 자체를 클릭·선택하는 대화형 요소로 만들지 않고(열 헤더 정렬 컨트롤 제외), 데이터에 복잡한 상호작용이 필요하면 표 대신 구조화 목록을 쓴다.
-- 측정 기준: table 안 tr·td·th 요소에 click 핸들러, role(button·link·row 선택), tabindex가 없다. 열 헤더(thead th) 안의 정렬 버튼만 예외.
+- 측정 기준: table 안 tr·td·th 요소에 click 핸들러, role(button·link·row 선택), tabindex가 없다. 열 헤더(thead th) 안의 정렬 버튼만 예외. 셀 안에 둔 네이티브 링크(a[href])·행 선택 체크박스(input[type=checkbox])는 셀 자체가 아니라 셀 안의 컨트롤로 보아 허용한다 — 이때도 행·셀에는 click 핸들러·role·tabindex 를 주지 않고, 행을 누르는 것으로 체크박스를 바꾸지 않는다.
 - 판정 방법: 개발자 도구의 이벤트 리스너 패널과 DOM 속성으로 행·셀의 대화형 여부를 확인한다.
 - 자동 검사: partial (custom)
 - 적용 대상: table, tr, td
@@ -929,9 +929,17 @@ dialog::-webkit-scrollbar { display: none; }
 ```html
 <tr><td><a href="/notice/1">10월 민원 처리 안내</a></td><td><time datetime="2026-10-18">2026. 10. 18.</time></td></tr>
 ```
+좋은 예 — 행 선택은 셀 안의 네이티브 체크박스로 한다. tr·td 에는 핸들러·role·tabindex 가 없다.
+```html
+<tr><td><input type="checkbox" name="facility" value="small-room" aria-label="소회의실 선택"></td><th scope="row">소회의실</th><td>2시간</td></tr>
+```
 나쁜 예 — 표 행 전체를 클릭 대상으로 만들었다.
 ```html
 <tr onclick="location.href='/notice/1'"><td>10월 민원 처리 안내</td><td><time datetime="2026-10-18">2026. 10. 18.</time></td></tr>
+```
+나쁜 예 — 행을 눌러 선택한다 — 행이 대화형이 되고 선택 상태를 키보드·보조기술로 알 수 없다. 셀 안 체크박스로 바꾼다.
+```html
+<tr aria-selected="true" tabindex="0" onclick="toggleRow(this)"><td>소회의실</td><td>2시간</td></tr>
 ```
 
 ## LAYOUT-046 텍스트 목록
