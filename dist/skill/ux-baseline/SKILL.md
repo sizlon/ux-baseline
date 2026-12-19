@@ -62,6 +62,7 @@ description: 웹 UI(HTML/CSS/컴포넌트)를 만들거나 고치거나 검토�
    - `references/components/resize.md` — 화면 크기 조정
    - `references/components/select.md` — 셀렉트
    - `references/components/side-navigation.md` — 사이드 메뉴
+   - `references/components/skeleton.md` — 스켈레톤
    - `references/components/skip-link.md` — 건너뛰기 링크
    - `references/components/snackbar.md` — 스낵바
    - `references/components/spinner.md` — 스피너

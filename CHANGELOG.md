@@ -29,6 +29,7 @@
 - 최소 RTL: 방향 아이콘·꺾쇠·토글·툴팁·스낵바가 `dir="rtl"` 을 따른다
 
 컴포넌트
+- 새 규격 skeleton(스켈레톤): 화면 첫 로드에만(PERF-018·CF-016·CF-063), 자리표시자는 aria-hidden + status 텍스트·aria-busy, 줄 높이는 본문 행간을 그대로, 깜빡임 4초 뒤 정지(MOTION-001)·모션 줄이기에서 없음, 강제 색 모드 테두리
 - tag: 줄바꿈 허용(nowrap 제거). breadcrumb: 축약 상태 마지막 링크 말줄임이 실제로 걸리게 수정
 - 테두리: 컨트롤 14곳 `border-width-variable-*`, 컨테이너 7곳 `static-regular`. 반경: breadcrumb 링크·icon-button 툴팁
 
