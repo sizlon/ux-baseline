@@ -35,7 +35,8 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   flex-direction: column;
   gap: var(--space-gap-3);
   padding: var(--space-padding-6);
-  border: var(--space-scale-1) solid var(--color-border-danger);
+  border: var(--border-width-static-regular) solid var(--color-border-danger);
+  /* stylelint-disable-next-line ux-baseline/token-family -- 강조 막대 4px: border-width 토큰에 4px 단계가 없고 선명한 화면에서도 두께가 같아야 한다 */
   border-inline-start-width: var(--space-scale-3);
   border-radius: var(--radius-medium3);
   background-color: var(--color-surface-danger-subtler);

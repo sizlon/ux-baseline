@@ -1,6 +1,7 @@
 id: select
 title: 셀렉트
 status: confirmed
+kind: composite
 summary: 사용자가 익숙한 7~20개 옵션 목록(시·도, 연도 등)에서 하나를 고를 때 쓰는 브라우저 기본 select 다.
 use_instead:
 - when: 옵션이 6개 이하이거나 옵션을 서로 비교해야 고를 수 있는 단일 선택
@@ -44,6 +45,7 @@ anatomy:
   note: select 와 화살표 아이콘을 같은 그리드 칸에 겹친다(위치 이동 없이 배치).
 - part: 선택 박스
   class: select__control
+  kind: control
   element: select
   required: true
   note: 브라우저 기본 select 를 쓴다(FORM-039). appearance none 으로 기본 화살표만 지우고 키보드·옵션 목록은 브라우저에 맡긴다. 주소 같은 본인 정보는 autocomplete 값을 준다(FORM-001).

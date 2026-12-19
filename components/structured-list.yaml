@@ -1,6 +1,7 @@
 id: structured-list
 title: 구조화 목록
 status: confirmed
+kind: composite
 summary: 공고·서비스·민원처럼 같은 형식의 정보 묶음 여러 개를 카드형 항목으로 나열하고, 항목마다 상세 보기와 주요 행동을 제공할 때 쓴다.
 use_instead:
 - when: 항목 간 값을 열 단위로 비교해야 하고 행·셀에 상호작용이 없는 경우
@@ -28,6 +29,7 @@ anatomy:
   note: 항목 사이 순서와 개수를 보조기술이 알 수 있게 ul/li 로 마크업한다(A11Y-007).
 - part: 항목
   class: structured-list__item
+  kind: container
   element: li
   required: true
   note: 모든 항목이 같은 정보 칸을 같은 DOM 순서로 가진다(LAYOUT-028).
@@ -56,9 +58,11 @@ anatomy:
   note: DOM 에서 항목 콘텐츠 뒤에 둔다(A11Y-008). 최상위 강조 버튼(CTA)은 항목마다 1개다(LAYOUT-026).
 - part: 주요 행동(CTA)
   class: structured-list__cta
+  kind: control
   element: a 또는 button
 - part: 보조 행동
   class: structured-list__action
+  kind: control
   element: button
   note: 공유·찜하기처럼 자주 쓰는 기능을 상세 페이지에 가지 않고 실행하게 한다(LAYOUT-027).
 markup: |-
@@ -187,7 +191,7 @@ css: |-
   .structured-list__action {
     min-block-size: var(--size-height-6);
     padding-inline: var(--space-padding-4);
-    border: var(--border-width-static-regular) solid var(--color-button-tertiary-border);
+    border: var(--border-width-variable-regular) solid var(--color-button-tertiary-border);
     border-radius: var(--radius-medium1);
     background-color: var(--color-button-tertiary-fill);
     color: var(--color-text-basic);

@@ -1,6 +1,7 @@
 id: disclosure
 title: 디스클로저
 status: confirmed
+kind: composite
 summary: 특정 정보·컨트롤·섹션에 대한 부가 설명을 기본으로 접어 두고, 필요한 사용자만 펼쳐 보게 할 때 쓴다.
 use_instead:
 - when: 작업을 마치는 데 반드시 알아야 하는 정보(자격 조건·제출 서류·마감일·수수료·오류 내용 등)
@@ -24,11 +25,13 @@ anatomy:
   note: 부가 정보를 제공하려는 대상 요소의 다음 형제로 둔다(LAYOUT-032). 페이지 로드 시 open 속성 없이 접힌 상태다(STATE-010).
 - part: 펼침 컨트롤
   class: disclosure__summary
+  kind: control
   element: summary
   required: true
   note: 브라우저가 버튼 역할과 펼침 상태를 보조기술에 전달하고 Enter·Space 로 토글한다(A11Y-025, A11Y-011). 문구는 펼쳐질 내용의 주제를 쓴다.
 - part: 내용
   class: disclosure__content
+  kind: container
   element: div
   required: true
 markup: |-

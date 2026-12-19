@@ -185,7 +185,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   position: absolute;
   margin-block-start: var(--space-gap-3);
   padding: var(--space-padding-2) var(--space-padding-3);
-  border-radius: var(--radius-small1);
+  border-radius: var(--radius-small3);
   background-color: var(--color-surface-inverse);
   color: var(--color-text-basic-inverse);
   font-size: var(--font-size-body-xsmall);

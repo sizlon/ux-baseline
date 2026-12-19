@@ -1,6 +1,7 @@
 id: checkbox
 title: 체크박스
 status: confirmed
+kind: composite
 summary: 옵션을 0개 이상 함께 고르거나, 제출·적용 같은 확정 동작이 따로 있는 흐름에서 한 항목을 켜고 끌 때 쓴다.
 use_instead:
 - when: 한 옵션만 고를 수 있는 선택
@@ -41,6 +42,7 @@ anatomy:
     A11Y-048).
 - part: 네모 표시
   class: checkbox__indicator
+  kind: compact
   element: span
   required: true
   note: aria-hidden 장식. 체크·중간 상태와 키보드 초점 표시를 그린다(A11Y-016, COLOR-003).

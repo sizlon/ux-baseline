@@ -1,6 +1,7 @@
 id: back-button
 title: 뒤로가기 버튼
 status: confirmed
+kind: control
 summary: 상단바 왼쪽에 두어 직전에 보던 화면(직전 화면이 없으면 정보 구조상 상위 화면)으로 돌아가게 할 때 쓴다.
 use_instead:
 - when: 모달·바텀시트처럼 뒤로가기 버튼이 없는 레이어를 닫는 경우

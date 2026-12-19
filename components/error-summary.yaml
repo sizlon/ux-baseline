@@ -1,6 +1,7 @@
 id: error-summary
 title: 오류 요약
 status: confirmed
+kind: container
 summary: 폼을 제출했는데 검증 오류가 1개 이상일 때 본문 제목 바로 아래에 오류 목록을 보여 주고, 각 항목에서 해당 입력 필드로 이동하게 한다.
 use_instead:
 - when: 모달 안 폼이거나 입력 필드가 1개인 폼
@@ -37,7 +38,8 @@ css: |-
     flex-direction: column;
     gap: var(--space-gap-3);
     padding: var(--space-padding-6);
-    border: var(--space-scale-1) solid var(--color-border-danger);
+    border: var(--border-width-static-regular) solid var(--color-border-danger);
+    /* stylelint-disable-next-line ux-baseline/token-family -- 강조 막대 4px: border-width 토큰에 4px 단계가 없고 선명한 화면에서도 두께가 같아야 한다 */
     border-inline-start-width: var(--space-scale-3);
     border-radius: var(--radius-medium3);
     background-color: var(--color-surface-danger-subtler);

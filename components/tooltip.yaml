@@ -1,6 +1,7 @@
 id: tooltip
 title: 툴팁
 status: confirmed
+kind: composite
 summary: 아이콘 단독 버튼의 이름이나 컨트롤에 대한 한 문장 이하 보조 정보를, 마우스를 올리거나 키보드 초점을 줄 때 잠시 보여 준다.
 use_instead:
 - when: 말풍선 안에 링크·버튼이 필요하거나 제목·여러 문단이 필요한 설명
@@ -28,11 +29,13 @@ anatomy:
   note: 트리거와 말풍선을 묶어 말풍선 위치의 기준이 된다. 기본은 트리거 옆(가로) 배치, tooltip--vertical 은 위·아래 배치.
 - part: 트리거
   class: tooltip__trigger
+  kind: control
   element: button
   required: true
   note: 아이콘 단독 버튼이면 aria-labelledby 로 말풍선을 이름으로 쓰고, 보이는 텍스트가 있는 버튼이면 aria-describedby 로 말풍선을 설명으로 연결한다. title 속성을 쓰지 않는다(A11Y-053).
 - part: 말풍선
   class: tooltip__bubble
+  kind: overlay
   element: span
   required: true
   note: role="tooltip". 텍스트만 넣는다 — 링크·버튼 등 대화형 요소 0개(A11Y-055). 한 문장, 공백 포함 150자 이하(COPY-011, CF-029). 여러 줄 상자형은 tooltip__bubble--box.

@@ -76,7 +76,7 @@ ux-baseline 확정 룰. 자동 생성 파일이다.
 - 룰: 애니메이션·전환의 지속 시간(duration)과 이징(easing)은 모션 디자인 토큰(CSS 변수)에서만 고르고 CSS·JS에 ms 값이나 cubic-bezier() 값을 직접 쓰지 않는다.
 - 측정 기준: transition·transition-duration·transition-timing-function·animation·animation-duration·animation-timing-function 선언 값의 시간·이징 부분이 var(--motion-*) 토큰 참조이거나 0s/none이다. JS의 element.animate() duration·easing 인자도 토큰에서 읽은 값이다.
 - 판정 방법: stylelint로 CSS를 검사하고, JS는 코드 리뷰(또는 eslint 커스텀)로 숫자 리터럴 duration을 찾는다.
-- 자동 검사: partial (stylelint/scale-unlimited/declaration-strict-value)
+- 자동 검사: partial (stylelint/scale-unlimited/declaration-strict-value, stylelint/ux-baseline/token-family)
 - 적용 대상: transition, animation, element.animate()
 - 예외: 외부 라이브러리·KRDS 키트 원본 CSS(CF-049)
 - 결정 CF-024: SPACE-001, SHAPE-001, MOTION-010을 MUST로 올린다. 색·타이포 토큰 강제 룰은 COLOR-022·TYPO-032(MUST)로 새로 만든다(4단계 토큰 정의 후). 다섯 룰 모두 프로젝트가 작성한 CSS·JS에만 적용하고, 외부 라이브러리·KRDS 키트 원본 CSS는 검사 대상에서 뺀다(CF-049).

@@ -75,7 +75,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .help-panel {
   position: sticky;
   inset-block-start: 0;
-  inline-size: 24.375rem;
+  inline-size: var(--layout-help-panel-width);
   max-block-size: 100dvh;
   overflow-y: auto;
   padding: var(--space-padding-10);
@@ -134,6 +134,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 }
 .help-panel__tab[aria-selected="true"] {
   border-color: var(--color-border-primary);
+  /* stylelint-disable-next-line ux-baseline/token-family -- 강조 막대 4px: border-width 토큰에 4px 단계가 없고 선명한 화면에서도 두께가 같아야 한다 */
   border-block-end-width: var(--space-scale-3);
   color: var(--color-text-primary);
   font-weight: var(--font-weight-bold);

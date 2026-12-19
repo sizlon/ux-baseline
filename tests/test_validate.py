@@ -13,6 +13,7 @@ from pathlib import Path
 
 import yaml
 
+REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import validate  # noqa: E402
 
@@ -238,12 +239,16 @@ class ValidateTest(unittest.TestCase):
         self.repo.rule(CONFIRMED)
         css = self.repo.root / "tokens" / "build" / "tokens.css"
         css.parent.mkdir(parents=True, exist_ok=True)
-        css.write_text(":root {\n  --space-gap-3: 0.5rem;\n}\n", encoding="utf-8")
-        comp = {"id": "text-field", "title": "t", "status": "draft", "summary": "s",
+        css.write_text(":root {\n  --space-gap-3: 0.5rem;\n  --size-height-6: 2.5rem;\n  --radius-small1: 0.25rem;\n}\n", encoding="utf-8")
+        comp = {"id": "text-field", "title": "t", "status": "draft", "kind": "composite", "summary": "s",
                 "anatomy": [{"part": "루트", "class": "text-field", "element": "div", "required": True}],
                 "markup": '<div class="text-field"></div>', "css": ".text-field { gap: var(--space-gap-9); }",
                 "rules": ["A11Y-001", "FORM-999"]}
         self.repo.write("components/text-field.yaml", comp)
+        report = self.repo.run()
+        self.assertFails(report, "형태 기준표가 없다")
+        std = self.repo.root / "tokens" / "shape-standards.yaml"
+        std.write_text((REPO / "tokens" / "shape-standards.yaml").read_text(encoding="utf-8"), encoding="utf-8")
         report = self.repo.run()
         self.assertFails(report, "토큰에 없는 변수 --space-gap-9")
         self.assertFails(report, "룰 FORM-999 가 없다")
@@ -251,6 +256,11 @@ class ValidateTest(unittest.TestCase):
         comp["rules"] = ["A11Y-001"]
         self.repo.write("components/text-field.yaml", comp)
         self.assertOk(self.repo.run())
+        # 형태 기준표: 40px 컨트롤에 4px 반경은 SHAPE-002(6px) 위반
+        comp["kind"] = "control"
+        comp["css"] = ".text-field { min-block-size: var(--size-height-6); border-radius: var(--radius-small1); }"
+        self.repo.write("components/text-field.yaml", comp)
+        self.assertFails(self.repo.run(), "형태 기준표")
 
     def test_example_vars_must_be_tokens(self):
         css = self.repo.root / "tokens" / "build" / "tokens.css"

@@ -1,6 +1,7 @@
 id: tutorial-panel
 title: 따라하기 패널
 status: confirmed
+kind: composite
 summary: 여러 세부 단계나 복잡한 입력이 필요한 작업을 과업·단계 목록으로 안내하고, 코치마크로 화면 위에서 따라 하게 하는 패널이다.
 use_instead:
 - when: 한두 문장으로 끝나는 간단한 안내
@@ -47,6 +48,7 @@ anatomy:
   required: true
 - part: 세부 단계 펼침 버튼
   class: tutorial-panel__expand
+  kind: control
   element: button
   required: true
   note: aria-expanded·aria-controls. Enter·Space 로 펼치고 접으며 초점은 버튼에 남는다(A11Y-031).
@@ -56,11 +58,13 @@ anatomy:
   required: true
 - part: 따라하기 실행 버튼
   class: tutorial-panel__start
+  kind: control
   element: button
   required: true
   note: 누르면 그 과업의 코치마크를 시작한다. 같은 레이블이 과업마다 있으므로 aria-describedby 로 과업 제목을 연결한다. 코치마크의 '그만보기'를 누르면 초점이 이 버튼으로 돌아온다(A11Y-052).
 - part: 중단 버튼
   class: tutorial-panel__stop
+  kind: control
   element: button
   required: true
   note: 레이블 '따라하기 중단하기'. 이 버튼을 누르기 전까지 따라하기 절차를 끝내거나 내용을 바꾸지 않는다(STATE-025).

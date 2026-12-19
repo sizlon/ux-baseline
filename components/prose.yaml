@@ -1,6 +1,7 @@
 id: prose
 title: 본문 텍스트 블록
 status: confirmed
+kind: composite
 summary: 제목·문단·목록·인라인 링크로 된 한국어 본문을 한 줄 40자 이하, 어절 단위 줄바꿈, 행간 1.5로 표시하는 블록이다.
 use_instead:
 - when: 데이터 표·코드 블록

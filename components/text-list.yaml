@@ -1,6 +1,7 @@
 id: text-list
 title: 텍스트 목록
 status: confirmed
+kind: composite
 summary: 준비물·자격 조건·절차처럼 짧은 문장이나 구절 여러 개를 글머리 기호나 번호로 나열할 때 쓴다.
 use_instead:
 - when: 항목마다 제목·속성·행동 버튼이 있는 정보 묶음

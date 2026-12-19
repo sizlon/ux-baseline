@@ -75,7 +75,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   align-items: center;
   min-block-size: var(--layout-target-min);
   padding-inline: var(--space-padding-2);
-  border-radius: var(--radius-medium2);
+  border-radius: var(--radius-small1);
   color: var(--color-text-basic);
   text-decoration: underline;
   text-underline-offset: 0.2em;

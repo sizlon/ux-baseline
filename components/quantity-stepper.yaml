@@ -1,6 +1,7 @@
 id: quantity-stepper
 title: 수량 토글
 status: confirmed
+kind: composite
 summary: 증명서 발급 부수·관람 인원처럼 대부분의 사용자가 고르는 값이 정해진 좁은 범위(11단계 이내)에서 수량을 늘리거나 줄일 때 쓴다.
 use_instead:
 - when: 선택 가능한 값이 기준 값을 포함해 11개를 넘는 경우(나이 등)
@@ -26,11 +27,13 @@ anatomy:
   note: 감소 버튼·수량 필드·증가 버튼을 이 순서로 가로 배치해, 두 버튼이 필드 양쪽에 오게 한다(FORM-075).
 - part: 감소·증가 버튼
   class: quantity-stepper__button
+  kind: control
   element: button
   required: true
   note: 40×40px(24px 이상, LAYOUT-002). 접근 가능한 이름에 대상과 동작을 쓴다(예 '발급 부수 줄이기'). aria-controls 로 수량 필드를 가리킨다.
 - part: 수량 필드
   class: quantity-stepper__field
+  kind: control
   element: input[type=number]
   required: true
   note: 현재 값을 항상 표시한다(FORM-074). min·max·step 으로 범위를 정한다. 네이티브 spinbutton 이라 ↑·↓ 키로도 바꿀 수 있다.

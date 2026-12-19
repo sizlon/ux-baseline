@@ -1,6 +1,7 @@
 id: modal
 title: 모달
 status: confirmed
+kind: overlay
 summary: 현재 과업을 잠시 멈추고 사용자가 확인·결정·짧은 입력을 해야 할 때 기본 창 위에 띄우는 대화상자다.
 use_instead:
 - when: 2단계 이상 이어지는 입력·선택 절차
@@ -45,6 +46,7 @@ anatomy:
   note: 모달이 실행할 기능·확인할 정보를 밝힌다(COPY-003). 페이지 제목 계층에 맞춰 h2 를 기본으로 한다.
 - part: 닫기 버튼
   class: modal__close
+  kind: control
   element: button
   note: 접근 가능한 이름 '닫기'(aria-label). 승인 요청 모달(modal--approval)에는 넣지 않는다(STATE-012). 제출·확정 모달에서는 취소와 같은 동작을 한다(STATE-011).
 - part: 본문
@@ -60,6 +62,7 @@ anatomy:
   note: 확정·취소 액션 버튼은 항상 여기에 둔다. 본문 스크롤과 관계없이 보인다(LAYOUT-034, LAYOUT-035).
 - part: 액션 버튼
   class: modal__action
+  kind: control
   element: button
   required: true
   note: 실행 버튼 레이블은 '확인·예' 대신 동작 동사로 쓴다(COPY-006). 강조 버튼은 modal__action--primary.

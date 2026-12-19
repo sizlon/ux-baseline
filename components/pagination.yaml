@@ -1,6 +1,7 @@
 id: pagination
 title: 페이지네이션
 status: confirmed
+kind: composite
 summary: 20개를 넘는 목록을 페이지(화면) 단위로 나누고, 목록 아래에서 이전·다음·첫·마지막·번호 페이지로 이동하게 할 때 쓴다.
 use_instead:
 - when: 항목 수 추정치가 있고 사용자가 목록 끝으로 갈 필요가 없는 피드형 목록
@@ -25,6 +26,7 @@ anatomy:
   note: 목록 바로 아래 가운데에 하나만 둔다(LAYOUT-019). aria-label 로 어느 목록의 페이지인지 밝힌다.
 - part: 이전·다음 링크
   class: pagination__nav
+  kind: control
   element: a
   required: true
   note: 보이는 텍스트 '이전'·'다음'. 접근 가능한 이름은 '이전 페이지'·'다음 페이지'로 보이는 텍스트를 앞에 포함한다(A11Y-019).
@@ -47,6 +49,7 @@ anatomy:
   required: true
 - part: 번호 링크
   class: pagination__link
+  kind: row
   element: a
   required: true
   note: 접근 가능한 이름은 'N페이지'. 현재 페이지에는 aria-current="page".

@@ -1,6 +1,7 @@
 id: accordion
 title: 아코디언
 status: confirmed
+kind: composite
 summary: 자주 묻는 질문처럼 관련된 여러 섹션의 제목만 먼저 보이고, 사용자가 고른 섹션의 내용을 펼쳐 보게 할 때 쓴다.
 use_instead:
 - when: 작업을 마치는 데 반드시 읽어야 하거나 중요도가 높은 정보
@@ -40,6 +41,7 @@ anatomy:
   note: 페이지 구조에 맞는 수준의 헤딩으로 쓴다(A11Y-007). 헤딩 안에는 펼침 버튼만 둔다.
 - part: 펼침 버튼
   class: accordion__trigger
+  kind: control
   element: button
   required: true
   note: 헤더 너비 전체를 클릭 영역으로 쓴다(LAYOUT-002). aria-expanded 와 aria-controls 를 가진다(A11Y-025). 상태 아이콘은 헤더 끝에 둔다(LAYOUT-037).

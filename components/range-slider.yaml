@@ -1,6 +1,7 @@
 id: range-slider
 title: 범위 슬라이드
 status: confirmed
+kind: composite
 summary: 소리 크기·밝기처럼 정확한 수치보다 범위 안의 상대적인 값이 중요한 설정을 고를 때 쓰는 단일 값 슬라이더다.
 use_instead:
 - when: 정확한 수치·단위를 입력해야 하는 값

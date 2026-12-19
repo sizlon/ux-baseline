@@ -14,7 +14,7 @@ ux-baseline 확정 룰. 자동 생성 파일이다.
 - 룰: margin·padding·gap 등 모든 간격 값은 디자인 토큰의 간격 스케일(KRDS: number 원시 토큰과 gap·padding 토큰)에서만 고르고 CSS에 px 값을 직접 쓰지 않는다.
 - 측정 기준: CSS의 margin*, padding*, gap, row-gap, column-gap, inset* 선언 값이 var(--space-*)·레이아웃 여백 토큰 var(--layout-screen-margin-*)(또는 KRDS var(--krds-gap-*), var(--krds-padding-*), var(--krds-number-*)), 0, auto 중 하나다.
 - 판정 방법: stylelint로 소스 CSS 전체를 검사한다.
-- 자동 검사: partial (stylelint/scale-unlimited/declaration-strict-value)
+- 자동 검사: partial (stylelint/scale-unlimited/declaration-strict-value, stylelint/ux-baseline/token-family)
 - 적용 대상: margin, padding, gap, inset
 - 예외: 외부 라이브러리·KRDS 키트 원본 CSS(CF-049)
 - 결정 CF-024: SPACE-001, SHAPE-001, MOTION-010을 MUST로 올린다. 색·타이포 토큰 강제 룰은 COLOR-022·TYPO-032(MUST)로 새로 만든다(4단계 토큰 정의 후). 다섯 룰 모두 프로젝트가 작성한 CSS·JS에만 적용하고, 외부 라이브러리·KRDS 키트 원본 CSS는 검사 대상에서 뺀다(CF-049).

@@ -88,7 +88,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   flex-direction: column;
   gap: var(--gap-layout-text-text-small);
   padding: var(--padding-card-small);
-  border: var(--space-scale-1) solid var(--color-border-gray-light);
+  border: var(--border-width-static-regular) solid var(--color-border-gray-light);
   border-radius: var(--radius-medium3);
   color: var(--color-text-basic);
   font-size: var(--font-size-body-medium);

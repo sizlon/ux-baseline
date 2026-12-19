@@ -1,6 +1,7 @@
 id: spinner
 title: 스피너
 status: confirmed
+kind: feedback
 summary: 요청 후 1초 안에 끝나지 않는 처리를 기다리는 동안, 처리가 일어나는 영역 안에 진행 중임을 보여 줄 때 쓴다.
 use_instead:
 - when: 화면(페이지) 첫 로드

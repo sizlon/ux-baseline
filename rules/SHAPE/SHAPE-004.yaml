@@ -19,6 +19,9 @@ automation:
   - tool: stylelint
     rule: scale-unlimited/declaration-strict-value
     method: box-shadow에 var(--shadow-*)·none만 허용
+  - tool: stylelint
+    rule: ux-baseline/token-family
+    method: box-shadow 에 --shadow-* 만 허용
   note: 매핑 준수는 컴포넌트 규격 대조.
 rationale: 용도별 그림자 단계를 고정하면 요소의 중요도와 상호작용 우선순위가 화면 전체에서 같은 깊이로 읽힌다.
 sources:

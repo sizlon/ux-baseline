@@ -1,0 +1,73 @@
+# 형태 기준표 — 컴포넌트 부품의 종류(kind)마다 쓸 수 있는 형태 토큰 단계.
+# 사람이 읽는 표이면서 scripts/shape_check.py(validate.py 가 부름)의 입력이다.
+# 값은 테마 교체 3단계(2026-12) 시점 컴포넌트 56개의 실제 값에서 정했다. 새 단계를 쓰려면 먼저 이 표를 고친다.
+#
+# 적용: components/<id>.yaml 의 kind(루트 부품)와 anatomy[].kind(그 밖의 부품).
+#       그 부품 클래스만 단독으로 쓴 규칙(.class { … })의 선언을 검사한다 — 변형·상태 규칙은 lint 가 본다.
+# 항목:
+#   heights      min-block-size·block-size 에 쓸 수 있는 토큰. [] 이면 높이를 정하지 않는다(내용에 맞춤).
+#   radius       shape002 = SHAPE-002 공식(높이 × 0.125 반올림, 홀수면 다음 짝수, 12px 상한)과 같은 반경 토큰.
+#                shape002 가 있는 종류에서 높이 토큰을 쓴 부품은 공식 값이나 radius-max(알약)만 된다.
+#                높이가 없는 부품은 나열한 토큰만.
+#   border_width 외곽 테두리(border·border-width) 두께 토큰 접두어. 컨트롤은 variable(선명한 화면에서 굵어짐, COLOR-011), 영역은 static.
+#                한쪽 테두리(구분선·선택 표시)는 검사하지 않는다.
+#   font_size    글자 크기 토큰. 비워 두면 검사하지 않는다.
+#   shadow       허용 그림자 토큰(SHAPE-004). [] 이면 그림자 없음. require_shadow: true 이면 반드시 하나.
+#   font_weight  굵기 정리(500·600 토큰) 때 채운다 — 지금은 검사하지 않는다.
+
+kinds:
+  control:
+    description: 버튼·입력·셀렉트·날짜·아이콘 버튼처럼 누르거나 값을 넣는 단일 컨트롤
+    heights: [layout-target-min, size-height-3, size-height-4, size-height-5, size-height-6, size-height-7]   # 24(작은 닫기·펼침, WCAG 2.5.8)·28·32·36·40·44px, 기본 40
+    radius: [shape002, radius-max, radius-medium3]  # radius-max = 알약형. 높이를 정하지 않는 여러 줄 입력(textarea)은 radius-medium3
+    border_width: [border-width-variable-]
+    font_size: [font-size-label-small, font-size-label-medium, font-size-label-large, font-size-body-medium, font-size-body-small,
+                # 제목·메뉴 구실을 하는 트리거(아코디언·도움 패널·메뉴·사이드 내비 펼침)는 KRDS 대로 제목·내비 글자 크기
+                font-size-heading-xsmall, font-size-heading-small, font-size-navigation-title-small,
+                font-size-navigation-depth-small-bold, font-size-navigation-depth-medium-bold]
+    shadow: [shadow-2]                              # 화면 위에 떠 있는 컨트롤(floating-button)만
+  compact:
+    description: 배지·태그·칩·표식처럼 내용보다 작게 붙는 요소
+    heights: [layout-target-min, size-height-1, size-height-2, size-height-3, size-height-4, size-height-5]
+    radius: [shape002, radius-max]
+    border_width: [border-width-variable-]
+    font_size: [font-size-label-xsmall, font-size-label-small, font-size-label-medium, font-size-body-xsmall]
+    shadow: []
+  row:
+    description: 메뉴 항목·목록 행·탭·내비게이션 링크처럼 줄 단위로 반복되는 누를 수 있는 항목
+    heights: [layout-target-min, size-height-4, size-height-5, size-height-6, size-height-7, size-height-9]
+    radius: [shape002]
+    border_width: [border-width-static-, border-width-variable-]
+    font_size: [font-size-label-xsmall, font-size-label-small, font-size-label-medium, font-size-body-small, font-size-body-medium,
+                font-size-navigation-depth-small, font-size-navigation-depth-medium, font-size-navigation-depth-small-bold,
+                font-size-navigation-title-small, font-size-heading-xsmall]   # 1단 메뉴·탭은 KRDS 대로 제목 크기
+    shadow: []
+  container:
+    description: 카드·패널·요약 상자처럼 다른 내용을 담는 영역
+    heights: []
+    radius: [radius-small1, radius-small2, radius-medium3, radius-large1, radius-large2, radius-xlarge1, radius-xlarge2]
+    border_width: [border-width-static-]
+    font_size: []
+    shadow: [shadow-1, shadow-2]
+  overlay:
+    description: 모달·시트·팝오버·툴팁·스낵바처럼 다른 내용 위에 뜨는 층
+    heights: []
+    radius: [radius-small3, radius-medium1, radius-medium3, radius-xlarge1, radius-xlarge2]
+    border_width: [border-width-static-, border-width-variable-]
+    font_size: []
+    shadow: [shadow-2, shadow-3, shadow-4]          # SHAPE-004: 셀렉트 2, 툴팁 3, 모달 4
+    require_shadow: true
+  feedback:
+    description: 스피너·스켈레톤·진행 표시처럼 상태를 알리는 요소 — 형태는 대신하는 대상을 따른다
+    heights: null      # 검사하지 않음
+    radius: null
+    border_width: null
+    font_size: null
+    shadow: []
+  composite:
+    description: 여러 부품을 묶는 틀(페이지 영역·폼 묶음·내비게이션). 루트 자체는 형태 검사를 하지 않고 부품의 kind 로 검사한다
+    heights: null
+    radius: null
+    border_width: null
+    font_size: null
+    shadow: null

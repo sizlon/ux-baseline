@@ -19,6 +19,9 @@ automation:
     rule: scale-unlimited/declaration-strict-value
     method: transition-duration, animation-duration, transition-timing-function, animation-timing-function에 var()
       참조만 허용
+  - tool: stylelint
+    rule: ux-baseline/token-family
+    method: 전환·애니메이션 시간에 --motion-duration-*, 이징에 --motion-easing-*, 단축 속성에 --motion-* 만 허용
   note: stylelint-declaration-strict-value 플러그인으로 CSS 속성 값은 판정 가능. 단축 속성(transition·animation) 안의 시간 값과 JS 인자는 커스텀
     검사 필요.
 rationale: 모션 값이 흩어지면 화면마다 속도가 달라지고, 모션 줄이기·전역 속도 조정을 한곳에서 바꿀 수 없다. 이 체계는 모든 시각 값을 W3C DTCG 토큰으로 정의한다(프로젝트 지침).

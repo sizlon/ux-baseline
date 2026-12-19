@@ -18,6 +18,9 @@ automation:
   - tool: stylelint
     rule: scale-unlimited/declaration-strict-value
     method: border-radius 계열에 var(--radius-*)·0만 허용
+  - tool: stylelint
+    rule: ux-baseline/token-family
+    method: 반경에 --radius-*, 크기에 --size-*·--space-scale-*·--layout-*, 테두리 두께에 --border-width-* 만 허용
   note: 단계-컴포넌트 매핑 준수는 4단계 컴포넌트 규격 대조(수동/커스텀).
 rationale: 반경이 제각각이면 함께 놓인 컴포넌트가 어긋나 보이고 시스템 일관성이 깨진다.
 sources:

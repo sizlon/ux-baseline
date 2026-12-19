@@ -90,7 +90,7 @@ ux-baseline 확정 룰. 자동 생성 파일이다.
 - 룰: font-size·font-family·font-weight·line-height 값은 타이포그래피 토큰(var(--font-size-*), var(--font-family-*), var(--font-weight-*), var(--font-line-height-*))에서만 고르고 CSS에 수치나 서체 이름을 직접 쓰지 않는다.
 - 측정 기준: 작성한 CSS에서 font-size·font-family·font-weight·line-height(및 font 단축 속성을 펼친 값)가 var(--font-*) 또는 키워드(inherit, initial, unset, revert)다. line-height에 px 단위가 0건이다. KRDS 키트 등 외부 CSS 파일은 검사 대상 파일에서 뺀다(stylelint 실행 대상·.stylelintignore, CF-049).
 - 판정 방법: stylelint scale-unlimited/declaration-strict-value(expandShorthand)와 unit-disallowed-list(line-height px)로 검사한다.
-- 자동 검사: partial (stylelint/scale-unlimited/declaration-strict-value, stylelint/declaration-property-unit-disallowed-list)
+- 자동 검사: partial (stylelint/scale-unlimited/declaration-strict-value, stylelint/declaration-property-unit-disallowed-list, stylelint/ux-baseline/token-family)
 - 적용 대상: 작성한 CSS (외부 키트 CSS 제외, CF-049)
 - 예외: 외부 라이브러리·KRDS 키트 원본 CSS(CF-049)
 - 예외: 아이콘 글꼴처럼 서체 자체가 콘텐츠인 경우의 font-family

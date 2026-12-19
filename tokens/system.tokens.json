@@ -402,6 +402,15 @@
       "$extensions": {
         "ux-baseline.source": "KRDS 키트 v1.1.0 --krds-in-page-navigation--width: 16rem(루트 10px) = 160px (LAYOUT-018)"
       }
+    },
+    "help-panel-width": {
+      "$value": {
+        "value": 24.375,
+        "unit": "rem"
+      },
+      "$extensions": {
+        "ux-baseline.source": "KRDS 키트 PC 도움 패널 너비 39rem(루트 62.5%) = 390px 를 16px 루트로 옮긴 값 (components/help-panel.yaml 기존 값)"
+      }
     }
   }
 }

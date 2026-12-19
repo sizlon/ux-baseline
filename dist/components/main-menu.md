@@ -112,7 +112,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .main-menu__close {
   min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-3);
-  border: var(--border-width-static-regular) solid var(--color-border-gray);
+  border: var(--border-width-variable-regular) solid var(--color-border-gray);
   border-radius: var(--radius-medium1);
   background-color: var(--color-surface-white);
   color: var(--color-text-basic);

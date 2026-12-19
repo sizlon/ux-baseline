@@ -1,6 +1,7 @@
 id: floating-button
 title: 플로팅 버튼
 status: confirmed
+kind: control
 summary: 사용자가 화면에서 반복하는 주요 행동 하나를 스크롤과 관계없이 화면 오른쪽 아래에 늘 보여줄 때 쓴다.
 use_instead:
 - when: 자주 쓰는 주요 행동이 여러 개인 경우
@@ -33,6 +34,7 @@ anatomy:
   note: 보이는 버튼 이름. 모든 화면에서 같은 기능에 같은 레이블을 쓴다(COPY-004).
 - part: 확장형 트리거
   class: floating-button__trigger
+  kind: control
   element: button
   note: 확장형에서만 쓴다. 루트 div 안에서 루트와 같은 모양(채움·원형)을 쓰고 aria-expanded·aria-controls 를 가진다. 펼치면 아이콘을 '+' 에서 'X' 로 바꾼다(KRDS
     구조).
@@ -42,6 +44,7 @@ anatomy:
   note: 확장형에서만 쓴다. 항목은 3개 이하, 플로팅 버튼을 누른 뒤 한 번 더 눌러 실행한다(터치 깊이 2수준 이하, LAYOUT-024).
 - part: 확장 항목
   class: floating-button__item
+  kind: control
   element: a 또는 button
   note: 확장형의 개별 동작. 이동이면 a, 기능 실행이면 button(NAV-047).
 markup: |-

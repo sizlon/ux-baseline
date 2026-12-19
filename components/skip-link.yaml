@@ -1,6 +1,7 @@
 id: skip-link
 title: 건너뛰기 링크
 status: confirmed
+kind: composite
 summary: 여러 페이지에 반복되는 헤더·메인 메뉴를 건너뛰어 본문으로 바로 가는 링크를 문서의 첫 초점 요소로 둘 때 쓴다.
 use_instead:
 - when: 정보 구조 없이 단일 화면으로 된 사이트, main 앞에 메뉴 탐색용 nav 나 반복 블록이 없는 페이지

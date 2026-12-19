@@ -1,6 +1,7 @@
 id: critical-alert
 title: 긴급 공지
 status: confirmed
+kind: container
 summary: 재난·재해, 예고 없는 서비스 장애·이용 중단, 이용 중단 사전 예고처럼 대부분의 사용자가 지금 알아야 하는 상황을 본문 맨 위에 한 줄로 알릴 때 쓴다.
 use_instead:
 - when: 홍보 콘텐츠, 일반 공지의 전달·강조
@@ -26,6 +27,7 @@ anatomy:
   note: main(본문 영역)의 첫 자식으로 두고 화면 전체 너비를 차지한다(LAYOUT-029). aria-label 로 영역 이름을 준다. 한 화면에 1개만 둔다(COPY-010).
 - part: 공지 상자
   class: critical-alert__banner
+  kind: container
   element: div
   required: true
   note: 내용은 스크린 마진 안에 둔다. 그림자는 shadow-2 를 쓴다(SHAPE-004).
@@ -42,6 +44,7 @@ anatomy:
   note: 1줄로 쓰고 좁은 화면에서만 2줄까지 허용한다(COPY-021).
 - part: 상세 링크
   class: critical-alert__link
+  kind: row
   element: a
   note: 공지 내용과 직접 관련된 상세 화면 링크 1개 이하(COPY-022). 링크 텍스트만으로 목적지를 알 수 있게 쓴다(COPY-002).
 markup: |-

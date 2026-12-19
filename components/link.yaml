@@ -1,6 +1,7 @@
 id: link
 title: 링크
 status: confirmed
+kind: composite
 summary: 다른 화면이나 같은 화면의 다른 섹션으로 이동할 때 쓰는 텍스트 링크(문장 안 인라인 링크와 독립 링크).
 use_instead:
 - when: 폼 제출·대화상자 열기·기능 실행처럼 URL 이 바뀌지 않는 동작

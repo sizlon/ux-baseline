@@ -62,7 +62,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   inline-size: 100%;
   padding-block: var(--space-padding-4);
   padding-inline: var(--space-padding-6);
-  border: var(--space-scale-1) solid var(--color-input-border);
+  border: var(--border-width-variable-regular) solid var(--color-input-border);
   border-radius: var(--radius-medium3);
   background-color: var(--color-input-surface);
   color: var(--color-text-basic);

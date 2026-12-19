@@ -553,6 +553,7 @@
   --layout-screen-margin-medium: 1.5rem;
   --layout-target-min: 24px;
   --layout-in-page-navigation-width: 10rem;
+  --layout-help-panel-width: 24.375rem;
 }
 
 /* 고대비(선명한 화면) 모드: <html data-theme="high-contrast"> */

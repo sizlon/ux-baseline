@@ -1,6 +1,7 @@
 id: masthead
 title: 공식 배너
 status: confirmed
+kind: composite
 summary: 대한민국 정부의 공식 디지털 서비스임을 알리는 한 줄 배너를 모든 화면 최상단에 둘 때 쓴다.
 use_instead:
 - when: 운영 주체가 정부기관이 아닌 사이트

@@ -1,6 +1,7 @@
 id: in-page-navigation
 title: 콘텐츠 내 탐색
 status: confirmed
+kind: composite
 summary: 계층 구조가 있는 긴 본문(h2 섹션 3개 이상 또는 뷰포트 높이 3배 초과)에서 같은 페이지 안 섹션으로 바로 이동하는 목차를 둘 때 쓴다.
 use_instead:
 - when: 서비스 정보 구조(다른 페이지) 탐색
@@ -39,6 +40,7 @@ anatomy:
   note: 섹션 안 하위 제목(h3)으로 가는 목록.
 - part: 목차 링크
   class: in-page-navigation__link
+  kind: row
   element: a
   required: true
   note: href 는 같은 페이지 안 섹션 id(#…)뿐이다(NAV-039). 화면에 보이는 현재 섹션 링크에 aria-current="true".

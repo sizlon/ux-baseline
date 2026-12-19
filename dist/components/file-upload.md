@@ -81,7 +81,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   align-items: center;
   gap: var(--space-gap-4);
   padding: var(--space-padding-8);
-  border: var(--space-scale-1) dashed var(--color-border-gray-dark);
+  border: var(--border-width-static-regular) dashed var(--color-border-gray-dark);
   border-radius: var(--radius-large1);
   background-color: var(--color-surface-gray-subtler);
   text-align: center;
@@ -114,7 +114,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   justify-content: center;
   min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-7);
-  border: var(--space-scale-1) solid var(--color-button-secondary-border);
+  border: var(--border-width-variable-regular) solid var(--color-button-secondary-border);
   border-radius: var(--radius-medium1);
   background-color: var(--color-button-secondary-fill);
   color: var(--color-text-primary);
@@ -151,7 +151,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   align-items: center;
   gap: var(--space-gap-2) var(--space-gap-3);
   padding: var(--space-padding-4) var(--space-padding-6);
-  border: var(--space-scale-1) solid var(--color-border-gray-light);
+  border: var(--border-width-static-regular) solid var(--color-border-gray-light);
   border-radius: var(--radius-medium3);
 }
 .file-item--error {

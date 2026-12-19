@@ -1,6 +1,7 @@
 id: snackbar
 title: 스낵바
 status: confirmed
+kind: overlay
 summary: 사용자 행동의 결과를 한 문장으로 알리면서 그 결과에 대한 행동(되돌리기·재시도 등) 1개를 함께 제공할 때 쓴다.
 use_instead:
 - when: 행동 없이 한 줄 결과만 알리는 경우
@@ -31,10 +32,12 @@ anatomy:
   note: role="status". 빈 상태로 미리 DOM 에 두고 텍스트만 바꾼다(STATE-001). 한 문장으로 쓴다(COPY-051).
 - part: 작업 버튼
   class: snackbar__action
+  kind: control
   element: button
   note: 메시지가 알린 결과에 대한 행동 1개만, 텍스트 버튼으로 메시지 오른쪽(DOM 에서 메시지 다음)에 둔다(STATE-039). 라이브 영역(메시지) 밖에 둔다.
 - part: 닫기 버튼
   class: snackbar__close
+  kind: control
   element: button
   required: true
   note: 스낵바는 시간 제한으로 사라지지 않으므로 닫기 버튼이 필요하다(A11Y-014). 접근 가능한 이름 '알림 닫기'.

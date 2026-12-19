@@ -1,6 +1,7 @@
 id: breadcrumb
 title: 브레드크럼
 status: confirmed
+kind: composite
 summary: 3수준 이상 정보 구조에서 현재 화면의 상위 경로를 메인 화면부터 한 줄로 보여 주고 상위 화면으로 이동하게 할 때 쓴다.
 use_instead:
 - when: 메인·랜딩 페이지, 탐색 계층이 1수준인 사이트
@@ -38,6 +39,7 @@ anatomy:
   note: 항목 사이 꺾쇠 구분자는 CSS 의사 요소로 그려 보조기술에 읽히지 않는다(A11Y-001).
 - part: 경로 링크
   class: breadcrumb__link
+  kind: row
   element: a
   required: true
   note: 첫 링크는 방문 중인 서비스의 메인 화면이다(NAV-029). 현재 화면은 본문 제목(h1)이 보여 주므로 목록에 넣지 않고, 마지막 링크는 현재 화면의 상위 화면이다(RESP-008).
@@ -96,7 +98,7 @@ css: |-
     align-items: center;
     min-block-size: var(--layout-target-min);
     padding-inline: var(--space-padding-2);
-    border-radius: var(--radius-medium2);
+    border-radius: var(--radius-small1);
     color: var(--color-text-basic);
     text-decoration: underline;
     text-underline-offset: 0.2em;

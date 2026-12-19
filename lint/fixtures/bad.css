@@ -35,3 +35,10 @@
 .row { display: flex; }
 .row > .cell { overflow-wrap: break-word; }                  /* TYPO-018 */
 .prose { max-inline-size: 60ic; }                            /* TYPO-031 */
+
+/* token-family — 테두리에 간격 토큰, 높이에 테두리 두께 토큰, 팔레트 직접 사용 (SPACE-001·SHAPE-001·COLOR-022) */
+.bad-family { border: var(--space-scale-1) solid var(--color-border-gray); inline-size: var(--border-width-static-regular); color: var(--palette-gray-90); }
+/* radius-by-height — 40px 높이에 4px 반경 (SHAPE-002 는 6px) */
+.bad-radius { min-block-size: var(--size-height-6); border-radius: var(--radius-small1); }
+/* 크기·테두리 두께 리터럴 (SHAPE-001) */
+.bad-size { block-size: 40px; border-width: 2px; }

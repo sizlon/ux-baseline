@@ -1,8 +1,8 @@
 # 자동 생성(lint/build-rule-map.mjs). 확정 룰 → 검사 규칙과 설정 반영 여부. 손으로 고치지 않는다.
 summary:
   confirmed_rules: 484
-  checks: 201
-  configured: 146
+  checks: 208
+  configured: 153
 unreferenced_config:
   stylelint: []
   html-validate: 55
@@ -656,6 +656,9 @@ rules:
     checks:
       - tool: stylelint
         rule: scale-unlimited/declaration-strict-value
+        configured: true
+      - tool: stylelint
+        rule: ux-baseline/token-family
         configured: true
   COPY-001:
     strength: MUST
@@ -1647,6 +1650,9 @@ rules:
       - tool: stylelint
         rule: scale-unlimited/declaration-strict-value
         configured: true
+      - tool: stylelint
+        rule: ux-baseline/token-family
+        configured: true
   MOTION-011:
     strength: SHOULD
     feasibility: none
@@ -2135,10 +2141,16 @@ rules:
       - tool: stylelint
         rule: scale-unlimited/declaration-strict-value
         configured: true
+      - tool: stylelint
+        rule: ux-baseline/token-family
+        configured: true
   SHAPE-002:
     strength: MAY
-    feasibility: none
-    checks: []
+    feasibility: partial
+    checks:
+      - tool: stylelint
+        rule: ux-baseline/radius-by-height
+        configured: true
   SHAPE-003:
     strength: SHOULD
     feasibility: partial
@@ -2152,6 +2164,9 @@ rules:
     checks:
       - tool: stylelint
         rule: scale-unlimited/declaration-strict-value
+        configured: true
+      - tool: stylelint
+        rule: ux-baseline/token-family
         configured: true
   SHAPE-005:
     strength: SHOULD
@@ -2167,6 +2182,9 @@ rules:
     checks:
       - tool: stylelint
         rule: scale-unlimited/declaration-strict-value
+        configured: true
+      - tool: stylelint
+        rule: ux-baseline/token-family
         configured: true
   SPACE-002:
     strength: SHOULD
@@ -2547,4 +2565,7 @@ rules:
         configured: true
       - tool: stylelint
         rule: declaration-property-unit-disallowed-list
+        configured: true
+      - tool: stylelint
+        rule: ux-baseline/token-family
         configured: true

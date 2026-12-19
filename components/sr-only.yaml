@@ -1,6 +1,7 @@
 id: sr-only
 title: 숨긴 콘텐츠(스크린 리더 전용 텍스트)
 status: confirmed
+kind: composite
 summary: 화면에는 보이지 않고 스크린 리더만 읽는 텍스트로, 비텍스트 콘텐츠의 복잡한 설명·조작 방법 안내·상태 변화 알림을 전할 때 쓰는 유틸리티 클래스다.
 use_instead:
 - when: 짧은 이미지 설명이나 버튼·링크·입력의 이름을 전하는 경우
