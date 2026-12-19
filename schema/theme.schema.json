@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ux-baseline/theme.schema.json",
+  "title": "ux-baseline 테마",
+  "description": "브랜드·집 스타일 테마. 이미 있는 토큰의 값·연결만 바꾼다(토큰 이름·구조는 그대로). 선명한 화면(high-contrast) 토큰은 바꿀 수 없다 — tokens/base.fixes.json 에서만.",
+  "type": "object",
+  "required": ["name", "overrides"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "$description": { "type": "string" },
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "extends": { "type": ["string", "null"], "description": "물려받을 테마 이름 또는 .json 경로" },
+    "overrides": {
+      "type": "object",
+      "description": "통합 토큰 경로(점 구분) → 새 값",
+      "propertyNames": { "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$", "not": { "pattern": "^(palette|theme)\\.high-contrast\\." } },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["$value", "source"],
+        "additionalProperties": false,
+        "properties": {
+          "$value": { "description": "hex 색(#rrggbb·#rrggbbaa), {통합.토큰.경로} 참조, 또는 그 토큰 타입의 DTCG 값" },
+          "source": { "type": "string", "minLength": 1, "description": "값의 근거" }
+        }
+      }
+    }
+  }
+}

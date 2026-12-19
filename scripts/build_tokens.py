@@ -4,7 +4,9 @@
 입력
   tokens/vendor/krds/transformed_tokens.json   KRDS 원본 (Tokens Studio 형식, 1rem = 10px)
   tokens/system.tokens.json                    이 체계가 추가로 정의한 토큰 (DTCG, 1rem = 16px)
-  tokens/theme.overrides.json                  기본 테마 값 덮어쓰기 (KRDS 원본은 그대로 두고 값만 바꾼다)
+  tokens/base.fixes.json                       모든 테마에 먼저 적용하는 접근성 보정(선명한 화면 연결 등)
+  themes/<이름>.theme.json                     테마 — 브랜드·집 스타일 값 덮어쓰기(기본 zinc). extends 로 다른 테마를 물려받는다.
+  (KRDS 원본은 그대로 두고 값·연결만 바꾼다. 토큰 이름·구조는 바꾸지 않는다.)
 출력
   tokens/ux-baseline.tokens.json               통합 DTCG 토큰 (1rem = 16px로 환산)
   tokens/build/tokens.css                      CSS 변수 (:root, 고대비 테마, PC 반응형)
@@ -12,6 +14,8 @@
 사용
   python scripts/build_tokens.py           # 생성
   python scripts/build_tokens.py --check   # 커밋된 결과와 같은지 검사 (CI)
+  python scripts/build_tokens.py --theme <이름|경로> --out-css site/tokens.css --out-json site/tokens.json
+                                           # 다른 테마로 사이트용 산출물을 만든다
 """
 from __future__ import annotations
 
@@ -24,12 +28,27 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 KRDS = REPO / "tokens/vendor/krds/transformed_tokens.json"
 SYSTEM = REPO / "tokens/system.tokens.json"
-OVERRIDES = REPO / "tokens/theme.overrides.json"
+BASE_FIXES = REPO / "tokens/base.fixes.json"
+THEMES = REPO / "themes"
+DEFAULT_THEME = "zinc"
 OUT_JSON = REPO / "tokens/ux-baseline.tokens.json"
 OUT_CSS = REPO / "tokens/build/tokens.css"
 PC_MIN_WIDTH = "1024px"  # KRDS: PC 모드 = large(1024px) 이상 (RESP-004)
 
 REF = re.compile(r"^\{([^}]+)\}$")
+
+# 색 모드 축. key 는 통합 토큰 경로(palette.<key>, theme.<key>)의 둘째 칸이다.
+# krds: KRDS 원본에서 이 모드를 읽는 이름(primitive.color.<krds>, mode-<krds>). palette_prefix: CSS 변수 접두어.
+# selector: 이 모드의 의미 토큰(theme.<key>.*)을 담는 CSS 블록. None 이면 :root(기본 모드).
+# 테마가 바꿀 수 있는지(themable): 선명한 화면은 브랜드와 무관하게 공통으로 둔다.
+MODES = [
+    {"key": "light", "krds": "light", "palette_prefix": "", "selector": None, "themable": True,
+     "comment": None},
+    {"key": "high-contrast", "krds": "high-contrast", "palette_prefix": "hc", "selector": ':root[data-theme="high-contrast"]',
+     "themable": False, "comment": "/* 고대비(선명한 화면) 모드: <html data-theme=\"high-contrast\"> */"},
+]
+MODE_BY_KRDS = {m["krds"]: m for m in MODES}
+MODE_BY_KEY = {m["key"]: m for m in MODES}
 
 
 def hex_to_color(h: str) -> dict:
@@ -60,15 +79,13 @@ def krds_walk(o, path=()):
 def map_path(p: tuple) -> tuple | None:
     top = p[0]
     if top == "primitive" and p[1] == "color":
-        mode = "light" if p[2] == "light" else "high-contrast"
-        return ("palette", mode) + p[3:]
+        return ("palette", MODE_BY_KRDS[p[2]]["key"]) + p[3:]
     if top == "primitive" and p[1] == "number":
         return ("space", "scale") + p[2:]
     if top == "primitive" and p[1] == "typo":
         return None  # 서체·두께는 system.tokens.json 에서 정의(KRDS 값은 'Regular' 같은 이름이라 DTCG 형식이 아님)
-    if top in ("mode-light", "mode-high-contrast"):
-        theme = "light" if top == "mode-light" else "high-contrast"
-        return ("theme", theme) + p[1:]
+    if top.startswith("mode-") and top[5:] in MODE_BY_KRDS:
+        return ("theme", MODE_BY_KRDS[top[5:]]["key"]) + p[1:]
     if top in ("responsive-pc", "responsive-mobile"):
         return ("responsive", "pc" if top.endswith("pc") else "mobile") + p[1:]
     if top == "semantic":
@@ -93,7 +110,7 @@ def set_in(d: dict, path: tuple, value: dict) -> None:
     d[path[-1]] = value
 
 
-def build() -> dict:
+def build(theme: str | Path = DEFAULT_THEME) -> dict:
     krds = json.loads(KRDS.read_text(encoding="utf-8"))
     items = list(krds_walk(krds))
     pathmap = {p: map_path(p) for p, _ in items}
@@ -121,14 +138,45 @@ def build() -> dict:
         if k in tokens:
             raise KeyError(f"system 토큰 그룹 {k} 가 KRDS 그룹과 겹친다")
         tokens[k] = v
-    apply_overrides(tokens)
+    apply_overrides(tokens, json.loads(BASE_FIXES.read_text(encoding="utf-8"))["overrides"])
+    apply_overrides(tokens, load_theme(theme)["overrides"])
     return tokens
 
 
-def apply_overrides(tokens: dict) -> None:
-    """tokens/theme.overrides.json: 이미 있는 토큰의 값만 바꾼다(이름·구조는 그대로). 없는 경로는 오류."""
-    ov = json.loads(OVERRIDES.read_text(encoding="utf-8"))
-    for dotted, spec in ov["overrides"].items():
+def theme_path(theme: str | Path) -> Path:
+    p = Path(theme)
+    if p.suffix == ".json":
+        return p if p.is_absolute() else (Path.cwd() / p)
+    return THEMES / f"{theme}.theme.json"
+
+
+def load_theme(theme: str | Path, _seen: tuple = ()) -> dict:
+    """테마 파일을 읽어 extends 사슬을 풀고 overrides 를 합친다(자식이 이긴다).
+    테마는 선명한 화면(palette.high-contrast·theme.high-contrast)을 바꿀 수 없다 — 브랜드와 무관한 공통 모드다."""
+    path = theme_path(theme)
+    if not path.exists():
+        raise FileNotFoundError(f"테마 파일 없음: {path}")
+    if path in _seen:
+        raise ValueError(f"테마 extends 순환: {' → '.join(str(x) for x in _seen + (path,))}")
+    t = json.loads(path.read_text(encoding="utf-8"))
+    for key in ("name", "overrides"):
+        if key not in t:
+            raise KeyError(f"테마 {path.name}: '{key}' 가 없다")
+    locked = [k for k in t["overrides"]
+              if k.split(".")[0] in ("palette", "theme") and len(k.split(".")) > 1
+              and k.split(".")[1] in MODE_BY_KEY and not MODE_BY_KEY[k.split(".")[1]]["themable"]]
+    if locked:
+        raise ValueError(f"테마 {path.name}: 공통 모드 토큰은 테마에서 바꿀 수 없다(tokens/base.fixes.json 에서만): " + ", ".join(locked))
+    merged: dict = {}
+    if t.get("extends"):
+        merged.update(load_theme(t["extends"], _seen + (path,))["overrides"])
+    merged.update(t["overrides"])
+    return {**t, "overrides": merged}
+
+
+def apply_overrides(tokens: dict, overrides: dict) -> None:
+    """이미 있는 토큰의 값만 바꾼다(이름·구조는 그대로). 없는 경로·그룹·없는 참조는 오류."""
+    for dotted, spec in overrides.items():
         node = tokens
         for k in dotted.split("."):
             if not isinstance(node, dict) or k not in node:
@@ -171,7 +219,8 @@ def var_name(path: tuple) -> str:
     elif p[0] == "responsive":     # responsive.pc.font-size.body.large → --font-size-body-large
         p = p[2:]
     elif p[0] == "palette":        # palette.light.primary.50 → --palette-primary-50 / palette.high-contrast... → --palette-hc-...
-        p = ["palette"] + (["hc"] if p[1] == "high-contrast" else []) + p[2:]
+        pre = MODE_BY_KEY[p[1]]["palette_prefix"]
+        p = ["palette"] + ([pre] if pre else []) + p[2:]
     return "--" + "-".join(str(x) for x in p).replace(".", "_")
 
 
@@ -213,34 +262,55 @@ def build_css(tokens: dict) -> str:
     def lookup(ref: str) -> tuple:
         return by_path[ref]
 
-    root, hc, pc = [], [], []
+    root, pc = [], []
+    modes = {m["key"]: [] for m in MODES if m["selector"]}
     for p, t, v in flat:
         line = f"  {var_name(p)}: {css_value(t, v, lookup)};"
-        if p[0] == "theme" and p[1] == "high-contrast":
-            hc.append(line)
+        if p[0] == "theme" and p[1] in modes:
+            modes[p[1]].append(line)
         elif p[0] == "responsive" and p[1] == "pc":
             pc.append(line)
         else:
             root.append(line)
+    mode_blocks = []
+    for m in MODES:
+        if m["selector"]:
+            mode_blocks += [m["comment"], f'{m["selector"]} {{', *modes[m["key"]], "}", ""]
     return "\n".join([
         "/* ux-baseline 디자인 토큰 — 자동 생성(scripts/build_tokens.py). 직접 고치지 않는다. */",
         "/* 1rem = 16px(브라우저 기본) 기준. 루트 font-size 를 px로 고정하지 않는다(TYPO-026). */",
         ":root {", *root, "}", "",
-        "/* 고대비(선명한 화면) 모드: <html data-theme=\"high-contrast\"> */",
-        ':root[data-theme="high-contrast"] {', *hc, "}", "",
+        *mode_blocks,
         f"/* PC(뷰포트 {PC_MIN_WIDTH} 이상) 글자·레이아웃 간격 */",
         f"@media (min-width: {PC_MIN_WIDTH}) {{", "  :root {", *["  " + x for x in pc], "  }", "}", ""])
+
+
+def rel(p: Path) -> str:
+    try:
+        return str(p.relative_to(REPO))
+    except ValueError:
+        return str(p)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--theme", default=DEFAULT_THEME, help="테마 이름(themes/<이름>.theme.json) 또는 .json 경로")
+    ap.add_argument("--out-css", type=Path, help="CSS 출력 경로(기본 tokens/build/tokens.css)")
+    ap.add_argument("--out-json", type=Path, help="DTCG JSON 출력 경로(기본 tokens/ux-baseline.tokens.json)")
     args = ap.parse_args()
-    tokens = build()
+    global OUT_CSS, OUT_JSON
+    if args.out_css:
+        OUT_CSS = args.out_css.resolve()
+    if args.out_json:
+        OUT_JSON = args.out_json.resolve()
+    if args.theme != DEFAULT_THEME and not (args.out_css and args.out_json):
+        ap.error("기본이 아닌 테마는 --out-css 와 --out-json 을 함께 준다(저장소 기본 산출물은 zinc 테마)")
+    tokens = build(args.theme)
     out_json = json.dumps(tokens, ensure_ascii=False, indent=2) + "\n"
     out_css = build_css(tokens)
     if args.check:
-        bad = [str(p.relative_to(REPO)) for p, c in ((OUT_JSON, out_json), (OUT_CSS, out_css))
+        bad = [rel(p) for p, c in ((OUT_JSON, out_json), (OUT_CSS, out_css))
                if not p.exists() or p.read_text(encoding="utf-8") != c]
         if bad:
             print("토큰 산출물이 최신이 아니다. python scripts/build_tokens.py 실행 후 커밋:", *bad, sep="\n  ")
@@ -251,7 +321,7 @@ def main() -> int:
     OUT_CSS.parent.mkdir(parents=True, exist_ok=True)
     OUT_CSS.write_text(out_css, encoding="utf-8")
     n = sum(1 for _ in flatten(tokens))
-    print(f"토큰 {n}개 → {OUT_JSON.relative_to(REPO)}, {OUT_CSS.relative_to(REPO)}")
+    print(f"토큰 {n}개 → {rel(OUT_JSON)}, {rel(OUT_CSS)}")
     return 0
 
 
