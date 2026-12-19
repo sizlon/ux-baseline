@@ -42,3 +42,5 @@
 .bad-radius { min-block-size: var(--size-height-6); border-radius: var(--radius-small1); }
 /* 크기·테두리 두께 리터럴 (SHAPE-001) */
 .bad-size { block-size: 40px; border-width: 2px; }
+/* LAYOUT-060 물리 방향 속성·값 */
+.bad-physical { margin-left: var(--space-gap-3); text-align: right; }

@@ -23,14 +23,18 @@ scope:
   targets:
   - table td
 exceptions: []
-relations: []
+relations:
+- type: conflicts
+  id: LAYOUT-060
+  decision: CF-071
+  note: 숫자 열은 text-align:end 로 쓴다 — LTR 에서 오른쪽 정렬이라 이 룰을 그대로 지키고, 물리 값 금지(LAYOUT-060)와 함께 지킬 수 있다.
 examples:
   good:
   - lang: html
     code: '<td class="num">1,234</td><td>2026. 10. 18.</td>
 
-      <style>td.num{text-align:right}</style>'
-    note: 양적 데이터는 오른쪽, 날짜(명목 데이터)는 왼쪽 정렬이다
+      <style>td.num{text-align:end}</style>'
+    note: 양적 데이터는 오른쪽(LTR 에서 end), 날짜(명목 데이터)는 왼쪽 정렬이다. 정렬 값은 논리 값으로 쓴다(LAYOUT-060)
   bad:
   - lang: html
     code: '<td class="num">1,234</td><td>2026. 10. 18.</td>

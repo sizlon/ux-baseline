@@ -1,0 +1,17 @@
+id: CF-071
+rules:
+- LAYOUT-060
+- TYPO-016
+summary: LAYOUT-060 은 CSS 정렬 값에 left·right 대신 start·end 를 쓰라고 하고, TYPO-016 은 표의 양적 데이터 셀을 '오른쪽 정렬'하라고 하며 좋은 예가 text-align:right
+  를 쓴다.
+principle: 3
+decision: 표의 양적 데이터 셀은 text-align:end, 텍스트·명목 데이터 셀은 text-align:start 로 쓴다. 가로쓰기 LTR(한국어·영어) 화면에서 계산 결과는 오른쪽·왼쪽 정렬이라
+  TYPO-016 의 판정 기준(이미 'LTR 에서 end 포함')을 그대로 만족한다. RTL 화면에서의 숫자 열 정렬 방향은 이 결정이 정하지 않는다 — RTL 대응 범위가 최소 대응이라, 필요해지면
+  출처를 확인해 별도로 정한다.
+reason: 두 룰은 LTR 화면에서 같은 결과를 요구하므로 값 표기만 맞추면 둘 다 지킬 수 있다(과업 완료 쪽 결과가 바뀌지 않음). 표기를 논리 값으로 통일하면 lint 하나로 물리 값을 막을 수
+  있어 일관성이 유지된다. TYPO-016 의 statement 는 KRDS 원문 표현('오른쪽 정렬')이라 바꾸지 않고 예시만 맞췄다.
+deviates_from_priority: false
+date: '2026-12-19'
+rule_changes:
+- 'TYPO-016: 좋은 예 text-align:right → text-align:end, relations 에 LAYOUT-060 conflicts(CF-071)'
+- 'LAYOUT-060: 새 룰, relations 에 TYPO-016 conflicts(CF-071)'

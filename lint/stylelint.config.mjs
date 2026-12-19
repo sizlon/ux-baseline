@@ -58,17 +58,21 @@ export default {
     // SHAPE-002 높이 × 0.125 반경 [MAY]
     "ux-baseline/radius-by-height": [true, warn],
     // TYPO-006 가는·아주 굵은 두께 · TYPO-019 break-word · TYPO-020 break-all · TYPO-021 line-break anywhere
-    // TYPO-025 양쪽 정렬 · PERF-001 font-display block·auto [SHOULD·MAY]
+    // TYPO-025 양쪽 정렬 · PERF-001 font-display block·auto · LAYOUT-060 정렬·float·clear 의 left·right [SHOULD·MAY]
     "declaration-property-value-disallowed-list": [
       {
         "font-weight": ["100", "200", "300", "800", "900", "lighter"],
         "word-break": ["break-all", "break-word"],
         "line-break": ["anywhere"],
-        "text-align": ["justify"],
+        "text-align": ["justify", "left", "right"],
+        "float": ["left", "right"],
+        "clear": ["left", "right"],
         "font-display": ["block", "auto"]
       },
       warn
     ],
+    // LAYOUT-060 가로 방향 물리 속성 금지 — 논리 속성(inline-start·end)으로 [SHOULD]
+    "property-disallowed-list": [["/^(left|right)$/", "/-(left|right)(-|$)/"], { ...warn, message: (p) => `${p} — 물리 방향 속성 대신 논리 속성(…-inline-start·end, inset-inline-*, border-start-start-radius 등)을 쓴다 (LAYOUT-060)` }],
     // TYPO-005 행간 절대 단위 · TYPO-027 글자 크기 px·pt · TYPO-032 행간 px [MUST 포함 → error]
     "declaration-property-unit-disallowed-list": {
       "line-height": ["px", "pt", "cm", "mm", "in", "pc", "Q"],

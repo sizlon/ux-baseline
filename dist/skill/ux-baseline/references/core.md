@@ -100,8 +100,8 @@ WCAG 2.2 성공기준을 그대로 따르는 룰은 'ID 제목 (SC 번호)'만 �
 
 ## 상세 파일
 
-확정 룰 484개 (MUST 68 / SHOULD 333 / MAY 83). 카테고리별 상세: `categories/<CAT>.md`.
-- `categories/LAYOUT.md` — 레이아웃 (59개)
+확정 룰 485개 (MUST 68 / SHOULD 334 / MAY 83). 카테고리별 상세: `categories/<CAT>.md`.
+- `categories/LAYOUT.md` — 레이아웃 (60개)
 - `categories/TYPO.md` — 타이포그래피 (32개)
 - `categories/COLOR.md` — 색상·대비 (21개)
 - `categories/SPACE.md` — 간격 (3개)

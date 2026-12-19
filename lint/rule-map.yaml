@@ -1,8 +1,8 @@
 # 자동 생성(lint/build-rule-map.mjs). 확정 룰 → 검사 규칙과 설정 반영 여부. 손으로 고치지 않는다.
 summary:
-  confirmed_rules: 484
-  checks: 208
-  configured: 153
+  confirmed_rules: 485
+  checks: 210
+  configured: 155
 unreferenced_config:
   stylelint: []
   html-validate: 55
@@ -1601,6 +1601,16 @@ rules:
     strength: SHOULD
     feasibility: none
     checks: []
+  LAYOUT-060:
+    strength: SHOULD
+    feasibility: partial
+    checks:
+      - tool: stylelint
+        rule: property-disallowed-list
+        configured: true
+      - tool: stylelint
+        rule: declaration-property-value-disallowed-list
+        configured: true
   MOTION-001:
     strength: MUST
     feasibility: partial
