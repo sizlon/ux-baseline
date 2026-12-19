@@ -30,8 +30,8 @@ anatomy:
   class: button
   element: button
   required: true
-  note: type 속성을 반드시 쓴다(form 안에서 제출이면 submit, 그 밖은 button). 레이블은 실행할 동작을 동사로 쓴다(COPY-006). 기본 크기는 KRDS 키트 기본값인 large(높이
-    56px)다.
+  note: type 속성을 반드시 쓴다(form 안에서 제출이면 submit, 그 밖은 button). 레이블은 실행할 동작을 동사로 쓴다(COPY-006). 기본 크기는 높이
+    40px(size-height-6)다 — KRDS 키트 기본값 large(56px)보다 낮춘 이 저장소의 기본값이다.
 - part: 강조 단계
   class: button--primary
   element: button
@@ -40,7 +40,7 @@ anatomy:
 - part: 크기
   class: button--medium
   element: button
-  note: button--xsmall(32px)·button--small(40px)·button--medium(48px)·기본 large(56px)·button--xlarge(64px). 그룹 안
+  note: button--xsmall(28px, space-scale-11)·button--small(32px, size-height-5)·button--medium(36px, space-scale-13)·기본(40px, size-height-6)·button--xlarge(44px, space-scale-15). 반경은 SHAPE-002(높이×0.125, 짝수 올림)에 맞춰 xsmall·small 4px, 그 밖 6px 다. 그룹 안
     버튼은 모두 같은 크기로 만든다(LAYOUT-020).
 - part: 아이콘
   class: button__icon
@@ -86,10 +86,10 @@ css: |-
     align-items: center;
     justify-content: center;
     gap: var(--space-gap-2);
-    min-block-size: var(--size-height-8);
+    min-block-size: var(--size-height-6);
     padding-inline: var(--space-padding-7);
     border: var(--border-width-variable-regular) solid var(--color-button-primary-fill);
-    border-radius: var(--radius-medium3);
+    border-radius: var(--radius-medium1);
     background-color: var(--color-button-primary-fill);
     color: var(--color-text-inverse-static);
     font-size: var(--font-size-label-large);
@@ -148,27 +148,27 @@ css: |-
     background-color: var(--color-button-text-fill-pressed);
   }
   .button--xsmall {
-    min-block-size: var(--size-height-5);
+    min-block-size: var(--space-scale-11);
     padding-inline: var(--space-padding-4);
     border-radius: var(--radius-small3);
     font-size: var(--font-size-label-small);
   }
   .button--small {
-    min-block-size: var(--size-height-6);
+    min-block-size: var(--size-height-5);
     padding-inline: var(--space-padding-5);
-    border-radius: var(--radius-medium1);
+    border-radius: var(--radius-small3);
     font-size: var(--font-size-label-small);
   }
   .button--medium {
-    min-block-size: var(--size-height-7);
+    min-block-size: var(--space-scale-13);
     padding-inline: var(--space-padding-6);
     border-radius: var(--radius-medium2);
     font-size: var(--font-size-label-medium);
   }
   .button--xlarge {
-    min-block-size: var(--size-height-9);
+    min-block-size: var(--space-scale-15);
     padding-inline: var(--space-padding-8);
-    border-radius: var(--radius-medium4);
+    border-radius: var(--radius-medium2);
   }
   .button--text.button--small {
     min-block-size: var(--size-height-4);

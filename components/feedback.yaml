@@ -176,7 +176,7 @@ css: |-
     min-block-size: var(--size-height-6);
     padding-inline: var(--space-padding-6);
     border: var(--border-width-static-regular) solid var(--color-button-tertiary-border);
-    border-radius: var(--radius-medium3);
+    border-radius: var(--radius-medium1);
     background-color: var(--color-button-tertiary-fill);
     color: var(--color-text-basic);
     font-family: inherit;

@@ -69,7 +69,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   align-items: center;
   gap: var(--space-gap-3);
   inline-size: 100%;
-  min-block-size: var(--size-height-8);
+  min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-3);
   border: 0;
   background-color: var(--color-action-secondary);
@@ -112,7 +112,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   font-size: var(--font-size-navigation-depth-medium);
 }
 .side-navigation__link--top {
-  min-block-size: var(--size-height-8);
+  min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-3);
   border-radius: 0;
   font-size: var(--font-size-navigation-depth-medium-bold);

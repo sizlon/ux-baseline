@@ -1,5 +1,5 @@
 {
-  "$description": "기본 테마 값 덮어쓰기 — shadcn/ui(zinc) 재스타일. KRDS 원본 파일(tokens/vendor/krds)은 그대로 두고, 여기 적은 토큰의 값만 바꾼다. 토큰 이름·구조는 바꾸지 않으며 선명한 화면(palette-hc-*, theme.high-contrast)은 손대지 않는다. 값은 Tailwind CSS v3 기본 팔레트 단계(50~950)를 KRDS 단계(5~95)에 차례로 놓았다.",
+  "$description": "기본 테마 값 덮어쓰기 — shadcn/ui(zinc) 재스타일. KRDS 원본 파일(tokens/vendor/krds)은 그대로 두고, 여기 적은 토큰의 값만 바꾼다. 토큰 이름·구조는 바꾸지 않으며 선명한 화면 팔레트(palette-hc-*)는 손대지 않고, 선명한 화면 의미 토큰은 대비 미달을 고칠 때만 연결을 바꾼다(theme.high-contrast.*). 값은 Tailwind CSS v3 기본 팔레트 단계(50~950)를 KRDS 단계(5~95)에 차례로 놓았다.",
   "overrides": {
     "palette.light.gray.0": {
       "$value": "#ffffff",
@@ -397,62 +397,6 @@
       "$value": "#0000001a",
       "source": "PREFERENCE — shadcn/ui zinc 재스타일: Tailwind shadow-md/lg/xl 색 rgb(0 0 0 / 0.1)"
     },
-    "radius.xsmall1": {
-      "$value": "{space.scale.3}",
-      "source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-2 → 3)"
-    },
-    "radius.xsmall2": {
-      "$value": "{space.scale.3}",
-      "source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-2 → 3)"
-    },
-    "radius.xsmall3": {
-      "$value": "{space.scale.3}",
-      "source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-2 → 3)"
-    },
-    "radius.small1": {
-      "$value": "{space.scale.4}",
-      "source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-3 → 4)"
-    },
-    "radius.small2": {
-      "$value": "{space.scale.4}",
-      "source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-3 → 4)"
-    },
-    "radius.small3": {
-      "$value": "{space.scale.4}",
-      "source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-3 → 4)"
-    },
-    "radius.medium1": {
-      "$value": "{space.scale.5}",
-      "source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-4 → 5)"
-    },
-    "radius.medium2": {
-      "$value": "{space.scale.5}",
-      "source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-4 → 5)"
-    },
-    "radius.medium3": {
-      "$value": "{space.scale.6}",
-      "source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-5 → 6)"
-    },
-    "radius.medium4": {
-      "$value": "{space.scale.6}",
-      "source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-5 → 6)"
-    },
-    "radius.large1": {
-      "$value": "{space.scale.7}",
-      "source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-6 → 7)"
-    },
-    "radius.large2": {
-      "$value": "{space.scale.7}",
-      "source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-6 → 7)"
-    },
-    "radius.xlarge1": {
-      "$value": "{space.scale.8}",
-      "source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-7 → 8)"
-    },
-    "radius.xlarge2": {
-      "$value": "{space.scale.8}",
-      "source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-7 → 8)"
-    },
     "theme.light.color.text.danger": {
       "$value": "{palette.light.danger.70}",
       "source": "PREFERENCE — shadcn/ui zinc 재스타일: red-700 — red-600 은 zinc-100 위 4.3:1 이라 한 단계 진하게(COLOR-002)"
@@ -508,6 +452,18 @@
     "theme.light.color.border.success": {
       "$value": "{palette.light.success.60}",
       "source": "PREFERENCE — shadcn/ui zinc 재스타일: green-600 — 상태 테두리 3:1 유지(COLOR-003)"
+    },
+    "theme.high-contrast.color.button.primary-fill": {
+      "$value": "{palette.high-contrast.primary.70}",
+      "source": "선명한 화면 대비 수정: 흰 글자 7:1 이상 — hc-primary-50 은 흰 글자 4.5:1·어두운 글자 3.5:1 로 이 모드 기준 7:1 미달(COLOR-009)"
+    },
+    "theme.high-contrast.color.button.primary-fill-hover": {
+      "$value": "{palette.high-contrast.primary.80}",
+      "source": "선명한 화면 대비 수정: hover — 채움보다 한 단계 진하게(COLOR-007)"
+    },
+    "theme.high-contrast.color.button.primary-fill-pressed": {
+      "$value": "{palette.high-contrast.primary.90}",
+      "source": "선명한 화면 대비 수정: pressed — hover 보다 한 단계 진하게(COLOR-007)"
     }
   }
 }

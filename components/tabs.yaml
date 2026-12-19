@@ -63,7 +63,7 @@ css: |-
     border-block-end: var(--border-width-static-regular) solid var(--color-border-gray);
   }
   .tabs__tab {
-    min-block-size: var(--size-height-7);
+    min-block-size: var(--size-height-6);
     padding-inline: var(--space-padding-2);
     border: 0;
     border-block-end: var(--border-width-static-medium) solid transparent;

@@ -48,7 +48,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   border-block-end: var(--border-width-static-regular) solid var(--color-border-gray);
 }
 .tabs__tab {
-  min-block-size: var(--size-height-7);
+  min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-2);
   border: 0;
   border-block-end: var(--border-width-static-medium) solid transparent;

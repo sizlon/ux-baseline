@@ -55,7 +55,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-4);
   border: 0;
-  border-radius: var(--radius-medium3);
+  border-radius: var(--radius-medium1);
   background-color: var(--color-button-text-fill);
   color: var(--color-text-basic);
   font-size: var(--font-size-label-small);
@@ -103,7 +103,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   align-items: center;
   min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-4);
-  border-radius: var(--radius-small3);
+  border-radius: var(--radius-medium1);
   color: var(--color-text-basic);
   font-size: var(--font-size-body-small);
   text-decoration: none;

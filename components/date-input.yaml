@@ -61,7 +61,7 @@ anatomy:
 - part: 달력 열기 버튼
   class: date-input__picker
   element: button
-  note: 먼 날짜·요일이 중요한 날짜·인접 날짜와 비교해 고르는 날짜에만 둔다(FORM-049). 생년월일에는 두지 않는다(FORM-021). aria-label 에 어느 날짜의 달력인지 쓴다(COPY-003). 크기 56px(size-height-8)로 24px 이상이다(LAYOUT-002).
+  note: 먼 날짜·요일이 중요한 날짜·인접 날짜와 비교해 고르는 날짜에만 둔다(FORM-049). 생년월일에는 두지 않는다(FORM-021). aria-label 에 어느 날짜의 달력인지 쓴다(COPY-003). 크기 40px(size-height-6)로 24px 이상이다(LAYOUT-002).
 - part: 아이콘
   class: date-input__icon
   element: svg
@@ -177,10 +177,10 @@ css: |-
     flex: 1 1 auto;
     inline-size: 100%;
     min-inline-size: 0;
-    min-block-size: var(--size-height-8);
+    min-block-size: var(--size-height-6);
     padding-inline: var(--space-padding-6);
     border: var(--space-scale-1) solid var(--color-input-border);
-    border-radius: var(--radius-medium3);
+    border-radius: var(--radius-medium1);
     background-color: var(--color-input-surface);
     color: var(--color-text-basic);
     font-size: var(--font-size-body-medium);
@@ -203,11 +203,11 @@ css: |-
     flex: none;
     align-items: center;
     justify-content: center;
-    inline-size: var(--size-height-8);
-    block-size: var(--size-height-8);
+    inline-size: var(--size-height-6);
+    block-size: var(--size-height-6);
     padding: 0;
     border: var(--space-scale-1) solid var(--color-button-tertiary-border);
-    border-radius: var(--radius-medium3);
+    border-radius: var(--radius-medium1);
     background-color: var(--color-button-tertiary-fill);
     color: var(--color-icon-gray);
     cursor: pointer;

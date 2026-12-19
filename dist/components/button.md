@@ -12,9 +12,9 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 
 | 부분 | 클래스 | 요소 | 필수 | 설명 |
 |---|---|---|---|---|
-| 루트 | `.button` | `button` | 예 | type 속성을 반드시 쓴다(form 안에서 제출이면 submit, 그 밖은 button). 레이블은 실행할 동작을 동사로 쓴다(COPY-006). 기본 크기는 KRDS 키트 기본값인 large(높이 56px)다. |
+| 루트 | `.button` | `button` | 예 | type 속성을 반드시 쓴다(form 안에서 제출이면 submit, 그 밖은 button). 레이블은 실행할 동작을 동사로 쓴다(COPY-006). 기본 크기는 높이 40px(size-height-6)다 — KRDS 키트 기본값 large(56px)보다 낮춘 이 저장소의 기본값이다. |
 | 강조 단계 | `.button--primary` | `button` |  | 주조색 채움(가장 중요한 행동) — button--primary, 윤곽선(중간 강조) — button--secondary·button--tertiary, 텍스트(가장 낮은 강조) — button--text 세 단계만 쓴다(COLOR-015). |
-| 크기 | `.button--medium` | `button` |  | button--xsmall(32px)·button--small(40px)·button--medium(48px)·기본 large(56px)·button--xlarge(64px). 그룹 안 버튼은 모두 같은 크기로 만든다(LAYOUT-020). |
+| 크기 | `.button--medium` | `button` |  | button--xsmall(28px, space-scale-11)·button--small(32px, size-height-5)·button--medium(36px, space-scale-13)·기본(40px, size-height-6)·button--xlarge(44px, space-scale-15). 반경은 SHAPE-002(높이×0.125, 짝수 올림)에 맞춰 xsmall·small 4px, 그 밖 6px 다. 그룹 안 버튼은 모두 같은 크기로 만든다(LAYOUT-020). |
 | 아이콘 | `.button__icon` | `svg` |  | 레이블과 함께 쓰는 장식 아이콘(aria-hidden). 버튼 그룹의 최상위 강조 버튼에 아이콘이 없으면 다른 버튼에도 넣지 않는다(COLOR-016). 버튼 기능과 일치하는 상징을 쓴다(COPY-025). |
 | 버튼 그룹 | `.button-group` | `div` |  | role="group" 과 aria-label 로 묶는다. 그룹 안 버튼은 같은 크기로 늘리고(LAYOUT-020), 세로로 쌓을 때는 최상위 강조 버튼을 맨 위에 둔다(LAYOUT-021). |
 | 아이콘 버튼 | `.icon-button` | `button` |  | 텍스트 레이블 없이 아이콘만 있는 버튼. 설정·닫기처럼 대부분의 사용자가 의미를 아는 기능에만 쓴다(COPY-020, COPY-049). 높이·너비 40px(24px 이상, LAYOUT-002). |
@@ -49,10 +49,10 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   align-items: center;
   justify-content: center;
   gap: var(--space-gap-2);
-  min-block-size: var(--size-height-8);
+  min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-7);
   border: var(--border-width-variable-regular) solid var(--color-button-primary-fill);
-  border-radius: var(--radius-medium3);
+  border-radius: var(--radius-medium1);
   background-color: var(--color-button-primary-fill);
   color: var(--color-text-inverse-static);
   font-size: var(--font-size-label-large);
@@ -111,27 +111,27 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   background-color: var(--color-button-text-fill-pressed);
 }
 .button--xsmall {
-  min-block-size: var(--size-height-5);
+  min-block-size: var(--space-scale-11);
   padding-inline: var(--space-padding-4);
   border-radius: var(--radius-small3);
   font-size: var(--font-size-label-small);
 }
 .button--small {
-  min-block-size: var(--size-height-6);
+  min-block-size: var(--size-height-5);
   padding-inline: var(--space-padding-5);
-  border-radius: var(--radius-medium1);
+  border-radius: var(--radius-small3);
   font-size: var(--font-size-label-small);
 }
 .button--medium {
-  min-block-size: var(--size-height-7);
+  min-block-size: var(--space-scale-13);
   padding-inline: var(--space-padding-6);
   border-radius: var(--radius-medium2);
   font-size: var(--font-size-label-medium);
 }
 .button--xlarge {
-  min-block-size: var(--size-height-9);
+  min-block-size: var(--space-scale-15);
   padding-inline: var(--space-padding-8);
-  border-radius: var(--radius-medium4);
+  border-radius: var(--radius-medium2);
 }
 .button--text.button--small {
   min-block-size: var(--size-height-4);

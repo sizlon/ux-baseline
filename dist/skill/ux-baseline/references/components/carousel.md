@@ -97,7 +97,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   min-block-size: var(--size-height-6);
   padding: 0;
   border: var(--border-width-static-regular) solid var(--color-border-gray-dark);
-  border-radius: var(--radius-medium3);
+  border-radius: var(--radius-medium1);
   background-color: var(--color-surface-white);
   color: var(--color-icon-gray);
   font-size: var(--font-size-body-medium);

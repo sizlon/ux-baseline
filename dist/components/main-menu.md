@@ -127,7 +127,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   display: flex;
   align-items: center;
   inline-size: 100%;
-  min-block-size: var(--size-height-8);
+  min-block-size: var(--size-height-6);
   padding-inline: var(--layout-screen-margin-small);
   border: 0;
   border-block-end: var(--border-width-static-medium) solid transparent;
@@ -189,7 +189,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   align-items: center;
   min-block-size: var(--size-height-4);
   padding-inline: var(--space-padding-2);
-  border-radius: var(--radius-medium2);
+  border-radius: var(--radius-small2);
   color: var(--color-text-basic);
   font-size: var(--font-size-navigation-depth-medium);
   text-align: start;

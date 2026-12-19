@@ -70,10 +70,10 @@ css: |-
   }
   .text-field__input {
     inline-size: 100%;
-    min-block-size: var(--size-height-8);
+    min-block-size: var(--size-height-6);
     padding-inline: var(--space-padding-6);
     border: var(--space-scale-1) solid var(--color-input-border);
-    border-radius: var(--radius-medium3);
+    border-radius: var(--radius-medium1);
     background-color: var(--color-input-surface);
     color: var(--color-text-basic);
     font-size: var(--font-size-body-medium);

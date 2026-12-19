@@ -18,7 +18,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 | 드롭 영역 | `.file-upload__dropzone` | `div` | 예 | 끌어다 놓기 안내 문구와 파일 선택 버튼을 담는다. 끌어다 놓기는 파일 선택 버튼의 대안일 뿐이다(A11Y-021). |
 | 버튼 틀 | `.file-upload__control` | `div` | 예 | input 과 보이는 버튼을 같은 격자 칸에 겹쳐 같은 위치·크기로 둔다(CF-051). top·left·text-indent 를 쓰지 않는다(A11Y-048). |
 | 파일 입력 | `.file-upload__input` | `input[type=file]` | 예 | opacity: 0 으로만 숨긴 네이티브 입력. 초점·클릭·보조기술 노출을 그대로 받는다(CF-051). hidden·display:none 을 쓰지 않는다(A11Y-046). accept 는 확장자 변형을 모두 담는 MIME 타입으로 쓴다(FORM-060). |
-| 파일 선택 버튼(보이는 모양) | `.file-upload__button` | `span` | 예 | aria-hidden="true". 입력이 초점을 받으면 이 요소에 초점 표시를 그린다(A11Y-016). 같은 화면의 제출 버튼보다 낮은 강조(윤곽선) 스타일이다(FORM-064). 높이 56px(size-height-8)(LAYOUT-002). |
+| 파일 선택 버튼(보이는 모양) | `.file-upload__button` | `span` | 예 | aria-hidden="true". 입력이 초점을 받으면 이 요소에 초점 표시를 그린다(A11Y-016). 같은 화면의 제출 버튼보다 낮은 강조(윤곽선) 스타일이다(FORM-064). 높이 40px(size-height-6)(LAYOUT-002). |
 | 개수 | `.file-upload__count` | `p` |  | '현재 개수 / 최대 개수'. role="status" 로 파일을 더하거나 지울 때 바뀐 개수가 읽힌다(STATE-001). |
 | 시스템 메시지(오류) | `.file-upload__message` | `p` |  | 컴포넌트 전체 오류(필수 파일 없음, 최대 개수 초과)만 쓴다. input 의 aria-describedby 에 id 를 더한다(FORM-003). |
 | 파일 목록 | `.file-upload__list` | `ul` |  | 다중 업로드는 ul/li, 단일 업로드는 file-item 하나를 p 대신 div 로 둔다(A11Y-007). |
@@ -112,10 +112,10 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-block-size: var(--size-height-8);
+  min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-7);
   border: var(--space-scale-1) solid var(--color-button-secondary-border);
-  border-radius: var(--radius-medium3);
+  border-radius: var(--radius-medium1);
   background-color: var(--color-button-secondary-fill);
   color: var(--color-text-primary);
   font-size: var(--font-size-label-medium);
@@ -176,7 +176,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-4);
   border: 0;
-  border-radius: var(--radius-medium3);
+  border-radius: var(--radius-medium1);
   background-color: var(--color-button-text-fill);
   color: var(--color-text-basic);
   font-size: var(--font-size-label-small);

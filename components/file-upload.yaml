@@ -58,7 +58,7 @@ anatomy:
   element: span
   required: true
   note: aria-hidden="true". 입력이 초점을 받으면 이 요소에 초점 표시를 그린다(A11Y-016). 같은 화면의 제출 버튼보다 낮은 강조(윤곽선) 스타일이다(FORM-064). 높이
-    56px(size-height-8)(LAYOUT-002).
+    40px(size-height-6)(LAYOUT-002).
 - part: 개수
   class: file-upload__count
   element: p
@@ -172,10 +172,10 @@ css: |-
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-block-size: var(--size-height-8);
+    min-block-size: var(--size-height-6);
     padding-inline: var(--space-padding-7);
     border: var(--space-scale-1) solid var(--color-button-secondary-border);
-    border-radius: var(--radius-medium3);
+    border-radius: var(--radius-medium1);
     background-color: var(--color-button-secondary-fill);
     color: var(--color-text-primary);
     font-size: var(--font-size-label-medium);
@@ -236,7 +236,7 @@ css: |-
     min-block-size: var(--size-height-6);
     padding-inline: var(--space-padding-4);
     border: 0;
-    border-radius: var(--radius-medium3);
+    border-radius: var(--radius-medium1);
     background-color: var(--color-button-text-fill);
     color: var(--color-text-basic);
     font-size: var(--font-size-label-small);

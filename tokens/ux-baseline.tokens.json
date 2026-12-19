@@ -5748,23 +5748,23 @@
         "button": {
           "primary-fill": {
             "$type": "color",
-            "$value": "{palette.high-contrast.primary.50}",
+            "$value": "{palette.high-contrast.primary.70}",
             "$extensions": {
-              "ux-baseline.source": "KRDS/mode-high-contrast/color/button/primary-fill"
+              "ux-baseline.source": "선명한 화면 대비 수정: 흰 글자 7:1 이상 — hc-primary-50 은 흰 글자 4.5:1·어두운 글자 3.5:1 로 이 모드 기준 7:1 미달(COLOR-009)"
             }
           },
           "primary-fill-hover": {
             "$type": "color",
-            "$value": "{palette.high-contrast.primary.60}",
+            "$value": "{palette.high-contrast.primary.80}",
             "$extensions": {
-              "ux-baseline.source": "KRDS/mode-high-contrast/color/button/primary-fill-hover"
+              "ux-baseline.source": "선명한 화면 대비 수정: hover — 채움보다 한 단계 진하게(COLOR-007)"
             }
           },
           "primary-fill-pressed": {
             "$type": "color",
-            "$value": "{palette.high-contrast.primary.70}",
+            "$value": "{palette.high-contrast.primary.90}",
             "$extensions": {
-              "ux-baseline.source": "KRDS/mode-high-contrast/color/button/primary-fill-pressed"
+              "ux-baseline.source": "선명한 화면 대비 수정: pressed — hover 보다 한 단계 진하게(COLOR-007)"
             }
           },
           "secondary-fill": {
@@ -7446,100 +7446,100 @@
   "radius": {
     "xsmall1": {
       "$type": "dimension",
-      "$value": "{space.scale.3}",
+      "$value": "{space.scale.2}",
       "$extensions": {
-        "ux-baseline.source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-2 → 3)"
+        "ux-baseline.source": "KRDS/semantic/radius/xsmall1"
       }
     },
     "xsmall2": {
       "$type": "dimension",
-      "$value": "{space.scale.3}",
+      "$value": "{space.scale.2}",
       "$extensions": {
-        "ux-baseline.source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-2 → 3)"
+        "ux-baseline.source": "KRDS/semantic/radius/xsmall2"
       }
     },
     "xsmall3": {
       "$type": "dimension",
-      "$value": "{space.scale.3}",
+      "$value": "{space.scale.2}",
       "$extensions": {
-        "ux-baseline.source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-2 → 3)"
+        "ux-baseline.source": "KRDS/semantic/radius/xsmall3"
       }
     },
     "small1": {
       "$type": "dimension",
-      "$value": "{space.scale.4}",
+      "$value": "{space.scale.3}",
       "$extensions": {
-        "ux-baseline.source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-3 → 4)"
+        "ux-baseline.source": "KRDS/semantic/radius/small1"
       }
     },
     "small2": {
       "$type": "dimension",
-      "$value": "{space.scale.4}",
+      "$value": "{space.scale.3}",
       "$extensions": {
-        "ux-baseline.source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-3 → 4)"
+        "ux-baseline.source": "KRDS/semantic/radius/small2"
       }
     },
     "small3": {
       "$type": "dimension",
-      "$value": "{space.scale.4}",
+      "$value": "{space.scale.3}",
       "$extensions": {
-        "ux-baseline.source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-3 → 4)"
+        "ux-baseline.source": "KRDS/semantic/radius/small3"
       }
     },
     "medium1": {
       "$type": "dimension",
-      "$value": "{space.scale.5}",
+      "$value": "{space.scale.4}",
       "$extensions": {
-        "ux-baseline.source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-4 → 5)"
+        "ux-baseline.source": "KRDS/semantic/radius/medium1"
       }
     },
     "medium2": {
       "$type": "dimension",
-      "$value": "{space.scale.5}",
+      "$value": "{space.scale.4}",
       "$extensions": {
-        "ux-baseline.source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-4 → 5)"
+        "ux-baseline.source": "KRDS/semantic/radius/medium2"
       }
     },
     "medium3": {
       "$type": "dimension",
-      "$value": "{space.scale.6}",
+      "$value": "{space.scale.5}",
       "$extensions": {
-        "ux-baseline.source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-5 → 6)"
+        "ux-baseline.source": "KRDS/semantic/radius/medium3"
       }
     },
     "medium4": {
       "$type": "dimension",
-      "$value": "{space.scale.6}",
+      "$value": "{space.scale.5}",
       "$extensions": {
-        "ux-baseline.source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-5 → 6)"
+        "ux-baseline.source": "KRDS/semantic/radius/medium4"
       }
     },
     "large1": {
       "$type": "dimension",
-      "$value": "{space.scale.7}",
+      "$value": "{space.scale.6}",
       "$extensions": {
-        "ux-baseline.source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-6 → 7)"
+        "ux-baseline.source": "KRDS/semantic/radius/large1"
       }
     },
     "large2": {
       "$type": "dimension",
-      "$value": "{space.scale.7}",
+      "$value": "{space.scale.6}",
       "$extensions": {
-        "ux-baseline.source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-6 → 7)"
+        "ux-baseline.source": "KRDS/semantic/radius/large2"
       }
     },
     "xlarge1": {
       "$type": "dimension",
-      "$value": "{space.scale.8}",
+      "$value": "{space.scale.7}",
       "$extensions": {
-        "ux-baseline.source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-7 → 8)"
+        "ux-baseline.source": "KRDS/semantic/radius/xlarge1"
       }
     },
     "xlarge2": {
       "$type": "dimension",
-      "$value": "{space.scale.8}",
+      "$value": "{space.scale.7}",
       "$extensions": {
-        "ux-baseline.source": "PREFERENCE — shadcn/ui zinc 재스타일: 반경 한 단계 키움(space-scale-7 → 8)"
+        "ux-baseline.source": "KRDS/semantic/radius/xlarge2"
       }
     },
     "max": {

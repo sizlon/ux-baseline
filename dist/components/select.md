@@ -104,11 +104,11 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .select__control {
   appearance: none;
   inline-size: 100%;
-  min-block-size: var(--size-height-8);
+  min-block-size: var(--size-height-6);
   margin: 0;
   padding-inline: var(--space-padding-6) var(--space-padding-10);
   border: var(--border-width-variable-regular) solid var(--color-input-border);
-  border-radius: var(--radius-medium3);
+  border-radius: var(--radius-medium1);
   background-color: var(--color-input-surface);
   color: var(--color-text-basic);
   font-size: var(--font-size-body-medium);
@@ -210,6 +210,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 | FORM-039 | MAY | 옵션 목록을 펼쳐 둘 공간이 부족하거나 모바일 웹 사용이 중요한 화면의 단일 선택에는 커스텀 드롭다운 대신 브라우저 기본 select 요소를 쓴다. |
 | FORM-080 | SHOULD | 입력 필드의 오류(오류 메시지와 aria-invalid="true")는 사용자가 필드를 벗어날 때(blur)나 입력하는 동안이 아니라 다음 단계·제출 버튼을 눌렀을 때 표시하고, 다음 단계·제출 버튼은 입력 상태와 관계없이 비활성화하지 않는다. 제출 전에는 aria-invalid를 설정하지 않고 aria-describedby로 연결한 role="status" 영역의 텍스트만 바꾸는 조건 안내(입력 중 비밀번호 조건 충족 여부, 아이디 '중복 확인' 버튼 결과)를 허용한다. |
 | SHAPE-001 | MUST | 모서리 반경은 디자인 토큰의 단계 값에서만 고르고, 같은 크기 단계에 속하거나 함께 배치되는 비슷한 크기의 컴포넌트에는 같은 반경 토큰을 쓴다. |
+| SHAPE-002 | MAY | KRDS 표준형 반경은 컨테이너 높이 × 0.125를 반올림하고, 결과가 홀수면 바로 위 짝수로 올리며, 12px를 넘지 않게 한다. |
 
 ## KRDS 키트와의 관계
 - 클래스 대응: `.select` ↔ `form-group`, `.select__label` ↔ `form-tit label`, `.select__control` ↔ `krds-form-select`, `.select__hint` ↔ `form-hint`, `.select__message` ↔ `form-hint-invalid`, `.select--sort` ↔ `krds-form-select-sort`
@@ -218,4 +219,4 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 - KRDS 키트 정렬 셀렉트(krds-form-select-sort)에는 보이는 레이블이 없다 — 이 규격은 보이는 레이블을 둔다(FORM-004).
 - KRDS 키트는 선택 전 글자색을 text-disabled 로 그린다 — 이 규격은 안내 옵션도 본문 글자색으로 그려 4.5:1 대비를 지킨다(COLOR-002).
 - KRDS 키트는 :focus 에서 outline none 후 테두리 색만 바꾼다 — 이 규격은 :focus-visible 외곽선을 둔다(A11Y-016).
-- KRDS 키트 크기 단계(높이 40·48·56px)와 달리 이 규격의 기본 높이·반경은 text-field 와 같은 56px·radius-medium3 이다 — 같은 폼에 놓이는 입력 컴포넌트의 반경을 맞춘다(SHAPE-001).
+- KRDS 키트 크기 단계(높이 40·48·56px)와 달리 이 규격의 기본 높이·반경은 text-field 와 같은 40px(size-height-6)·radius-medium1(6px, SHAPE-002) 이다 — 같은 폼에 놓이는 입력 컴포넌트의 반경을 맞춘다(SHAPE-001).
