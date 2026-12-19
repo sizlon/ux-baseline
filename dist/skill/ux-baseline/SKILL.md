@@ -34,6 +34,7 @@ description: 웹 UI(HTML/CSS/컴포넌트)를 만들거나 고치거나 검토�
    - `references/components/carousel.md` — 캐러셀
    - `references/components/checkbox.md` — 체크박스
    - `references/components/coach-mark.md` — 코치마크
+   - `references/components/combobox.md` — 콤보박스(입력 자동완성 목록)
    - `references/components/contextual-help.md` — 맥락적 도움말
    - `references/components/critical-alert.md` — 긴급 공지
    - `references/components/data-table.md` — 표

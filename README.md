@@ -11,7 +11,7 @@ https://github.com/user-attachments/assets/4b170626-1707-4d90-8265-27c016b337dc
 
 Making a theme with the theme picker: choosing the primary color, the accent color and the saturation, then getting the theme JSON (47 s). Tool: [tools/theme-picker/](tools/theme-picker/index.html).
 
-> **Status: 0.x preview.** 486 confirmed rules (68 MUST), 71 conflict decisions, 59 component specs, 159 of 214 automated checks configured.
+> **Status: 0.x preview.** 486 confirmed rules (68 MUST), 71 conflict decisions, 60 component specs, 159 of 214 automated checks configured.
 >
 > Limitations — know these before you use it
 > - **Rule texts are currently in Korean; translation is in progress.** The rules (`rules/`), conflict decisions (`conflicts/`) and component specs (`components/`) are written in Korean because they are based on Korean public standards (KRDS, KWCAG 2.2) as well as WCAG 2.2. Human-facing docs (this README and `docs/`) are in English with Korean versions alongside (`*.ko.md`).
