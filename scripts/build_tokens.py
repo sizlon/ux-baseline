@@ -7,6 +7,7 @@
   tokens/semantic.additions.json               KRDS 에 없는 의미 토큰(예: color-text-on-primary)
   tokens/base.fixes.json                       모든 테마에 먼저 적용하는 접근성 보정(선명한 화면 연결 등)
   themes/<이름>.theme.json                     테마 — 브랜드·집 스타일 값 덮어쓰기(기본 zinc). extends 로 다른 테마를 물려받는다.
+                                               brand.colors 의 기준색에서 팔레트를 생성할 수 있다(scripts/palette_gen.py).
   (KRDS 원본은 그대로 두고 값·연결만 바꾼다. 토큰 이름·구조는 바꾸지 않는다.)
 출력
   tokens/ux-baseline.tokens.json               통합 DTCG 토큰 (1rem = 16px로 환산)
@@ -34,6 +35,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import contrast_gate as gate  # noqa: E402
+import palette_gen  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 KRDS = REPO / "tokens/vendor/krds/transformed_tokens.json"
@@ -376,6 +378,9 @@ def load_theme(theme: str | Path, _seen: tuple = ()) -> dict:
     merged: dict = {}
     if t.get("extends"):
         merged.update(load_theme(t["extends"], _seen + (path,))["overrides"])
+    # 이 테마의 brand 생성 값이 물려받은 값을 덮고, 이 테마의 overrides(직접 지정)가 생성 값을 덮는다
+    if t.get("brand"):
+        merged.update(palette_gen.brand_overrides(t["brand"], path.name))
     merged.update(t["overrides"])
     return {**t, "overrides": merged}
 
