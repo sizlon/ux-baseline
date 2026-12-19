@@ -6,52 +6,46 @@
 - 패치: 문구·예시·오탐 수정
 0.x 동안은 마이너 버전에서도 검사가 강화될 수 있다.
 
-## 0.3.0 — 미배포 (feat/theming)
-테마 교체 구조. 토큰 이름은 그대로다. 컴포넌트 CSS 일부가 바뀌어(아래) 기존 프로젝트의 `check` 에 새 경고가 날 수 있다.
+## 0.3.0 — 2026-12-19
+Swappable themes. Token names are unchanged (tokens were only added), but the default look, the default font and some lint rules changed — read **Breaking** before upgrading. From this release on, entries are written in English.
 
-Components and rules
-- New rule A11Y-059 (SHOULD, source: WAI-ARIA APG): action menus use the ARIA menu button · menu pattern (role="menu", arrow keys, Home/End, type-ahead, Esc returns focus to the button, Tab closes); lists of page links use a disclosure button and Tab. Partly checked by axe-core aria-required-children · aria-required-parent.
-- New spec dropdown-menu (action menu): trigger with aria-haspopup="menu", items with tabindex="-1", disabled items stay focusable (aria-disabled), destructive items last after a separator and confirmed by a dialog (STATE-003), no submenus.
-- New spec popover (non-modal panel for share · filter): built on the HTML `popover` attribute (auto), so opening, Esc, outside click, focus return and Tab order come from the browser with no script. role="group", focus stays on the trigger, positioned with CSS anchor positioning where supported (otherwise centered by the browser). Help content stays in contextual-help (A11Y-055).
-- The component browser check (`trials/check-components.mjs`) now also opens `popovertarget` popovers and checks the open state (axe-core, 320px, focus).
+### Breaking
+- **Default look is now the `zinc` theme** (shadcn/ui-like: near-black primary, zinc grays, larger radii, Tailwind-style shadows) instead of the KRDS colors. Default control height is 40px (`size-height-6`) instead of 56px. — To change the brand, write a theme file (`themes/<name>.theme.json`, [docs/theming.md](docs/theming.md)). To keep the 0.2.1 look, stay on `#v0.2.1`; a KRDS-look theme is not shipped yet.
+- **Dark mode follows the system setting by default** (`prefers-color-scheme: dark`). Pages whose own CSS uses fixed light colors may look broken for dark-mode users. — Opt out with `<html data-color-scheme="light">`, or let users choose with `color-scheme.js`.
+- **Default font is Pretendard 1.3.9** (bundled, SIL OFL 1.1) instead of Pretendard GOV; it is only used if `fonts.css` is loaded. — Load `vendor/ux-baseline/fonts.css` before `tokens.css` (`init`/`update` install it). KRDS standard-type services (TYPO-010) set `locales.ko.font_family` to `["Pretendard GOV", …]` in a theme and load that font themselves.
+- **`word-break: keep-all` comes from the language pack** and only applies under `lang="ko"`; it was removed from 10 component rules. — Set `<html lang="ko">` (or `lang` on the element) on Korean pages.
+- **New stylelint error `ux-baseline/token-family`**: each property only accepts tokens of its own family (e.g. spacing tokens for margin, `--font-line-height-*` for line-height), and raw palette tokens are not allowed in component CSS. Literal sizes and border widths are now also checked by `declaration-strict-value`. Existing project CSS may get new errors. — Replace the token with one from the right family; the error message names the family.
 
-Documentation (entries from here on are written in English)
-- CI: jobs that install Chromium (validate.yml `browser-check` · `kit-e2e`, release.yml `release`) run on `ubuntu-24.04` instead of `ubuntu-latest`, because playwright-core 1.56.1 does not support Chromium on Ubuntu 26.04. Upgrading Playwright is a later task.
-- The repository moved from `ngenieer/ux-baseline` to `sizlon/ux-baseline` (the old address redirects). Install commands, package metadata (`repository`, `homepage`, `bugs`), schema `$id`s and the release notes template now use the new address. Earlier entries below keep the address that was current at the time.
-- Copyright holder is now Sizlon (LICENSE: MIT and CC BY 4.0 sections, NOTICE.md); contact dev@sizlon.io (README, NOTICE, package.json `author`).
-- English is now the default for human-facing docs: `README.md`, `docs/theming.md`, `docs/palette-generator.md`, `docs/adoption.md`. The Korean versions moved to `*.ko.md` alongside them, with language links at the top of each file. Rule texts (`rules/`, `conflicts/`, `components/`) stay in Korean for now.
-- Theme picker `tools/theme-picker/index.html` (English, single HTML file): pick a primary color, compare the muted · default · vivid palettes on sample screens, and copy or download the theme file. Its generator is checked against the test vectors by `scripts/theme_picker.check.mjs` (run from `tests/test_palette_gen.py`).
+### Added
+- Theme files `themes/<name>.theme.json`: `extends`, `brand` (one base color → 11-step palette), `overrides` (direct values, each with a `source`) and `locales` (fonts), validated by `schema/theme.schema.json`. Default theme `zinc`. High contrast is a shared mode that themes cannot change.
+- Palette generator `scripts/palette_gen.py`: OKLCH, deterministic, three candidates (muted · default · vivid), anchor step. Specification and test vectors are public ([docs/palette-generator.md](docs/palette-generator.md), `tests/vectors/`), with an independent JavaScript check.
+- Dark mode, derived from the light values; themes refine it with `theme.dark.*`. `tokens/color-scheme.js` stores the user's choice (light · dark · system).
+- Contrast gate: every build measures the color pairs actually used in component CSS for each mode. Failures in light and dark are corrected within the same color family, or the build fails.
+- Tokens `color-text-on-primary` and `layout-help-panel-width`.
+- Shape consistency: `kind` on every component spec (control · compact · row · container · overlay · feedback · composite) and the table `tokens/shape-standards.yaml`. New lint warning `ux-baseline/radius-by-height` (SHAPE-002).
+- Language packs `locales/` (ko · en · ja): fonts and line breaking switch with `<html lang>`. `overflow-wrap: anywhere` is global. Lint warning `ux-baseline/keep-all-lang-ko` (TYPO-017 · TYPO-024).
+- Minimal RTL: direction icons, chevrons, toggle, tooltip and snackbar follow `dir="rtl"`.
+- New rule LAYOUT-060 (logical properties for the inline direction, SHOULD) with lint warnings for physical left/right; decision CF-071.
+- New rule A11Y-059 (SHOULD, source: WAI-ARIA APG): action menus use the ARIA menu button · menu pattern; lists of page links use a disclosure button and Tab. Partly checked by axe-core `aria-required-children` · `aria-required-parent`.
+- New component specs:
+  - `skeleton`: first page load only (PERF-018, CF-016, CF-063); placeholders are `aria-hidden` with a status text and `aria-busy`; line height follows body text; the pulse stops after 4 s (MOTION-001) and is off under reduced motion.
+  - `dropdown-menu` (action menu): `aria-haspopup="menu"`, items with `tabindex="-1"`, disabled items stay focusable, destructive items last and confirmed by a dialog (STATE-003), no submenus.
+  - `popover` (non-modal panel for share · filter): built on the HTML `popover` attribute, so opening, Esc, outside click, focus return and Tab order come from the browser with no script.
+- Theme picker `tools/theme-picker/index.html` (English, single HTML file): pick primary, accent and saturation, preview on sample screens, copy or download the theme file. Its generator is checked against the test vectors (`scripts/theme_picker.check.mjs`).
+- Design-system sync `scripts/ds_sync.py`: generates the claude.ai design system's tokens (3 themes: default, dark, high contrast), contrast figures and descriptions from this repository. Token descriptions live in `tokens/design-system.yaml`; a token without a description is a validation error.
+- Browser checks: 4 color-mode combinations (light · dark · high contrast · dark + high contrast), language · font · LTR/RTL geometry (`trials/check-i18n.mjs`), and popovers in their open state.
 
-테마
-- 테마 파일 `themes/<이름>.theme.json`: `extends`, `brand`(주조색 → 11단계 생성), `overrides`(값 직접 지정), `locales`(글꼴). 스키마 검사. 기본 테마 `zinc`
-- 색 단계 생성기 `scripts/palette_gen.py`: OKLCH, 후보 3벌(muted·default·vivid), 기준 단계 지정. 결정적이며 수치와 시험 벡터를 [docs/palette-generator.md](docs/palette-generator.md)·`tests/vectors/` 에 공개
-- 다크 모드: `data-color-scheme="dark|light"` 또는 시스템 설정. 밝은 화면에서 저절로 만들고 테마가 덮는다. `color-scheme.js`(사용자 선택 저장)
-- 대비 게이트: 빌드마다 컴포넌트 CSS 의 실제 색 짝을 모드별로 재고, 미달은 같은 계열 안에서 자동 보정하거나 빌드를 막는다
-- 새 토큰 `color-text-on-primary`, `layout-help-panel-width`
+### Changed
+- Borders: 14 control borders use `border-width-variable-*` (thicker in high contrast), 7 container borders `border-width-static-regular`. Radii follow SHAPE-002 (40 · 44px controls → 6px, 28–32px → 4px).
+- High contrast: filled primary buttons reach 7:1.
+- Human-facing docs are English first (`README.md`, `docs/theming.md`, `docs/palette-generator.md`, `docs/adoption.md`), with Korean versions alongside (`*.ko.md`). Rule texts stay in Korean for now. README has a demo video.
+- Repository moved from `ngenieer/ux-baseline` to `sizlon/ux-baseline` (the old address redirects): install commands, `package.json` (`repository`, `homepage`, `bugs`), schema `$id`s, release notes. Earlier entries below keep the address of their time.
+- Copyright holder is Sizlon (LICENSE, NOTICE.md); contact dev@sizlon.io.
+- CI: jobs that install Chromium run on `ubuntu-24.04`, because playwright-core 1.56.1 does not support Chromium on Ubuntu 26.04. Upgrading Playwright is a later task.
 
-모양
-- 컴포넌트 규격에 `kind`(control·compact·row·container·overlay·feedback·composite), 기준표 `tokens/shape-standards.yaml`
-- 새 lint: `ux-baseline/token-family`(오류 — 속성마다 그 계열 토큰만), `ux-baseline/radius-by-height`(경고, SHAPE-002)
-- 테두리 두께 리터럴·크기 리터럴도 토큰 검사 대상
-
-글꼴·언어
-- 기본 글꼴을 Pretendard GOV → Pretendard 1.3.9(SIL OFL 1.1, 400·700 한글 서브셋 함께 배포, `fonts.css`)
-- 언어 팩 `locales/`(ko·en·ja): `<html lang>` 으로 글꼴·줄바꿈 전환. keep-all 은 한국어 블록에만(컴포넌트 10개에서 제거), `overflow-wrap: anywhere` 는 전역
-- 새 룰 LAYOUT-060(가로 방향 논리 속성, SHOULD) + lint(물리 방향 속성·값 경고), 결정 CF-071
-- 새 lint `ux-baseline/keep-all-lang-ko`(경고, TYPO-017·TYPO-024)
-- 최소 RTL: 방향 아이콘·꺾쇠·토글·툴팁·스낵바가 `dir="rtl"` 을 따른다
-
-컴포넌트
-- 새 규격 skeleton(스켈레톤): 화면 첫 로드에만(PERF-018·CF-016·CF-063), 자리표시자는 aria-hidden + status 텍스트·aria-busy, 줄 높이는 본문 행간을 그대로, 깜빡임 4초 뒤 정지(MOTION-001)·모션 줄이기에서 없음, 강제 색 모드 테두리
-- tag: 줄바꿈 허용(nowrap 제거). breadcrumb: 축약 상태 마지막 링크 말줄임이 실제로 걸리게 수정
-- 테두리: 컨트롤 14곳 `border-width-variable-*`, 컨테이너 7곳 `static-regular`. 반경: breadcrumb 링크·icon-button 툴팁
-
-디자인 시스템
-- `scripts/ds_sync.py`: claude.ai 디자인 시스템의 tokens.json·tokens.css·글꼴을 저장소에서 생성. 테마 3개(기본·다크·선명한 화면), 대비 수치·기준 미달·테두리 분류·글자 스타일 설명 생성
-- 토큰 설명(usage)의 정본을 `tokens/design-system.yaml` 로 옮김. 설명이 없는 토큰은 validate 오류
-
-검사
-- 브라우저 검사: 색 모드 4조합(밝은·다크·선명한·다크+선명한) + 언어·글꼴·ltr/rtl 기하 검사(`trials/check-i18n.mjs`)
+### Fixed
+- `tag`: text can wrap (`nowrap` removed).
+- `breadcrumb`: the collapsed last link now actually truncates with an ellipsis.
 
 ## 0.2.1 — 2026-10-19
 공개 저장소(github.com/ngenieer/ux-baseline)로 옮긴 첫 판. 룰·검사 내용은 0.2.0 과 같다.

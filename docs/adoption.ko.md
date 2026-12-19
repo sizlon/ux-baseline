@@ -7,13 +7,13 @@ ux-baseline 의 확정 룰을 다른 웹프로젝트에 적용하는 방법. 사
 ## 1. 설치
 
 ```sh
-npm i -D github:sizlon/ux-baseline#v0.2.1
+npm i -D github:sizlon/ux-baseline#v0.3.0
 npx playwright-core install chromium     # 브라우저 검사용. 이미 있는 Chromium 을 쓰려면 CHROMIUM_PATH 환경 변수
 npx ux-baseline init
 ```
 
 - CI 에서도 같은 명령으로 설치한다. 네트워크 제한으로 GitHub 에서 받지 못하면 릴리스의 `.tgz` 를 내려받아 `npm i -D ./ux-baseline-<버전>.tgz` 로 설치한다.
-- 버전은 태그로 고정한다(`#v0.2.1`). 올릴 때는 [CHANGELOG.md](../CHANGELOG.md) 를 먼저 본다.
+- 버전은 태그로 고정한다(`#v0.3.0`). 올릴 때는 [CHANGELOG.md](../CHANGELOG.md) 를 먼저 본다.
 
 ## AI 에게 웹페이지를 만들게 하기
 

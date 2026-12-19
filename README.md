@@ -29,7 +29,7 @@ Making a theme with the theme picker: choosing the primary color, the accent col
 Install from a tag or a release `.tgz` of the GitHub repository `sizlon/ux-baseline` (not yet published to the npm registry). The installed package name is `ux-baseline`.
 
 ```sh
-npm i -D github:sizlon/ux-baseline#v0.2.1     # or a release .tgz: npm i -D ./ux-baseline-0.2.1.tgz
+npm i -D github:sizlon/ux-baseline#v0.3.0     # or a release .tgz: npm i -D ./ux-baseline-0.3.0.tgz
 npx playwright-core install chromium          # for browser checks (once)
 npx ux-baseline init                          # config, tokens, AI instructions (AGENTS.md), Claude skill
 npx ux-baseline check                         # every check → violations reported with rule IDs (exit code 1 on errors)
