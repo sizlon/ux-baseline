@@ -16,6 +16,7 @@ Components and rules
 - The component browser check (`trials/check-components.mjs`) now also opens `popovertarget` popovers and checks the open state (axe-core, 320px, focus).
 
 Documentation (entries from here on are written in English)
+- CI: jobs that install Chromium (validate.yml `browser-check` · `kit-e2e`, release.yml `release`) run on `ubuntu-24.04` instead of `ubuntu-latest`, because playwright-core 1.56.1 does not support Chromium on Ubuntu 26.04. Upgrading Playwright is a later task.
 - The repository moved from `ngenieer/ux-baseline` to `sizlon/ux-baseline` (the old address redirects). Install commands, package metadata (`repository`, `homepage`, `bugs`), schema `$id`s and the release notes template now use the new address. Earlier entries below keep the address that was current at the time.
 - Copyright holder is now Sizlon (LICENSE: MIT and CC BY 4.0 sections, NOTICE.md); contact dev@sizlon.io (README, NOTICE, package.json `author`).
 - English is now the default for human-facing docs: `README.md`, `docs/theming.md`, `docs/palette-generator.md`, `docs/adoption.md`. The Korean versions moved to `*.ko.md` alongside them, with language links at the top of each file. Rule texts (`rules/`, `conflicts/`, `components/`) stay in Korean for now.

@@ -14,7 +14,8 @@ permissions:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    # Pinned: playwright-core 1.56.1 does not support Chromium on ubuntu-latest (26.04). Unpin when playwright is upgraded.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
