@@ -7,13 +7,13 @@ How to apply ux-baseline's confirmed rules to another web project. It assumes th
 ## 1. Install
 
 ```sh
-npm i -D github:sizlon/ux-baseline#v0.2.1
+npm i -D github:sizlon/ux-baseline#v0.3.0
 npx playwright-core install chromium     # for browser checks. To use an existing Chromium, set CHROMIUM_PATH
 npx ux-baseline init
 ```
 
 - Install with the same commands in CI. If network restrictions prevent downloading from GitHub, download the release `.tgz` and install it with `npm i -D ./ux-baseline-<version>.tgz`.
-- Pin the version with a tag (`#v0.2.1`). Read [CHANGELOG.md](../CHANGELOG.md) before upgrading.
+- Pin the version with a tag (`#v0.3.0`). Read [CHANGELOG.md](../CHANGELOG.md) before upgrading.
 
 ## Having an AI build web pages
 
