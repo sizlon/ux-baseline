@@ -29,6 +29,7 @@ from jsonschema import Draft202012Validator
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import shape_check  # noqa: E402
+import ds_sync  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 SCHEMA_DIR = REPO / "schema"
@@ -380,6 +381,15 @@ def validate(root: Path, base: str | None) -> Report:
                 for var in re.findall(r"var\((--[a-z0-9_-]+)", data["css"]):
                     if var not in token_names:
                         report.error(where, f"CSS 가 토큰에 없는 변수 {var} 를 쓴다 (tokens/build/tokens.css)")
+
+    # --- 디자인 시스템 정본 (4단계) -------------------------------------------
+    ds_path = root / "tokens" / "design-system.yaml"
+    tokens_css = root / "tokens" / "build" / "tokens.css"
+    if ds_path.exists() and tokens_css.exists():
+        try:
+            ds_sync.build(ds_sync.load_content(ds_path), tokens_css.read_text(encoding="utf-8"), None, synced="-", ref="-")
+        except (KeyError, ValueError) as e:
+            report.error("tokens/design-system.yaml", str(e).strip("'\""))
 
     # --- ID 불변성 --------------------------------------------------------
     if base:

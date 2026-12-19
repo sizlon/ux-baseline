@@ -32,6 +32,10 @@
 - tag: 줄바꿈 허용(nowrap 제거). breadcrumb: 축약 상태 마지막 링크 말줄임이 실제로 걸리게 수정
 - 테두리: 컨트롤 14곳 `border-width-variable-*`, 컨테이너 7곳 `static-regular`. 반경: breadcrumb 링크·icon-button 툴팁
 
+디자인 시스템
+- `scripts/ds_sync.py`: claude.ai 디자인 시스템의 tokens.json·tokens.css·글꼴을 저장소에서 생성. 테마 3개(기본·다크·선명한 화면), 대비 수치·기준 미달·테두리 분류·글자 스타일 설명 생성
+- 토큰 설명(usage)의 정본을 `tokens/design-system.yaml` 로 옮김. 설명이 없는 토큰은 validate 오류
+
 검사
 - 브라우저 검사: 색 모드 4조합(밝은·다크·선명한·다크+선명한) + 언어·글꼴·ltr/rtl 기하 검사(`trials/check-i18n.mjs`)
 

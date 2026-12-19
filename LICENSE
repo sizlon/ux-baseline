@@ -7,7 +7,7 @@ ux-baseline 라이선스
          tokens/base.css, package.json 과 그 밖의 실행 코드
 
 2. 룰·결정·규격·문서 — Creative Commons Attribution 4.0 International (CC BY 4.0)
-   대상: rules/, conflicts/, components/, schema/, dist/, docs/, tokens/*.tokens.json, tokens/build/,
+   대상: rules/, conflicts/, components/, schema/, dist/, docs/, tokens/*.tokens.json, tokens/build/, tokens/design-system.yaml,
          sources/registry.yaml, sources/extracts/KRDS-*, trials/ 의 과제·결과 기록, README.md 와 그 밖의 문서
    전문: https://creativecommons.org/licenses/by/4.0/legalcode.ko (한국어), https://creativecommons.org/licenses/by/4.0/legalcode
    이용할 때 표시: "ux-baseline (https://github.com/ngenieer/ux-baseline), CC BY 4.0" 와 변경 여부.

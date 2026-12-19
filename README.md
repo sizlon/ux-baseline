@@ -66,7 +66,7 @@ schema/        룰·충돌 기록·출처 레지스트리의 JSON 스키마, 카
 rules/<CAT>/   룰 1개 = YAML 1개 (예: rules/A11Y/A11Y-001.yaml)
 sources/       출처 레지스트리 (registry.yaml) — 룰은 여기 ID로 출처를 참조
 conflicts/     충돌 해소 기록 (CF-###.yaml)
-tokens/        디자인 토큰 (W3C DTCG JSON → tokens/build/tokens.css), 글꼴(fonts.css·fonts/) — 4단계
+tokens/        디자인 토큰 (W3C DTCG JSON → tokens/build/tokens.css), 글꼴(fonts.css·fonts/), 디자인 시스템 정본(design-system.yaml) — 4단계
 themes/        브랜드 테마 (기본 zinc) — docs/theming.md
 locales/       언어 팩 (ko·en·ja: 글꼴·줄바꿈)
 components/    컴포넌트 규격: 표준 마크업·CSS·상태·키보드·적용 룰 (YAML, 검사기로 검증) — 4단계

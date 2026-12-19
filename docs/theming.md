@@ -140,3 +140,23 @@ python scripts/build_tokens.py --theme themes/acme.theme.json \
 - 사이트에서는 빌드한 `tokens.css`를 `vendor/ux-baseline/tokens.css` 대신 불러온다.
   - `npx ux-baseline update`는 vendor 폴더의 파일만 다시 쓰므로, 테마 산출물은 그 밖에 둔다.
 - 테마를 고치면 같은 명령으로 다시 빌드한다. 대비 게이트·스키마 검사가 함께 돈다.
+
+## 8. 디자인 시스템(claude.ai)에 반영
+
+claude.ai 의 "UX Baseline design system" 토큰은 저장소에서 만든다.
+
+```sh
+python scripts/ds_sync.py --out build/design-system     # tokens.json·tokens.css·fonts/pretendard/
+python scripts/ds_sync.py --check                       # 만들지 않고 검사만(validate.py 도 같은 검사를 돌린다)
+```
+
+- **정본은 `tokens/design-system.yaml`**이다. 토큰 설명 문구, 대비를 잴 짝, 글자 스타일 묶음과 견본 문구가 들어 있다. 설명을 고칠 때는 디자인 시스템이 아니라 이 파일을 고친다.
+- **생성하는 것**
+  - 모든 값
+  - 테마 3개(기본·다크·선명한 화면)의 대비 수치. 계산은 대비 게이트와 같다.
+  - 기준 미달 문장. KRDS 원본 미달은 선명한 화면과 `tokens/contrast.yaml` 예외로 판단한다.
+  - 테두리 3:1 분류
+  - 팔레트의 흰색·검정 대비
+  - 글자 스타일 설명
+- **토큰을 더하면** 이 파일에도 설명을 더해야 한다. 빠지면 `validate.py`가 오류를 낸다.
+- **올리는 일(design-sync)은 사람이 한다.** 나온 폴더를 확인한 뒤 올린다. 컴포넌트 미리보기(디자인 시스템의 components/)는 이 스크립트 범위 밖이다.
