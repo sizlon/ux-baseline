@@ -21,6 +21,9 @@ automation:
   - tool: stylelint
     rule: scale-unlimited/declaration-strict-value
     method: 색 속성에 var(--…)·키워드만 허용
+  - tool: stylelint
+    rule: ux-baseline/token-family
+    method: 색 속성에 --color-* 만 허용, 원시 팔레트(--palette-*) 직접 사용 금지
   note: '인라인 style 속성, JS로 넣는 값, SVG 속성(fill="#000")은 stylelint 범위 밖 — html-validate·eslint 커스텀 규칙으로 보완(4단계). 원시
     토큰(--palette-*) 사용 금지는 현재 grep 검사. 현재 stylelint 설정(lint/stylelint.config.mjs SYSTEM_COLORS)은 시스템 색을 선언 위치와 관계없이
     허용한다 — @media (forced-colors: active) 블록 안인지 구분하지 않으므로 블록 밖 사용은 이 검사로 잡히지 않는다(CF-064).'

@@ -1,0 +1,197 @@
+id: skeleton
+title: 스켈레톤
+status: confirmed
+kind: feedback
+summary: 화면(페이지) 첫 로드 동안, 곧 나타날 실제 콘텐츠의 배치(제목·텍스트 줄·이미지 자리)를 본뜬 자리표시자를 먼저 보여 줄 때 쓴다.
+use_instead:
+- when: 파일 업로드·다운로드·변환처럼 진행률을 계산할 수 있는 처리
+  use: 진행 막대(progress) 또는 확정 스피너(spinner--determinate)
+  rule: PERF-018
+- when: 이미 그려진 화면의 일부 영역만 다시 불러오는 처리(검색 결과 갱신, 탭 전환 뒤 목록 등 끝을 모르는 처리)
+  use: 스피너(spinner--large)
+  rule: STATE-020
+- when: 모바일 앱 실행 화면(스플래시)
+  use: 이 체계 범위 밖 — 웹앱 첫 로드도 스켈레톤을 쓴다
+  rule: PERF-018
+anatomy:
+- part: 루트(자리표시자 묶음)
+  class: skeleton
+  element: div
+  required: true
+  note: aria-hidden="true" — 자리표시자는 장식이라 보조기술이 무시하게 한다(A11Y-001). 불러올 영역(aria-busy 대상) 안에 실제 콘텐츠 자리에 둔다.
+- part: 제목 자리
+  class: skeleton__heading
+  element: div
+  kind: feedback
+  note: 실제 제목과 같은 글자 크기·행간으로 한 줄 높이를 차지하고 막대는 ::before 로 그린다. 실제 제목이 이미 알려져 있으면(메뉴에서 들어온 화면 이름) 자리표시자 대신 실제 제목을 먼저 그린다.
+- part: 텍스트 줄 자리
+  class: skeleton__line
+  element: div
+  required: true
+  kind: feedback
+  note: 본문 한 줄. 요소는 실제 본문과 같은 글자 크기·행간(font-line-height-base)으로 한 줄 높이를 차지하고, 막대는 ::before(높이 1em)로 그린다 — 실제 텍스트로 바뀔 때 높이가 바뀌지 않는다. 문단 끝 줄은 skeleton__line--short.
+- part: 이미지 자리
+  class: skeleton__media
+  element: div
+  kind: feedback
+  note: 이미지·동영상 자리. 실제 이미지와 같은 가로세로 비율(aspect-ratio)을 준다 — 기본 16:9.
+- part: 원형 자리
+  class: skeleton__circle
+  element: div
+  kind: feedback
+  note: 프로필 사진·아이콘 자리. 원형은 radius-max.
+- part: 불러오는 중 텍스트
+  class: skeleton__status
+  element: p
+  required: true
+  note: role="status". 무엇을 불러오는지 텍스트로 알린다(STATE-002). 화면에는 숨기고(sr-only) 보조기술에 전한다. 미리 DOM 에 두고 내용만 넣는다(STATE-001).
+markup: |-
+  <section class="skeleton-demo" aria-labelledby="notice-title" aria-busy="true">
+    <h2 id="notice-title">공지사항</h2>
+    <p class="skeleton__status sr-only" role="status">공지사항 목록을 불러오는 중입니다.</p>
+    <div class="skeleton" aria-hidden="true">
+      <div class="skeleton__item">
+        <div class="skeleton__media"></div>
+        <div class="skeleton__body">
+          <div class="skeleton__heading"></div>
+          <div class="skeleton__line"></div>
+          <div class="skeleton__line"></div>
+          <div class="skeleton__line skeleton__line--short"></div>
+        </div>
+      </div>
+      <div class="skeleton__item">
+        <div class="skeleton__circle"></div>
+        <div class="skeleton__body">
+          <div class="skeleton__line"></div>
+          <div class="skeleton__line skeleton__line--short"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+css: |-
+  .skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-gap-7);
+  }
+  .skeleton__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-gap-5);
+  }
+  .skeleton__body {
+    display: flex;
+    flex: 1 1 var(--layout-in-page-navigation-width);
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+  .skeleton__heading {
+    font-size: var(--font-size-heading-small);
+    line-height: var(--font-line-height-base);
+  }
+  .skeleton__line {
+    font-size: var(--font-size-body-medium);
+    line-height: var(--font-line-height-base);
+  }
+  .skeleton__heading::before,
+  .skeleton__line::before {
+    content: "";
+    display: inline-block;
+    inline-size: 100%;
+    block-size: 1em;
+    border-radius: var(--radius-small1);
+    vertical-align: middle;
+  }
+  .skeleton__heading::before,
+  .skeleton__line--short::before {
+    inline-size: 50%;
+  }
+  .skeleton__media {
+    flex: 1 1 var(--layout-in-page-navigation-width);
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-medium3);
+  }
+  .skeleton__circle {
+    flex: none;
+    inline-size: var(--size-height-7);
+    block-size: var(--size-height-7);
+    border-radius: var(--radius-max);
+  }
+  .skeleton__heading::before,
+  .skeleton__line::before,
+  .skeleton__media,
+  .skeleton__circle {
+    background-color: var(--color-surface-gray-subtle);
+    animation-name: skeleton-pulse;
+    animation-duration: var(--motion-duration-max);
+    animation-timing-function: var(--motion-easing-standard);
+    animation-iteration-count: 8;
+    animation-direction: alternate;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton__heading::before,
+    .skeleton__line::before,
+    .skeleton__media,
+    .skeleton__circle {
+      animation-name: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .skeleton__heading::before,
+    .skeleton__line::before,
+    .skeleton__media,
+    .skeleton__circle {
+      border: var(--border-width-static-regular) solid CanvasText;
+    }
+  }
+  @keyframes skeleton-pulse {
+    to {
+      opacity: 0.5;
+    }
+  }
+states:
+- name: 불러오는 중(기본)
+  markup_change: 불러올 영역에 aria-busy="true", 실제 콘텐츠 자리에 skeleton(aria-hidden="true"), 영역 안 status 영역(skeleton__status)에 '○○을 불러오는 중입니다.' 텍스트를 둔다.
+  rule: STATE-046
+- name: 완료
+  markup_change: skeleton 을 실제 콘텐츠로 바꾸고 aria-busy 를 지운다. status 영역의 텍스트를 지우거나 '공지사항 24건' 같은 결과 요약으로 바꾼다(STATE-001).
+  rule: STATE-001
+- name: 실패
+  markup_change: skeleton 을 지우고 같은 자리에 오류 메시지와 다시 시도 버튼을 둔다. aria-busy 를 지운다. 자리표시자를 남겨 두어 계속 불러오는 것처럼 보이게 하지 않는다.
+  rule: STATE-002
+keyboard: []
+behavior:
+- 스켈레톤은 화면(페이지) 첫 로드에만 쓴다 — 웹앱(SPA)의 첫 로드와 화면 전환 뒤 새 화면의 첫 로드를 포함한다. 진행률을 계산할 수 있는 처리에는 진행 막대를, 이미 그려진 화면의 일부만 다시 불러올 때는 스피너를 쓴다(PERF-018, CF-016, CF-063).
+- 자리표시자는 머리글·바닥글·배경만이 아니라 본문 콘텐츠 블록(제목·텍스트 줄·이미지 자리)을 본뜬다. 실제 콘텐츠와 같은 자리·크기로 두어 콘텐츠가 들어올 때 아래 내용이 밀리지 않게 한다(PERF-018, PERF-011).
+- 자리표시자는 장식이라 aria-hidden 으로 보조기술에서 숨기고, 불러오는 중이라는 사실은 status 영역의 텍스트로 전한다(A11Y-001, STATE-002). 영역에는 aria-busy="true" 를 두고 끝나면 지운다(STATE-046).
+- 밝기 깜빡임(opacity 1 → 0.5)은 다른 콘텐츠와 함께 보이므로 4초(motion-duration-max 500ms × 8회)가 지나면 멈춘다. 멈춘 뒤에도 자리표시자와 status 텍스트가 남아 불러오는 중임을 전한다(MOTION-001).
+- 모션 줄이기 설정(prefers-reduced-motion reduce)에서는 깜빡이지 않는다(MOTION-004).
+- 강제 색 모드(Windows 고대비)에서는 배경색이 사라지므로 자리표시자에 CanvasText 테두리를 그려 모양을 남긴다.
+- 자리표시자 색(surface-gray-subtle)은 장식이라 대비 기준(COLOR-003)의 대상이 아니다. 실제 정보를 자리표시자 색만으로 전하지 않는다.
+rules:
+- A11Y-001
+- COLOR-003
+- MOTION-001
+- MOTION-004
+- MOTION-010
+- PERF-011
+- PERF-018
+- SHAPE-001
+- STATE-001
+- STATE-002
+- STATE-020
+- STATE-046
+notes:
+- KRDS 에는 스켈레톤 컴포넌트가 없다. 근거는 PERF-018(NN/g Skeleton Screens 101)과 결정 CF-016·CF-063 이다.
+- 자리표시자 크기는 실제 콘텐츠를 따른다 — 텍스트 줄은 실제 본문과 같은 글자 크기·행간의 한 줄, 이미지는 실제 비율, 원형은 아바타 크기. 화면마다 실제 배치에 맞게 줄 수·블록을 바꾼다.
+- 줄 높이는 행간 토큰(font-line-height-base)을 그대로 쓴다. 언어 팩·테마가 행간을 바꿔도 자리표시자 줄 높이가 본문 줄 높이를 따라간다.
+- markup 의 section.skeleton-demo 는 불러올 영역을 보여 주기 위한 예시 래퍼다.

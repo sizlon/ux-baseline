@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ngenieer/ux-baseline/schema/rule.schema.json",
+  "$id": "https://github.com/sizlon/ux-baseline/schema/rule.schema.json",
   "title": "ux-baseline 룰",
   "description": "룰 1개 = YAML 파일 1개. 필드 형태만 검사한다. 단계(stage)·상태(status)별 필수 조건은 scripts/validate.py가 검사한다.",
   "type": "object",

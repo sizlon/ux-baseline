@@ -1,6 +1,7 @@
 id: tts
 title: 음성지원
 status: confirmed
+kind: composite
 summary: 사용자가 요청할 때 페이지나 영역의 핵심 안내를 요약한 낭독문을 음성으로 들려줄 때 쓴다. 스크린 리더를 대신하지 않는 보완 기능이다.
 krds:
   page: component_08_06.html
@@ -17,6 +18,7 @@ anatomy:
   note: 페이지 단위는 h1 과 같은 제목 영역 안, 영역 단위는 그 영역 제목 요소의 바로 다음 형제로 둔다(LAYOUT-059).
 - part: 버튼
   class: tts__button
+  kind: control
   element: button
   required: true
   note: 대기 상태는 '…요약 듣기' 버튼 하나, 재생 중에는 '일시정지'·'정지' 두 버튼(A11Y-009). data-tts-source 에 낭독할 요약 문단의 id 를 둔다. 높이 40px(size-height-6)(LAYOUT-002).
@@ -62,7 +64,7 @@ css: |-
     gap: var(--space-gap-2);
     min-block-size: var(--size-height-6);
     padding-inline: var(--space-padding-4);
-    border: var(--space-scale-1) solid var(--color-button-tertiary-border);
+    border: var(--border-width-variable-regular) solid var(--color-button-tertiary-border);
     border-radius: var(--radius-max);
     background-color: var(--color-button-tertiary-fill);
     color: var(--color-text-basic);

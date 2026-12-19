@@ -1,0 +1,17 @@
+{
+  "$description": "브랜드 테마와 무관한 접근성 보정 — 모든 테마에 먼저 적용한다. KRDS 원본(tokens/vendor/krds)은 그대로 두고 연결만 바꾼다. 선명한 화면 의미 토큰은 대비 미달을 고칠 때만 여기서 바꾼다.",
+  "overrides": {
+    "theme.high-contrast.color.button.primary-fill": {
+      "$value": "{palette.high-contrast.primary.70}",
+      "source": "선명한 화면 대비 수정: 흰 글자 7:1 이상 — hc-primary-50 은 흰 글자 4.5:1·어두운 글자 3.5:1 로 이 모드 기준 7:1 미달(COLOR-009)"
+    },
+    "theme.high-contrast.color.button.primary-fill-hover": {
+      "$value": "{palette.high-contrast.primary.80}",
+      "source": "선명한 화면 대비 수정: hover — 채움보다 한 단계 진하게(COLOR-007)"
+    },
+    "theme.high-contrast.color.button.primary-fill-pressed": {
+      "$value": "{palette.high-contrast.primary.90}",
+      "source": "선명한 화면 대비 수정: pressed — hover 보다 한 단계 진하게(COLOR-007)"
+    }
+  }
+}

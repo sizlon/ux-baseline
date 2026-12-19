@@ -107,7 +107,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 }
 .header__utility-item + .header__utility-item::before {
   content: "";
-  inline-size: var(--border-width-static-regular);
+  inline-size: var(--space-scale-1);
   block-size: var(--space-scale-7);
   background-color: var(--color-divider-gray-light);
 }

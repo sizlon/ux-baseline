@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ux-baseline/theme.schema.json",
+  "title": "ux-baseline 테마",
+  "description": "브랜드·집 스타일 테마. 이미 있는 토큰의 값·연결만 바꾼다(토큰 이름·구조는 그대로). 선명한 화면(high-contrast) 토큰은 바꿀 수 없다 — tokens/base.fixes.json 에서만. brand 를 주면 기준색에서 팔레트를 생성하고, overrides 가 그보다 우선한다.",
+  "type": "object",
+  "required": [
+    "name",
+    "overrides"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "$description": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "extends": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "물려받을 테마 이름 또는 .json 경로"
+    },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "기준색에서 팔레트 11단계를 만든다(scripts/palette_gen.py, docs/palette-generator.md). 같은 파일의 overrides 가 생성 값보다 우선한다(직접 지정 탈출구).",
+      "properties": {
+        "variant": {
+          "enum": [
+            "muted",
+            "default",
+            "vivid"
+          ],
+          "default": "default",
+          "description": "후보 선택: muted(상대 채도 ×0.8), default, vivid(×1.2, sRGB 한계까지)"
+        },
+        "colors": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "primary": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "secondary": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "danger": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "warning": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "success": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "information": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "point": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          }
+        },
+        "anchor": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "계열마다 기준색을 놓을 단계. auto(기본) = 밝기가 가장 가까운 단계. KRDS 단계(\"50\") 또는 Tailwind 이름(\"500\").",
+          "properties": {
+            "primary": {
+              "type": "string",
+              "pattern": "^(auto|5|10|20|30|40|50|60|70|80|90|95|50|100|200|300|400|500|600|700|800|900|950)$"
+            },
+            "secondary": {
+              "type": "string",
+              "pattern": "^(auto|5|10|20|30|40|50|60|70|80|90|95|50|100|200|300|400|500|600|700|800|900|950)$"
+            },
+            "danger": {
+              "type": "string",
+              "pattern": "^(auto|5|10|20|30|40|50|60|70|80|90|95|50|100|200|300|400|500|600|700|800|900|950)$"
+            },
+            "warning": {
+              "type": "string",
+              "pattern": "^(auto|5|10|20|30|40|50|60|70|80|90|95|50|100|200|300|400|500|600|700|800|900|950)$"
+            },
+            "success": {
+              "type": "string",
+              "pattern": "^(auto|5|10|20|30|40|50|60|70|80|90|95|50|100|200|300|400|500|600|700|800|900|950)$"
+            },
+            "information": {
+              "type": "string",
+              "pattern": "^(auto|5|10|20|30|40|50|60|70|80|90|95|50|100|200|300|400|500|600|700|800|900|950)$"
+            },
+            "point": {
+              "type": "string",
+              "pattern": "^(auto|5|10|20|30|40|50|60|70|80|90|95|50|100|200|300|400|500|600|700|800|900|950)$"
+            }
+          }
+        }
+      },
+      "required": [
+        "colors"
+      ]
+    },
+    "overrides": {
+      "type": "object",
+      "description": "통합 토큰 경로(점 구분) → 새 값",
+      "propertyNames": {
+        "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)+$",
+        "not": {
+          "pattern": "^(palette|theme)\\.high-contrast\\."
+        }
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "$value",
+          "source"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "$value": {
+            "description": "hex 색(#rrggbb·#rrggbbaa), {통합.토큰.경로} 참조, 또는 그 토큰 타입의 DTCG 값"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "description": "값의 근거"
+          }
+        }
+      }
+    },
+    "locales": {
+      "type": "object",
+      "description": "언어 팩(locales/<lang>.pack.json) 값 덮어쓰기. 브랜드 글꼴을 쓰는 사이트용. font.family.base 는 overrides 가 아니라 여기(기본 언어 ko 의 font_family)에서 바꾼다.",
+      "propertyNames": {
+        "pattern": "^[a-z]{2,3}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "minProperties": 1,
+        "properties": {
+          "font_family": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string"
+            },
+            "description": "마지막은 generic family(TYPO-030)"
+          },
+          "line_height": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 1.5,
+            "description": "TYPO-004 1.5 이상"
+          }
+        }
+      }
+    }
+  }
+}

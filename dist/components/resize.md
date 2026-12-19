@@ -54,7 +54,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-4);
   border: 0;
-  border-radius: var(--radius-medium3);
+  border-radius: var(--radius-medium1);
   background-color: var(--color-button-text-fill);
   color: var(--color-text-basic);
   font-size: var(--font-size-label-small);
@@ -83,7 +83,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   min-inline-size: var(--size-height-11);
   margin-block-start: var(--space-gap-2);
   padding: var(--space-padding-3);
-  border: var(--space-scale-1) solid var(--color-border-gray);
+  border: var(--border-width-static-regular) solid var(--color-border-gray);
   border-radius: var(--radius-medium3);
   background-color: var(--color-surface-white);
   box-shadow: var(--shadow-2);
@@ -112,7 +112,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   gap: var(--space-gap-3);
   min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-4);
-  border-radius: var(--radius-small3);
+  border-radius: var(--radius-medium1);
   color: var(--color-text-basic);
   font-size: var(--font-size-body-small);
   white-space: nowrap;
@@ -136,8 +136,8 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .resize__reset {
   min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-4);
-  border: var(--space-scale-1) solid var(--color-button-tertiary-border);
-  border-radius: var(--radius-medium3);
+  border: var(--border-width-variable-regular) solid var(--color-button-tertiary-border);
+  border-radius: var(--radius-medium1);
   background-color: var(--color-button-tertiary-fill);
   color: var(--color-text-basic);
   font-size: var(--font-size-label-small);

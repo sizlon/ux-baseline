@@ -1,6 +1,7 @@
 id: footer
 title: 푸터
 status: confirmed
+kind: composite
 summary: 모든 페이지 본문 아래 마지막에 서비스 로고, 연락처, 유틸리티 링크, 정책 링크, 저작권 정보를 같은 순서로 반복해 둘 때 쓴다.
 use_instead:
 - when: 운영 기관을 밝히는 로고·문구(공식 정부 서비스)
@@ -53,6 +54,7 @@ anatomy:
   required: true
 - part: 링크
   class: footer__link
+  kind: row
   element: a
   required: true
 - part: 개인정보 처리방침 링크
@@ -118,7 +120,6 @@ css: |-
     flex-direction: column;
     gap: var(--space-gap-2);
     font-style: normal;
-    word-break: keep-all;
     overflow-wrap: anywhere;
   }
   .footer__link-list {

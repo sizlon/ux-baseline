@@ -12,8 +12,12 @@ measurement:
     상태로 렌더링한 계산값으로 판정한다 — 키트 CSS가 정한 값은 판정하지 않는다(CF-049).
   method: Playwright로 해당 요소의 getComputedStyle().wordBreak 를 수집한다.
 automation:
-  feasibility: none
-  note: '기존 규칙 없음. 4단계: 계산 스타일 검사(커스텀) 또는 stylelint 커스텀(body·본문 셀렉터에 keep-all 선언 존재).'
+  feasibility: partial
+  checks:
+  - tool: stylelint
+    rule: ux-baseline/keep-all-lang-ko
+    method: 'word-break: keep-all 선언은 모든 선택자에 :lang(ko)(또는 [lang|="ko"])가 있는 규칙 블록에서만 허용 — 띄어쓰기 없는 언어에 걸리는 것을 막는다 (lint/plugins/ux-baseline.mjs)'
+  note: 한국어 범위에 keep-all 이 실제로 걸렸는지(측정 기준의 계산값)는 정적 분석으로 알 수 없다 — 체계 토큰 tokens.css 의 언어 팩 :lang(ko) 블록이 전역으로 지정하고, 런타임 계산 스타일 검사로 확인한다.
 rationale: 한국어는 음절 단위와 어절 단위 줄바꿈이 모두 정상 관행이며, 어절 단위는 단어가 줄 끝에서 쪼개지지 않아 읽기 흐름이 이어진다. 체계는 어절 단위를 기본으로 택한다(선택 근거는 표준이
   아니라 체계의 선택).
 sources:

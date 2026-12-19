@@ -1,5 +1,7 @@
 # 출처 표기와 제3자 저작물
 
+이 저장소(ux-baseline)의 저작권자는 Sizlon 이다(Copyright (c) 2026 Sizlon). 코드는 MIT, 룰·결정·규격·문서는 CC BY 4.0 이다 — [LICENSE](LICENSE). 문의: dev@sizlon.io
+
 이 저장소는 아래 공개 자료를 근거로 만들었다. 각 자료의 이용 조건과 이 저장소가 지키는 방법을 적는다.
 이 프로젝트는 행정안전부·한국지능정보사회진흥원(KRDS 운영), W3C, 국립전파연구원, 과학기술정보통신부와 관계가 없는 독립 프로젝트이며, 이들 기관이 후원하거나 승인한 것이 아니다.
 
@@ -31,6 +33,13 @@
 ## KWCAG 2.2 — 한국형 웹 콘텐츠 접근성 지침 (KS X OT0003)
 
 - 국립전파연구원 방송통신표준. 원문 파일은 저장소에 넣지 않았다. 룰에는 검사항목 번호와 짧은 인용만 있다.
+
+## Pretendard — 글꼴 (SIL Open Font License 1.1)
+
+- Pretendard 1.3.9, Copyright (c) 2021, Kil Hyung-jin, with Reserved Font Name Pretendard. <https://github.com/orioncactus/pretendard>
+- `tokens/fonts/pretendard/` 의 WOFF2 서브셋 184개(굵기 400·700)는 공식 배포본(npm `pretendard@1.3.9`)의 파일을 **수정 없이** 넣었다. 라이선스 원문 `tokens/fonts/pretendard/LICENSE.txt`, 출처·체크섬 `tokens/fonts/pretendard/SOURCE.md`·`SHA256SUMS`.
+- `tokens/fonts.css` 는 배포본 CSS 에서 굵기 400·700 규칙을 고르고 src 를 WOFF2 하나로 줄인 것이다(머리말에 저작권 고지).
+- 글꼴은 OFL 1.1 로만 배포된다. 이 저장소의 MIT·CC BY 4.0 으로 다시 허락하지 않는다.
 
 ## 그 밖의 출처
 

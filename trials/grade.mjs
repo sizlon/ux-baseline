@@ -28,7 +28,7 @@ const rulesInfo = JSON.parse(readFileSync(join(HERE, "..", "dist", "rules.json")
 const deps = { stylelint, HtmlValidate, FileSystemConfigLoader, axeSource };
 
 // 검사 엔진은 kit/lib/check.mjs (프로젝트용 `ux-baseline check` 와 같은 엔진). 여기서는 lint/ 설정을 쓴다.
-export async function gradeDir(browser, dir, { jsonOut = null, quiet = false } = {}) {
+export async function gradeDir(browser, dir, { jsonOut = null, quiet = false, states = [] } = {}) {
   // 보관된 결과물은 tokens.css·base.css 를 빼고 저장한다 — 없으면 var() 가 풀리지 않아 색 대비·초점 표시가 틀리게 나온다
   const page0 = readFileSync(join(dir, "index.html"), "utf8");
   for (const f of ["tokens.css", "base.css"]) {
@@ -37,6 +37,8 @@ export async function gradeDir(browser, dir, { jsonOut = null, quiet = false } =
   const css = readdirSync(dir).filter((f) => f.endsWith(".css") && f !== "tokens.css" && f !== "base.css").map((f) => join(dir, f));
   const result = await runChecks({
     deps, ruleMap, axeConfig, browser, css, html: [join(dir, "index.html")],
+    // 스크립트로 바뀌는 상태(열린 팝오버 등) — kit 의 states 와 같은 단계 형식, 경로는 dir 기준
+    states, resolvePage: (f) => join(dir, f),
     stylelintOptions: { configFile: join(LINT, "stylelint.config.mjs"), configBasedir: LINT },
     // lint/.htmlvalidate.json(자체 플러그인 포함)을 쓰도록 lint 디렉터리 안의 가상 파일 이름으로 검사한다
     htmlValidateName: () => join(LINT, "fixtures", "index.html"),

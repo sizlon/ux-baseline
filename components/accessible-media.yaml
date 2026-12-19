@@ -1,6 +1,7 @@
 id: accessible-media
 title: 접근 가능한 미디어
 status: confirmed
+kind: composite
 summary: 사전 녹음된 영상·오디오를 페이지에 넣을 때 자막·화면 해설·대본을 함께 제공하는 틀로 쓴다.
 krds:
   page: component_11_01.html
@@ -27,6 +28,7 @@ anatomy:
   note: 음성 해설 버전·대본 링크를 플레이어 바로 다음에 둔다(A11Y-002, A11Y-004, A11Y-006).
 - part: 대본
   class: accessible-media__transcript
+  kind: container
   element: div
   note: 같은 페이지에 둘 때 쓴다. 대사·화자·의미 있는 효과음과 화면에만 나오는 정보(장면·화면 속 글자)를 모두 담는다(A11Y-004). 다른 페이지에 두면 대체 수단 목록의 링크로 잇는다.
 markup: |-
@@ -97,7 +99,7 @@ css: |-
     flex-direction: column;
     gap: var(--gap-layout-text-text-small);
     padding: var(--padding-card-small);
-    border: var(--space-scale-1) solid var(--color-border-gray-light);
+    border: var(--border-width-static-regular) solid var(--color-border-gray-light);
     border-radius: var(--radius-medium3);
     color: var(--color-text-basic);
     font-size: var(--font-size-body-medium);

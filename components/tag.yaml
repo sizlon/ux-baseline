@@ -1,6 +1,7 @@
 id: tag
 title: 태그
 status: confirmed
+kind: compact
 summary: 사용자가 적용한 필터·정렬 옵션을 짧은 레이블로 보여주고 하나씩 해제하게 하거나, 관련 키워드 화면으로 이동하는 짧은 링크 묶음에 쓴다.
 use_instead:
 - when: 상호작용 없이 데이터의 분류·속성만 강조하는 경우
@@ -26,6 +27,7 @@ anatomy:
   note: 삭제형 태그의 보이는 텍스트.
 - part: 삭제 버튼
   class: tag__remove
+  kind: compact
   element: button
   note: 접근 가능한 이름에 태그 레이블과 동작을 함께 쓴다(예 '서울특별시 필터 삭제'). 24×24px(LAYOUT-002).
 - part: 태그 그룹
@@ -44,6 +46,7 @@ anatomy:
   required: true
 - part: 일괄 액션 버튼
   class: tag-group__clear
+  kind: control
   element: button
   note: 그룹 전체에 동작하는 버튼(전체 삭제 등)은 태그 그룹 오른쪽에 둔다(LAYOUT-049).
 markup: |-
@@ -94,8 +97,7 @@ css: |-
     background-color: var(--color-action-white);
     color: var(--color-text-basic);
     font-size: var(--font-size-label-small);
-    line-height: var(--font-line-height-none);
-    white-space: nowrap;
+    line-height: var(--font-line-height-base);
   }
   .tag:has(.tag__remove) {
     padding-inline-end: var(--space-padding-2);
@@ -207,3 +209,4 @@ kit_differences:
 notes:
 - 첫 번째 태그를 지우면 새 첫 번째 태그로 초점을 옮긴다(A11Y-039, CF-060).
 - 삭제형 태그 높이는 KRDS 키트 medium(32px, size-height-5)을 기본으로 했다.
+- 문구는 줄바꿈을 막지 않는다(white-space nowrap 없음). 텍스트 확대·좁은 화면·긴 언어(영어·독일어 등)에서 태그가 칸을 넘지 않고 여러 줄이 된다 — 그래서 줄 간격은 본문 1.5(TYPO-004)다. 높이는 최소 높이(min-block-size)로만 정한다.

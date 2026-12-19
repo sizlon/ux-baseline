@@ -1,6 +1,7 @@
 id: carousel
 title: 캐러셀
 status: confirmed
+kind: container
 summary: 같은 영역에서 홍보 배너·주요 소식 같은 2~5개의 보조 콘텐츠를 한 번에 하나씩 넘겨 보여 줄 때 쓴다.
 use_instead:
 - when: 항목이 6개 이상인 경우
@@ -27,6 +28,7 @@ anatomy:
   note: aria-roledescription="carousel" 과 aria-label 로 영역 이름을 준다(A11Y-025).
 - part: 자동 넘김 정지·재생 버튼
   class: carousel__rotation
+  kind: control
   element: button
   note: 자동 넘김을 쓰면 반드시 두고, 캐러셀 안 첫 번째 상호작용 요소로 마크업한다(MOTION-001). 자동 넘김을 쓰지 않으면 뺀다.
 - part: 슬라이드 영역
@@ -36,6 +38,7 @@ anatomy:
   note: 이전 버튼 · 슬라이드 묶음 · 다음 버튼을 가로로 배치해 탐색 버튼을 컨테이너 세로 가운데 좌우에 둔다(LAYOUT-040).
 - part: 이전·다음 버튼
   class: carousel__prev
+  kind: control
   element: button
   required: true
   note: 스와이프의 단일 클릭 대안이다(A11Y-017). 다음 버튼은 carousel__next. 24×24px 이상(LAYOUT-002).
@@ -56,6 +59,7 @@ anatomy:
   note: 슬라이드마다 탭 하나. 전체 수와 현재 위치를 보인다(NAV-048). 컨테이너 가운데에 둔다(LAYOUT-040).
 - part: 식별자 탭
   class: carousel__dot
+  kind: compact
   element: button[role=tab]
   required: true
 markup: |-
@@ -127,8 +131,8 @@ css: |-
     min-inline-size: var(--size-height-6);
     min-block-size: var(--size-height-6);
     padding: 0;
-    border: var(--border-width-static-regular) solid var(--color-border-gray-dark);
-    border-radius: var(--radius-medium3);
+    border: var(--border-width-variable-regular) solid var(--color-border-gray-dark);
+    border-radius: var(--radius-medium1);
     background-color: var(--color-surface-white);
     color: var(--color-icon-gray);
     font-size: var(--font-size-body-medium);

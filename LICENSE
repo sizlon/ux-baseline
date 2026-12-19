@@ -7,21 +7,22 @@ ux-baseline 라이선스
          tokens/base.css, package.json 과 그 밖의 실행 코드
 
 2. 룰·결정·규격·문서 — Creative Commons Attribution 4.0 International (CC BY 4.0)
-   대상: rules/, conflicts/, components/, schema/, dist/, docs/, tokens/*.tokens.json, tokens/build/,
+   대상: rules/, conflicts/, components/, schema/, dist/, docs/, tokens/*.tokens.json, tokens/build/, tokens/design-system.yaml,
          sources/registry.yaml, sources/extracts/KRDS-*, trials/ 의 과제·결과 기록, README.md 와 그 밖의 문서
    전문: https://creativecommons.org/licenses/by/4.0/legalcode.ko (한국어), https://creativecommons.org/licenses/by/4.0/legalcode
-   이용할 때 표시: "ux-baseline (https://github.com/ngenieer/ux-baseline), CC BY 4.0" 와 변경 여부.
+   이용할 때 표시: "ux-baseline (https://github.com/sizlon/ux-baseline), CC BY 4.0" 와 변경 여부.
    KRDS 를 바탕으로 한 부분은 KRDS 출처 표기(NOTICE.md)도 함께 한다.
 
 예외
 - sources/extracts/WCAG22-A-AA.yaml — W3C 문서 원문. W3C Document License 를 따르며 위 라이선스로 다시 허락하지 않는다.
 - tokens/vendor/krds/ — KRDS 원본(공공누리 제1유형). 출처 표기 조건은 NOTICE.md.
+- tokens/fonts/pretendard/, tokens/fonts.css — Pretendard 글꼴(SIL Open Font License 1.1). tokens/fonts/pretendard/LICENSE.txt 와 NOTICE.md.
 
 -------------------------------------------------------------------------------
 
 MIT License
 
-Copyright (c) 2026 ngenieer
+Copyright (c) 2026 Sizlon
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -45,7 +46,7 @@ SOFTWARE.
 
 Creative Commons Attribution 4.0 International (CC BY 4.0)
 
-Copyright (c) 2026 ngenieer
+Copyright (c) 2026 Sizlon
 
 룰·결정·규격·문서는 CC BY 4.0 으로 이용을 허락한다. 출처를 표시하면 상업적 이용을 포함해 복제·배포·변경할 수 있다.
 라이선스 전문(법적 효력이 있는 문서)은 위 링크의 legalcode 다.

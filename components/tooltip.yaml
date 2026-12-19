@@ -1,6 +1,7 @@
 id: tooltip
 title: 툴팁
 status: confirmed
+kind: composite
 summary: 아이콘 단독 버튼의 이름이나 컨트롤에 대한 한 문장 이하 보조 정보를, 마우스를 올리거나 키보드 초점을 줄 때 잠시 보여 준다.
 use_instead:
 - when: 말풍선 안에 링크·버튼이 필요하거나 제목·여러 문단이 필요한 설명
@@ -28,11 +29,13 @@ anatomy:
   note: 트리거와 말풍선을 묶어 말풍선 위치의 기준이 된다. 기본은 트리거 옆(가로) 배치, tooltip--vertical 은 위·아래 배치.
 - part: 트리거
   class: tooltip__trigger
+  kind: control
   element: button
   required: true
   note: 아이콘 단독 버튼이면 aria-labelledby 로 말풍선을 이름으로 쓰고, 보이는 텍스트가 있는 버튼이면 aria-describedby 로 말풍선을 설명으로 연결한다. title 속성을 쓰지 않는다(A11Y-053).
 - part: 말풍선
   class: tooltip__bubble
+  kind: overlay
   element: span
   required: true
   note: role="tooltip". 텍스트만 넣는다 — 링크·버튼 등 대화형 요소 0개(A11Y-055). 한 문장, 공백 포함 150자 이하(COPY-011, CF-029). 여러 줄 상자형은 tooltip__bubble--box.
@@ -57,7 +60,7 @@ css: |-
     min-block-size: var(--size-height-6);
     padding-inline: var(--space-padding-6);
     border: var(--border-width-variable-regular) solid var(--color-button-tertiary-border);
-    border-radius: var(--radius-medium3);
+    border-radius: var(--radius-medium1);
     background-color: var(--color-button-tertiary-fill);
     color: var(--color-text-basic);
     font-size: var(--font-size-label-medium);
@@ -114,6 +117,9 @@ css: |-
     inset-inline-start: 50%;
     transform: translateX(-50%);
   }
+  .tooltip--vertical .tooltip__bubble:dir(rtl) {
+    transform: translateX(50%);
+  }
   .tooltip--vertical .tooltip__bubble--below {
     inset-block: calc(100% + var(--space-gap-3)) auto;
   }
@@ -166,5 +172,6 @@ kit_differences:
 - KRDS 키트 아이콘 버튼은 sr-only '도움말'로 이름을 따로 주고 툴팁 문구와 다르다 — 이 규격은 아이콘 단독 버튼의 이름을 말풍선 문구 하나로 쓴다(A11Y-025, A11Y-054).
 - KRDS 툴팁 상자형 설명은 '150자 내외'다 — 이 규격은 한 문장·150자 이하로 정한다(COPY-011, CF-029).
 notes:
+- 세로형 말풍선은 inset-inline-start 50% 와 translateX 로 가운데에 둔다. translateX 는 물리 방향이라 오른쪽에서 왼쪽으로 쓰는 문서(dir="rtl")에서는 :dir(rtl) 에서 반대로 옮긴다(LAYOUT-060).
 - 상자형 최대 너비 22.5rem 은 KRDS 키트 tooltip-box max-width(36rem, 루트 62.5% 기준 360px)를 16px 루트로 옮긴 값이다. 색·반경·그림자(반전 표면, small3, 상자형 xlarge2·흰 표면, shadow3)는 KRDS 키트 값과 SHAPE-004(툴팁 shadow3)를 따랐다.
 - 가로형 말풍선은 white-space nowrap 이다. 한 문장 이하라는 COPY-011 조건을 지키면 짧은 이름·설명만 들어간다. 줄바꿈이 필요한 길이면 tooltip__bubble--box 를 쓴다.

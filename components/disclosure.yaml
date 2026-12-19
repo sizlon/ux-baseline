@@ -1,6 +1,7 @@
 id: disclosure
 title: 디스클로저
 status: confirmed
+kind: composite
 summary: 특정 정보·컨트롤·섹션에 대한 부가 설명을 기본으로 접어 두고, 필요한 사용자만 펼쳐 보게 할 때 쓴다.
 use_instead:
 - when: 작업을 마치는 데 반드시 알아야 하는 정보(자격 조건·제출 서류·마감일·수수료·오류 내용 등)
@@ -24,11 +25,13 @@ anatomy:
   note: 부가 정보를 제공하려는 대상 요소의 다음 형제로 둔다(LAYOUT-032). 페이지 로드 시 open 속성 없이 접힌 상태다(STATE-010).
 - part: 펼침 컨트롤
   class: disclosure__summary
+  kind: control
   element: summary
   required: true
   note: 브라우저가 버튼 역할과 펼침 상태를 보조기술에 전달하고 Enter·Space 로 토글한다(A11Y-025, A11Y-011). 문구는 펼쳐질 내용의 주제를 쓴다.
 - part: 내용
   class: disclosure__content
+  kind: container
   element: div
   required: true
 markup: |-
@@ -80,6 +83,12 @@ css: |-
   .disclosure[open] > .disclosure__summary::before {
     transform: rotate(45deg);
   }
+  .disclosure__summary:dir(rtl)::before {
+    transform: rotate(45deg);
+  }
+  .disclosure[open] > .disclosure__summary:dir(rtl)::before {
+    transform: rotate(-45deg);
+  }
   .disclosure__summary::-webkit-details-marker {
     display: none;
   }
@@ -125,5 +134,6 @@ rules:
 kit_differences:
 - KRDS 키트의 펼침 버튼(btn-conts-expand)은 aria-expanded·aria-controls 없이 클래스(active)로만 상태를 바꾼다 — 이 규격은 details·summary 로 상태를 보조기술에 전달한다(A11Y-025).
 notes:
+- 닫힘 꺾쇠는 글 진행 방향(inline-end)을 가리킨다. 오른쪽에서 왼쪽으로 쓰는 문서(dir="rtl")에서는 왼쪽을 가리키도록 :dir(rtl) 에서 회전 각을 반대로 한다(LAYOUT-060).
 - markup 의 disclosure-demo 섹션은 '한 섹션에 1개' 와 '대상 바로 아래' 배치를 보이기 위한 예시 틀이며 규격의 일부가 아니다.
 - 꺾쇠 아이콘은 CSS 장식이며 상태는 summary 의 네이티브 펼침 상태로 전달된다. 회전 전환 애니메이션을 넣으면 MOTION 룰(토큰·감소 모션)을 따른다.

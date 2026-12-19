@@ -48,7 +48,6 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   font-size: var(--font-size-heading-xsmall);
   font-weight: var(--font-weight-bold);
   line-height: var(--font-line-height-base);
-  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 .back-button {
@@ -58,7 +57,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   gap: var(--space-gap-1);
   min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-2);
-  border-radius: var(--radius-medium3);
+  border-radius: var(--radius-medium1);
   color: var(--color-text-basic);
   font-size: var(--font-size-label-medium);
   text-decoration: none;
@@ -72,6 +71,9 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .back-button:focus-visible {
   outline: var(--space-scale-2) solid var(--color-border-primary);
   outline-offset: var(--space-scale-1);
+}
+.back-button__icon:dir(rtl) {
+  scale: -1 1;
 }
 .back-button__icon {
   inline-size: var(--space-scale-10);

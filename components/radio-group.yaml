@@ -1,6 +1,7 @@
 id: radio-group
 title: 라디오 버튼
 status: confirmed
+kind: composite
 summary: 서로 배타적인 옵션 2~6개 중 하나만 고르게 할 때, 모든 옵션을 펼쳐 보여주는 단일 선택 그룹이다.
 use_instead:
 - when: 여러 옵션을 동시에 고를 수 있는 경우
@@ -51,6 +52,7 @@ anatomy:
   note: 같은 그룹은 같은 name 을 쓴다(FORM-027). opacity 0 으로 숨기고 원형 표시와 같은 칸·같은 크기(24px)로 겹친다. display none·visibility hidden·top/left 이동으로 숨기지 않는다(CF-051, A11Y-048).
 - part: 원형 표시
   class: radio-group__indicator
+  kind: compact
   element: span
   required: true
   note: aria-hidden 장식. 선택 상태와 키보드 초점 표시를 그린다(A11Y-016, COLOR-003).

@@ -1,6 +1,7 @@
 id: identifier
 title: 운영기관 식별자
 status: confirmed
+kind: composite
 summary: 공식 디지털 정부 서비스의 푸터 하단에서 서비스를 운영하는 기관을 로고와 안내 문구로 밝힐 때 쓴다.
 use_instead:
 - when: 운영 주체가 정부기관이 아닌 사이트
@@ -58,7 +59,6 @@ css: |-
   .identifier__text {
     color: var(--color-text-basic);
     font-size: var(--font-size-body-xsmall);
-    word-break: keep-all;
     overflow-wrap: anywhere;
   }
   @media (min-width: 768px) {

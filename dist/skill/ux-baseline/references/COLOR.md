@@ -116,7 +116,7 @@ input[type=text]{border:1px solid var(--palette-gray-10);background:var(--palett
 - 룰: color·background-color·border-color·outline-color·fill·stroke·text-decoration-color 값은 색 토큰(CSS 변수 var(--color-*))에서만 고르고 CSS에 #hex·rgb()·hsl()·색 이름을 직접 쓰지 않는다.
 - 측정 기준: 작성한 CSS에서 나열한 색 속성의 값이 var(--color-*) 또는 키워드(inherit, initial, unset, revert, currentColor, transparent, none) 중 하나다. CSS 시스템 색(Canvas, CanvasText, Highlight 등)은 @media (forced-colors: active) 블록 안의 선언에서만 쓴다(CF-064). --palette-* 원시 토큰을 컴포넌트 CSS에서 직접 쓰는 경우도 0건이다. KRDS 키트 등 외부 CSS 파일은 검사 대상 파일에서 뺀다(CF-049).
 - 판정 방법: stylelint scale-unlimited/declaration-strict-value(lint/stylelint.config.mjs)로 직접 값을 찾고, grep 'var(--palette-' 로 원시 토큰 직접 사용을 찾는다. 시스템 색은 @media (forced-colors: active) 블록 밖에서 쓰였는지 수동 또는 grep으로 확인한다. 키트 CSS는 stylelint 실행 대상(.stylelintignore)에서 뺀다.
-- 자동 검사: partial (stylelint/scale-unlimited/declaration-strict-value)
+- 자동 검사: partial (stylelint/scale-unlimited/declaration-strict-value, stylelint/ux-baseline/token-family)
 - 적용 대상: 작성한 CSS (외부 키트 CSS 제외, CF-049)
 - 예외: 외부 라이브러리·KRDS 키트 원본 CSS(CF-049)
 - 예외: 이미지·동영상 안의 색

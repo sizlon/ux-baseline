@@ -14,7 +14,8 @@ permissions:
 
 jobs:
   release:
-    runs-on: ubuntu-latest
+    # Pinned: playwright-core 1.56.1 does not support Chromium on ubuntu-latest (26.04). Unpin when playwright is upgraded.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
@@ -44,5 +45,5 @@ jobs:
           V=${{ steps.v.outputs.version }}
           npm pack
           awk -v v="$V" '$0 ~ "^## "v" " {f=1; next} /^## / {f=0} f' CHANGELOG.md > notes.md
-          printf '\n설치: `npm i -D github:ngenieer/ux-baseline#v%s` 또는 첨부한 .tgz (`npm i -D ./ux-baseline-%s.tgz`). 사용법: docs/adoption.md\n' "$V" "$V" >> notes.md
+          printf '\n설치: `npm i -D github:sizlon/ux-baseline#v%s` 또는 첨부한 .tgz (`npm i -D ./ux-baseline-%s.tgz`). 사용법: docs/adoption.md\n' "$V" "$V" >> notes.md
           gh release create "v$V" "ux-baseline-$V.tgz" --target "$GITHUB_SHA" --title "v$V" --notes-file notes.md

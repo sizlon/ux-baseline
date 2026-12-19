@@ -27,6 +27,10 @@ from pathlib import Path
 import yaml
 from jsonschema import Draft202012Validator
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import shape_check  # noqa: E402
+import ds_sync  # noqa: E402
+
 REPO = Path(__file__).resolve().parent.parent
 SCHEMA_DIR = REPO / "schema"
 
@@ -341,6 +345,13 @@ def validate(root: Path, base: str | None) -> Report:
     if comp_dir.exists():
         comp_v = load_schema("component.schema.json")
         tokens_css = root / "tokens" / "build" / "tokens.css"
+        std_path = root / "tokens" / "shape-standards.yaml"
+        shape_std = shape_check.load_standards(std_path) if std_path.exists() else None
+        shape_vals = shape_check.root_tokens(tokens_css) if tokens_css.exists() else {}
+        if shape_std is None:
+            report.error("tokens/shape-standards.yaml", "형태 기준표가 없다 — 컴포넌트 kind 를 검사할 수 없다")
+        elif set(shape_std) != set(comp_v.schema["properties"]["kind"]["enum"]):
+            report.error("tokens/shape-standards.yaml", "kinds 가 schema/component.schema.json 의 kind 목록과 다르다")
         token_names = set(re.findall(r"^\s+(--[a-z0-9_-]+):", tokens_css.read_text(encoding="utf-8"), re.M)) if tokens_css.exists() else set()
         for path in sorted(comp_dir.glob("*.yaml")):
             where = str(path.relative_to(root))
@@ -364,10 +375,21 @@ def validate(root: Path, base: str | None) -> Report:
             for rid in {x.strip("()") for x in refs}:
                 if rid in rules and rid not in data["rules"] and not rid.startswith("CF-"):
                     report.warn(where, f"본문이 {rid} 를 언급하는데 rules 목록에 없다")
+            for msg in (shape_check.check_component(data, shape_std, shape_vals) if shape_std else []):
+                report.error(where, "형태 기준표: " + msg)
             if token_names:
                 for var in re.findall(r"var\((--[a-z0-9_-]+)", data["css"]):
                     if var not in token_names:
                         report.error(where, f"CSS 가 토큰에 없는 변수 {var} 를 쓴다 (tokens/build/tokens.css)")
+
+    # --- 디자인 시스템 정본 (4단계) -------------------------------------------
+    ds_path = root / "tokens" / "design-system.yaml"
+    tokens_css = root / "tokens" / "build" / "tokens.css"
+    if ds_path.exists() and tokens_css.exists():
+        try:
+            ds_sync.build(ds_sync.load_content(ds_path), tokens_css.read_text(encoding="utf-8"), None, synced="-", ref="-")
+        except (KeyError, ValueError) as e:
+            report.error("tokens/design-system.yaml", str(e).strip("'\""))
 
     # --- ID 불변성 --------------------------------------------------------
     if base:

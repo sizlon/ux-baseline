@@ -1,0 +1,47 @@
+# 대비 게이트 설정 — scripts/contrast_gate.py 가 읽는다(build_tokens.py 가 빌드할 때마다 실행).
+# 짝(글자·아이콘·경계 ↔ 바탕)은 components/*.yaml 의 CSS 에서 뽑는다:
+#   같은 규칙 안의 color·fill·stroke·border-color 와 background-color.
+#   바탕이 없는 규칙의 글자·아이콘·경계는 아래 page_backgrounds 위에 놓인다고 본다
+#   (반전·static·on- 글자는 제외 — 그 글자는 자기 바탕과 같은 규칙에 있어야 한다).
+# 기준은 언어·브랜드와 무관하게 공통이다(WCAG 2.2 AA, KWCAG 2.2).
+
+page_backgrounds:
+  - color-surface-white
+  - color-surface-gray-subtler
+  - color-surface-gray-subtle
+
+# 모드별 최소 대비. 선명한 화면은 글자 7:1(COLOR-009).
+thresholds:
+  text: {default: 4.5, high-contrast: 7}       # COLOR-002 / COLOR-009 — color-text-*, color-link-*
+  icon: {default: 3, high-contrast: 3}         # COLOR-003 — color-icon-*
+  boundary: {default: 3, high-contrast: 3}     # COLOR-003 — 컨트롤 경계(아래 목록)
+  graphic: {default: 3, high-contrast: 3}      # COLOR-003 — 차트 색(아래 standalone)
+
+# 컨트롤을 알아보는 데 필요한 경계·표식(COLOR-003). 이 토큰이 border·background 로 쓰이면 페이지 바탕과 3:1.
+boundary_tokens:
+  - color-input-border
+  - color-input-border-error
+  - color-element-gray-dark      # 체크박스·라디오 선택 전 표식
+  - color-element-primary        # 체크박스·라디오·토글 선택 표식
+  - color-element-gray           # 토글 트랙(꺼짐)
+
+# 대비 요구에서 빠지는 토큰(비활성 — WCAG 1.4.3 예외, 장식 아이콘 채움).
+exempt_pattern: '(disabled|icon-gray-fill)'
+
+# 컴포넌트에 쓰이지 않아도 검사하는 토큰(차트 색 — 옅은 단계는 면 채움용이라 제외).
+standalone:
+  - pattern: '^color-graphic-(?!.*subtl)'
+    kind: graphic
+    backgrounds: [color-surface-white]
+
+# 알려진 미달 — 원본(KRDS) 값 그대로 둔 것. 여기 없는 미달은 빌드 실패.
+# 자동 보정은 테마가 바꿀 수 있는 모드(밝은 화면·다크)에서만 한다. 선명한 화면은 공통 모드라 보정하지 않는다.
+exceptions:
+  - {mode: high-contrast, fg: color-text-inverse-static, bg: color-action-secondary-active, reason: "KRDS 선명한 화면 원본 값(6.3:1). 페이지 이동 현재 쪽."}
+  - {mode: high-contrast, fg: color-text-inverse-static, bg: color-element-danger, reason: "KRDS 선명한 화면 원본 값(4.5:1). 긴급 공지 단계 표시."}
+  - {mode: high-contrast, fg: color-text-inverse-static, bg: color-element-information, reason: "KRDS 선명한 화면 원본 값(4.6:1). 긴급 공지 단계 표시."}
+  - {mode: high-contrast, fg: color-text-inverse-static, bg: color-element-point, reason: "KRDS 선명한 화면 원본 값(4.5:1). 숫자 배지."}
+  - {mode: light, fg: color-graphic-red, bg: color-surface-white, reason: "KRDS 원본이 두 모드 모두 palette-hc-point-20 을 가리킨다(1.8:1). 차트는 직접 레이블·패턴을 함께 쓴다."}
+  - {mode: high-contrast, fg: color-graphic-blue-dark, bg: color-surface-white, reason: "KRDS 선명한 화면 원본 값(2.5:1). 차트는 직접 레이블·패턴을 함께 쓴다."}
+  - {mode: high-contrast, fg: color-graphic-blue-darker, bg: color-surface-white, reason: "KRDS 선명한 화면 원본 값(1.8:1). 차트는 직접 레이블·패턴을 함께 쓴다."}
+  - {mode: high-contrast, fg: color-graphic-red-darker, bg: color-surface-white, reason: "KRDS 선명한 화면 원본 값(2:1). 차트는 직접 레이블·패턴을 함께 쓴다."}

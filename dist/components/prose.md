@@ -42,7 +42,6 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   font-weight: var(--font-weight-regular);
   line-height: var(--font-line-height-base);
   text-align: start;
-  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 .prose > * {
@@ -106,8 +105,8 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 
 ## 동작
 - 한 줄 길이를 전각 40자(40ic) 이하로 제한한다. 표·코드 블록은 이 블록 밖에 둔다(TYPO-031).
-- 한국어 줄바꿈은 word-break: keep-all 로 어절 단위로 하고, 긴 URL·영문 어절의 넘침은 overflow-wrap: anywhere 로 처리한다. break-all·break-word·line-break: anywhere 는 쓰지 않는다(TYPO-017, TYPO-018, TYPO-019, TYPO-020, TYPO-021).
-- word-break: auto-phrase 를 추가하려면 같은 규칙 블록에서 keep-all 다음에 선언하고 lang="ko" 를 보장한다(TYPO-024).
+- 한국어 줄바꿈은 word-break: keep-all 로 어절 단위로 하고(tokens.css 언어 팩의 :lang(ko) 에서 물려받는다 — 이 블록에서 다시 쓰지 않는다), 긴 URL·영문 어절의 넘침은 overflow-wrap: anywhere 로 처리한다. break-all·break-word·line-break: anywhere 는 쓰지 않는다(TYPO-017, TYPO-018, TYPO-019, TYPO-020, TYPO-021).
+- word-break: auto-phrase 를 추가하려면 .prose:lang(ko) 규칙 블록에 keep-all 다음에 선언한다(TYPO-024, keep-all 은 :lang(ko) 안에서만).
 - 글자 크기는 body-medium(17px, 16px 이상), 행간은 1.5(단위 없는 수)로 둔다(TYPO-003, TYPO-004, TYPO-005, TYPO-010).
 - 양쪽 정렬을 쓰지 않고 시작 정렬한다(TYPO-025). 자간은 0 으로 두고 음수 자간을 쓰지 않는다(TYPO-028).
 - text-wrap: balance 는 제목에만 쓴다(TYPO-022). 문단에 text-wrap: pretty 를 더하려면 대량 텍스트 화면의 렌더링 시간을 먼저 측정한다(TYPO-023).

@@ -1,6 +1,7 @@
 id: step-indicator
 title: 단계 표시기
 status: confirmed
+kind: feedback
 summary: 3~7단계로 나뉜 신청·입력 절차에서 전체 단계와 현재 단계, 끝난 단계를 보여 줄 때 쓴다.
 use_instead:
 - when: 사이트 계층 안의 현재 위치를 보여 주는 경우
@@ -100,6 +101,7 @@ css: |-
     color: var(--color-text-basic);
   }
   .step-indicator__item--current {
+    /* stylelint-disable-next-line ux-baseline/token-family -- 강조 막대 4px: border-width 토큰에 4px 단계가 없고 선명한 화면에서도 두께가 같아야 한다 */
     border-block-start-width: var(--space-scale-3);
     border-block-start-color: var(--color-border-primary);
     color: var(--color-text-primary);

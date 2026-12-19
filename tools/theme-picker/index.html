@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ux-baseline theme picker</title>
+<meta name="description" content="Pick a primary colour and see the 11-step palette ux-baseline generates from it, in muted, default or vivid saturation. Preview it on a sample landing page and admin screen, get accent suggestions, and copy or download the theme file.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1d1f22);--ink:light-dark(#111214,#eceef0);--mute:light-dark(#5b5f66,#9aa0a8);--line:light-dark(#cfd2d6,#33363b);--acc:#ff4f00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2{margin:0;font-weight:600;line-height:1.05}
+code,.mono{font-family:"Geist Mono",ui-monospace,monospace}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:28px 0 20px}
+header h1{font-size:clamp(32px,5vw,48px)}
+header p{margin:10px 0 0;color:var(--mute);max-width:62ch}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin-top:22px}
+.f{display:grid;gap:6px}
+.f label{font-size:13px;color:var(--mute)}
+.pick{display:flex;gap:8px;align-items:center}
+.pick input[type=color]{inline-size:48px;block-size:44px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--card)}
+.pick input[type=text],select{block-size:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--card);font-size:16px}
+.pick input[type=text]{inline-size:8.5em}
+.err{color:#c2410c;font-size:13px;min-height:1.2em}
+.hint{font-size:12px;color:var(--mute)}.hint.bad{color:#c2410c}
+.sug{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:13px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:8px;min-block-size:44px;padding:0 12px 0 6px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-size:14px;color:var(--ink)}
+.chip i{inline-size:30px;block-size:30px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgb(127 127 127/.35)}
+.sw{padding:0;inline-size:28px;block-size:28px;min-block-size:28px;border-radius:50%;border:0;overflow:hidden;margin-inline-end:2px}
+.sw i{inline-size:100%;block-size:100%;border-radius:0}
+.sw[aria-pressed=true]{box-shadow:none;outline:2px solid var(--acc);outline-offset:2px;position:relative;z-index:1}
+.sel{color:var(--ink);font-weight:500}
+.chip[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+</style>
+<header class="wrap">
+  <h1>Theme picker</h1>
+  <p>Generates a palette from one primary colour with the ux-baseline generator (algorithm version 1), in three saturation variants. It is the same calculation as the build, so the colours you pick here come out identical in your build.</p>
+  <div class="ctl">
+    <div class="f"><label for="pc" id="pcl">Primary</label>
+      <div class="pick"><input type="color" id="pcc" aria-label="Pick primary colour" value="#4f46e5"><input type="text" id="pc" value="#4f46e5" spellcheck="false" autocomplete="off"></div></div>
+    <div class="f"><label for="anc">Anchor step</label>
+      <select id="anc"><option value="500">Fixed at 500 (button = primary)</option><option value="auto">Auto (closest lightness)</option></select></div>
+    <div class="f"><label id="segl">Saturation</label><div class="seg" id="seg" role="group" aria-labelledby="segl"></div></div>
+    <div class="f"><label for="ptc" id="ptl">Accent (optional)</label>
+      <div class="pick"><input type="color" id="ptcc" aria-label="Pick accent colour" value="#f97316"><input type="text" id="ptc" value="" placeholder="none" spellcheck="false" autocomplete="off"></div></div>
+    <div class="f"><label for="nm">Theme name</label>
+      <div class="pick"><input type="text" id="nm" value="my-theme" spellcheck="false" autocomplete="off" maxlength="40" inputmode="latin" pattern="[a-z0-9-]+" aria-describedby="nmh"></div><small id="nmh" class="hint">Lowercase letters, digits and hyphens only, up to 40</small></div>
+  </div>
+  <div class="sug" id="pal" aria-label="Primary palette"></div>
+  <div class="sug" id="sug" aria-label="Accent suggestions"></div>
+  <div class="err" id="err" role="alert"></div>
+</header>
+
+<style>
+.sets{display:grid;gap:14px;padding-bottom:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{block-size:44px;padding:0 14px;border:0;background:none;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.set{cursor:default}
+.set .ramp{block-size:88px}
+.set{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;text-align:start;display:grid;gap:12px}
+.set[aria-pressed=true]{border-color:var(--acc)}
+.set h2{font-size:20px;display:flex;justify-content:space-between;align-items:baseline}
+.set h2 small{font-size:13px;font-weight:400;color:var(--mute)}
+.ramp{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));border-radius:8px;overflow:hidden;block-size:64px}
+.ramp i{display:block}
+.ramp i.a{box-shadow:inset 0 0 0 3px var(--card)}
+.tw{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));font-size:11px;color:var(--mute);text-align:center}
+.demo{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{block-size:40px;padding:0 16px;border-radius:6px;border:0;font-weight:500;display:inline-flex;align-items:center}
+.lnk{text-decoration:underline;font-size:15px}
+.cr{font-size:13px;color:var(--mute)}
+.acc{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px;border-radius:8px;background:#fff;color:#18181b;font-size:14px}
+.acc .who{inline-size:100%;font-size:12px;color:#71717a}
+.bell{position:relative;padding-inline-end:12px}
+.bell em{position:absolute;inset-block-start:-8px;inset-inline-end:-6px;min-inline-size:18px;block-size:18px;border-radius:9px;font:600 11px/18px Geist,sans-serif;text-align:center;font-style:normal;padding:0 4px}
+.tag{padding:2px 8px;border-radius:4px;font-size:13px;font-weight:500}
+.obtn{block-size:36px;padding:0 14px;border:1px solid;border-radius:6px;display:inline-flex;align-items:center;font-weight:500;background:#fff}
+.tabs{display:inline-flex;gap:14px}.tabs span{padding-block-end:4px;border-block-end:2px solid transparent;color:#71717a}.tabs .on{font-weight:500}
+.chk{display:inline-flex;gap:6px;align-items:center}.chk i{inline-size:18px;block-size:18px;border-radius:4px;display:grid;place-items:center;font:700 12px/1 sans-serif;font-style:normal}
+.inp{block-size:36px;padding:0 10px;border:1px solid;border-radius:6px;display:inline-flex;align-items:center;color:#52525b;background:#fff}
+.prog{inline-size:100%;block-size:6px;border-radius:3px;display:flex;overflow:hidden}.prog b{display:block}.prog span{flex:1}
+.row{inline-size:100%;padding:6px 10px;border-radius:4px}
+.acc mark{color:inherit;padding:0 2px;border-radius:2px}
+.cr b{color:var(--ink);font-weight:500}
+</style>
+<main class="wrap">
+  <div class="sets" id="sets"></div>
+  <p class="cr" id="ptnote"></p>
+</main>
+
+<style>
+.out{margin:22px 0 40px;background:#111214;color:#eceef0;border-radius:12px;padding:16px}
+.out .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.out h2{font-size:18px}
+.out pre{margin:0;font-size:13px;line-height:1.5;overflow-x:auto}
+.cp{block-size:44px;padding:0 18px;border-radius:8px;border:0;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+.hex{margin-top:14px;font-size:13px;color:#9aa0a8}
+.hex table{border-collapse:collapse;margin-top:6px}
+.hex td{padding:2px 10px 2px 0}
+</style>
+
+<style>
+.pg{word-break:keep-all;margin:22px 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;color:#18181b;font-size:15px}
+.pg h3{margin:0;font-size:13px;color:var(--mute);font-weight:500;padding:0 0 8px}
+.pg nav{display:flex;align-items:center;gap:18px;padding:14px 22px;border-block-end:1px solid #e4e4e7;flex-wrap:wrap}
+.pg nav b{font-size:17px;margin-inline-end:auto}
+.pg nav a{color:#52525b;text-decoration:none}
+.pg .hero{padding:40px 22px;display:grid;gap:14px;max-width:640px}
+.pg .hero h4{margin:0;font-size:clamp(26px,4vw,36px);line-height:1.15;font-weight:600}
+.pg .hero p{margin:0;color:#52525b}
+.pg .row2{display:flex;gap:10px;flex-wrap:wrap}
+.pg .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;padding:0 22px 28px}
+.pg .card{border:1px solid #e4e4e7;border-radius:12px;padding:16px;display:grid;gap:8px;box-shadow:0 1px 2px rgb(0 0 0/.05)}
+.pg .card i{inline-size:36px;block-size:36px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:600}
+.pg .card p{margin:0;color:#52525b;font-size:14px}
+.pg .band{padding:24px 22px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.pg form{display:flex;gap:10px;flex-wrap:wrap;padding:20px 22px 28px}
+.ad{display:grid;grid-template-columns:180px minmax(0,1fr);min-block-size:460px}
+@media(max-width:700px){.ad{grid-template-columns:minmax(0,1fr)}.ad aside{display:none}}
+.ad aside{background:#fafafa;border-inline-end:1px solid #e4e4e7;padding:16px 10px;display:grid;align-content:start;gap:2px}
+.ad aside b{padding:4px 10px 12px;font-size:16px}
+.ad aside a{padding:8px 10px;border-radius:6px;color:#3f3f46;text-decoration:none;font-size:14px}
+.ad main{padding:18px 20px;display:grid;gap:16px;align-content:start}
+.ad .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ad .top h5{margin:0 auto 0 0;font-size:20px;font-weight:600}
+.ad .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.ad .kpi div{border:1px solid #e4e4e7;border-radius:12px;padding:12px}
+.ad .kpi small{color:#71717a;font-size:12px;display:block}.ad .kpi strong{font-size:22px}
+.ad table{inline-size:100%;border-collapse:collapse;font-size:14px}
+.ad th{text-align:start;color:#71717a;font-weight:500;font-size:12px;padding:8px;border-block-end:1px solid #e4e4e7}
+.ad td{padding:10px 8px;border-block-end:1px solid #f4f4f5}
+.ad .st{padding:2px 8px;border-radius:999px;font-size:12px;font-weight:500}
+.ad .al{border-radius:8px;padding:10px 12px;font-size:14px;border:1px solid}
+.ad .pgn{display:flex;gap:4px}.ad .pgn span{min-inline-size:32px;block-size:32px;border-radius:6px;display:grid;place-items:center;font-size:13px;border:1px solid #e4e4e7}
+.pg footer{background:#18181b;color:#a1a1aa;padding:16px 22px;font-size:13px}
+</style>
+<section class="wrap">
+  <div class="seg" id="vw" role="group" aria-label="Sample screen" style="margin-top:22px"><button type="button" data-w="site" aria-pressed="true">Landing page</button><button type="button" data-w="admin" aria-pressed="false">Admin screen</button></div>
+  <div class="pg" id="pg" style="margin-top:10px"></div>
+  <p class="cr">Companies, people, copy and data in the samples are made up. The samples follow a 60·30·10 split: neutral background, primary for buttons, links and selection, accent only for small badges. Status colours (done, pending, rejected) are fixed in every theme.</p>
+</section>
+<section class="wrap">
+  <div class="out">
+    <div class="bar"><h2 id="outh">Theme file (themes/my-theme.theme.json)</h2><span style="display:flex;gap:8px"><button class="cp" id="cp" type="button">Copy</button><button class="cp" id="dl" type="button" style="background:#eceef0;color:#111214">Download</button></span></div>
+    <pre class="mono" id="json"></pre>
+    <div class="hex scroll" id="hex"></div>
+  </div>
+  <p class="cr">Save the file as <code>themes/&lt;name&gt;.theme.json</code> in your ux-baseline checkout and build. Steps whose contrast falls short are moved within the same colour family by the build. See <a href="../../docs/theming.md">docs/theming.md</a>.</p>
+</section>
+
+<script>
+{
+const STEPS=["5","10","20","30","40","50","60","70","80","90","95"];
+const TW=Object.fromEntries(STEPS.map(s=>[s,String(+s*10)]));
+const LT={5:.975,10:.935,20:.88,30:.81,40:.72,50:.64,60:.57,70:.5,80:.43,90:.37,95:.27};
+const RC={5:.6,10:.7,20:.8,30:.9,40:.95,50:1,60:1,70:1,80:.95,90:.9,95:.85};
+const VAR={muted:.8,default:1,vivid:1.2};
+const toLin=c=>c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4;
+const toSrgb=x=>x<=0.0031308?12.92*x:1.055*x**(1/2.4)-0.055;
+function lab(r,g,b){const l=0.4122214708*r+0.5363325363*g+0.0514459929*b,m=0.2119034982*r+0.6806995451*g+0.1073969566*b,s=0.0883024619*r+0.2817188376*g+0.6299787005*b;
+ const l_=Math.cbrt(l),m_=Math.cbrt(m),s_=Math.cbrt(s);
+ return [0.2104542553*l_+0.7936177850*m_-0.0040720468*s_,1.9779984951*l_-2.4285922050*m_+0.4505937099*s_,0.0259040371*l_+0.7827717662*m_-0.8086757660*s_];}
+function lin(L,a,b){const l_=L+0.3963377774*a+0.2158037573*b,m_=L-0.1055613458*a-0.0638541728*b,s_=L-0.0894841775*a-1.2914855480*b;
+ const l=l_*l_*l_,m=m_*m_*m_,s=s_*s_*s_;
+ return [4.0767416621*l-3.3077115913*m+0.2309699292*s,-1.2684380046*l+2.6097574011*m-0.3413193965*s,-0.0041960863*l-0.7034186147*m+1.7076147010*s];}
+const lch2lin=(L,C,H)=>{const r=H*Math.PI/180;return lin(L,C*Math.cos(r),C*Math.sin(r));};
+const inG=v=>v.every(x=>x>=-1e-9&&x<=1+1e-9);
+const hex=v=>"#"+v.map(x=>Math.floor(Math.min(1,Math.max(0,toSrgb(x)))*255+0.5).toString(16).padStart(2,"0")).join("");
+function bis(L,H,hi){let lo=0;for(let i=0;i<30;i++){const mid=(lo+hi)/2;if(inG(lch2lin(L,mid,H)))lo=mid;else hi=mid;}return lo;}
+function norm(input){let h=String(input).trim().replace(/^#/,"").toLowerCase();if(/^[0-9a-f]{3}$/.test(h))h=h.split("").map(c=>c+c).join("");if(!/^[0-9a-f]{6}$/.test(h))return null;return "#"+h;}
+function gen(input,variant,anchorOpt){
+ const h=input.replace("#","");const rgb=[0,2,4].map(i=>parseInt(h.slice(i,i+2),16)/255);
+ const base="#"+rgb.map(c=>Math.round(c*255).toString(16).padStart(2,"0")).join("");
+ const [L0,a0,b0]=lab(...rgb.map(toLin));const C0=Math.hypot(a0,b0);const H0=C0<1e-4?0:(((Math.atan2(b0,a0)*180/Math.PI)%360)+360)%360;
+ let a; if(anchorOpt==="auto"){a=STEPS.reduce((best,s)=>Math.abs(LT[s]-L0)<Math.abs(LT[best]-L0)?s:best,STEPS[0]);} else a=STEPS.includes(anchorOpt)?anchorOpt:STEPS.find(s=>TW[s]===anchorOpt);
+ const ai=STEPS.indexOf(a);const Ls={};
+ STEPS.forEach((s,i)=>{Ls[s]=i===ai?L0:i<ai?.975+(LT[s]-.975)*(L0-.975)/(LT[a]-.975):.27+(LT[s]-.27)*(L0-.27)/(LT[a]-.27);});
+ for(let i=1;i<STEPS.length;i++)if(!(Ls[STEPS[i]]<Ls[STEPS[i-1]]))throw new Error("This colour cannot sit at that anchor step. Try 'Auto'.");
+ const cm0=bis(L0,H0,0.5);const r0=cm0>0?Math.min(1,C0/cm0):0;const out={};
+ for(const s of STEPS){const rel=Math.min(1,r0*RC[s]/RC[a]*VAR[variant]);let C=rel*bis(Ls[s],H0,0.5);
+  if(s===a&&variant==="default"){out[s]=base;continue;}
+  if(!inG(lch2lin(Ls[s],C,H0)))C=bis(Ls[s],H0,C);
+  out[s]=hex(lch2lin(Ls[s],C,H0));}
+ return {anchor:a,steps:out};}
+self.uxbGen=gen;
+// WCAG contrast, truncated to one decimal (same as the build)
+const lum=h=>{const c=[1,3,5].map(i=>toLin(parseInt(h.slice(i,i+2),16)/255));return .2126*c[0]+.7152*c[1]+.0722*c[2];};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return Math.floor(((Math.max(x,y)+.05)/(Math.min(x,y)+.05))*10)/10;};
+
+const $=id=>document.getElementById(id);
+const NAMES={muted:"Muted",default:"Default",vivid:"Vivid"};
+const NOTE={muted:"chroma ×0.8",default:"base colour as is",vivid:"chroma ×1.2"};
+let pick="default",last=null;
+function pair(t,c){const p=$(t),q=$(c);q.addEventListener("input",()=>{p.value=q.value;draw();});p.addEventListener("input",()=>{const n=norm(p.value);if(n)q.value=n;draw();});}
+pair("pc","pcc");pair("ptc","ptcc");
+$("anc").addEventListener("change",draw);
+// Theme name: lowercase letters, digits and hyphens only. Capitals become lowercase; other characters are rejected.
+function cleanName(e){if(e&&e.isComposing)return;const n=$("nm"),v=n.value,c=v.toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,40);const h=$("nmh");
+ if(c!==v.toLowerCase()){h.textContent="Only lowercase letters, digits and hyphens are allowed.";h.classList.add("bad");}else{h.textContent="Lowercase letters, digits and hyphens only, up to 40";h.classList.remove("bad");}
+ if(c!==v){const pos=Math.max(0,(n.selectionStart||c.length)-(v.length-c.length));n.value=c;try{n.setSelectionRange(pos,pos)}catch(_){}}out();}
+$("nm").addEventListener("input",cleanName);$("nm").addEventListener("compositionend",cleanName);
+$("ptcc").addEventListener("input",()=>{$("ptc").value=$("ptcc").value;draw();});
+function draw(){
+ const err=$("err");err.textContent="";
+ const pc=norm($("pc").value);if(!pc){err.textContent="Enter the primary colour as #rrggbb.";return;}
+ let anc=$("anc").value;const ptRaw=$("ptc").value.trim();const pt=ptRaw?norm(ptRaw):null;
+ if(ptRaw&&!pt){err.textContent="Enter the accent as #rrggbb or leave it empty.";}
+ let sets;try{sets=Object.keys(VAR).map(v=>({v,...gen(pc,v,anc)}));}catch(e){
+  if(anc!=="auto"){$("anc").value="auto";err.textContent="This colour is too dark to fix at 500, so the anchor was switched to 'Auto'.";anc="auto";try{sets=Object.keys(VAR).map(v=>({v,...gen(pc,v,anc)}));}catch(e2){err.textContent=e2.message;return;}}
+  else{err.textContent=e.message;return;}}
+ let pts=null;if(pt){try{pts=Object.fromEntries(Object.keys(VAR).map(v=>[v,gen(pt,v,"auto")]));}catch(e){err.textContent="Accent: "+e.message;}}
+ last={pc,pt,anc,sets,pts};
+ pal(pc);sug(pc,pt);
+ $("seg").innerHTML=Object.keys(VAR).map(v=>`<button type="button" data-v="${v}" aria-pressed="${v===pick}">${NAMES[v]}</button>`).join("");
+ $("sets").innerHTML=sets.filter(s=>s.v===pick).map(s=>{
+  const f=s.steps["50"],h=s.steps["60"],lk=s.steps["60"];
+  const w=ratio(f,"#ffffff"),k=ratio(f,"#18181b");
+  const fx=fill(s.steps),onR=ratio(s.steps[fx.f],"#ffffff");
+  return `<div class="set" data-v="${s.v}">
+   <h2>${NAMES[s.v]}<small>${NOTE[s.v]}</small></h2>
+   <div class="ramp" aria-hidden="true">${STEPS.map(t=>`<i class="${t===s.anchor?"a":""}" style="background:${s.steps[t]}"></i>`).join("")}</div>
+   <div class="tw mono">${STEPS.map(t=>`<span>${TW[t]}</span>`).join("")}</div>
+   ${pts?`<div class="ramp" style="block-size:22px" aria-hidden="true">${STEPS.map(t=>`<i style="background:${pts[s.v].steps[t]}"></i>`).join("")}</div>`:""}
+   <div class="cr">White button text contrast <b>${onR}:1</b>${fx.f!=="50"?` — white text is under 4.5:1 at 500, so the button moves to ${TW[fx.f]}, as the build does`:""} · 600 text on white <b>${ratio(lk,"#ffffff")}:1</b></div>
+  </div>`;}).join("");
+ {const cur=sets.find(x=>x.v===pick);page(cur.steps,pts?pts[pick].steps:ROSE);}
+ $("ptnote").textContent=pts?"The thin strip is the accent palette (auto anchor) in the same variant.":"";
+ out();
+}
+// Primary usage sample
+// Same as the build's contrast fix: keep white button text and move the fill from step 50 to the nearest passing step (ties go lighter). Hover and pressed are one step darker each.
+function fill(p){const i0=STEPS.indexOf("50");const order=STEPS.map((s,i)=>[s,Math.abs(i-i0),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]);
+ const hit=order.find(([s])=>ratio(p[s],"#ffffff")>=4.5);const f=hit?hit[0]:"95";const i=STEPS.indexOf(f);
+ return {f,h:STEPS[Math.min(i+1,10)],pr:STEPS[Math.min(i+2,10)]};}
+function primary(p){
+ const fx=fill(p),f=p[fx.f],on="#ffffff";
+ return `<div class="acc pri"><span class="who">Primary in use · light theme preview</span>
+  <span class="btn" style="background:${f};color:${on}">Save</span><span class="btn" style="background:${p[fx.h]};color:${on}">hover</span><span class="btn" style="background:${p[fx.pr]};color:${on}">Pressed</span><span class="lnk" style="color:${p["60"]}">Learn more</span>
+  <span class="obtn" style="border-color:${p["50"]};color:${p["60"]}">Cancel</span>
+  <span class="tabs"><span class="on" style="color:${p["60"]};border-color:${p["50"]}">Active</span><span>Done</span></span>
+  <span class="chk"><i style="background:${f};color:${on}">✓</i>I agree</span>
+  <span class="inp" style="border-color:${p["50"]};box-shadow:0 0 0 3px ${p["20"]}">Typing email</span>
+  <span class="prog"><b style="background:${f};inline-size:62%"></b><span style="background:${p["10"]}"></span></span>
+  <span class="row" style="background:${p["5"]};border-inline-start:3px solid ${p["50"]}">Selected row</span>
+ </div>`;
+}
+// Sample screen switch
+let view="site";
+$("vw").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.w;document.querySelectorAll("#vw button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.w===view)));draw();});
+// Status colours are fixed regardless of theme (zinc base theme values)
+const STAT={ok:["#dcfce7","#15803d","Done"],wait:["#fef3c7","#b45309","Pending"],bad:["#fee2e2","#b91c1c","Rejected"],info:["#dbeafe","#1d4ed8","In review"]};
+function admin(p,q){
+ const fx=fill(p),f=p[fx.f];const qOn=ratio(q["60"],"#ffffff")>=4.5?"#fff":"#18181b";
+ const rows=[["#1042","Reply to website enquiry","Grace Kim","ok","Dec 18"],["#1041","Quote revision request","Leo Park","info","Dec 18"],["#1040","Check payment error","Mina Choi","bad","Dec 17"],["#1039","Create new account","Sam Lee","wait","Dec 17"],["#1038","Send monthly report","Ava Han","ok","Dec 16"]];
+ $("pg").innerHTML=`<div class="ad"><aside><b>Moa Admin</b>${["Dashboard","Requests","Customers","Reports","Settings"].map((n,i)=>`<a href="#" style="${i===1?`background:${p["5"]};color:${p["70"]};font-weight:600`:""}">${n}${i===1?` <span class="tag" style="background:${q["60"]};color:${qOn};padding:0 6px;font-size:11px;border-radius:999px">3</span>`:""}</a>`).join("")}</aside>
+ <main><div class="top"><h5>Requests</h5><span class="inp" style="border-color:#d4d4d8;min-inline-size:180px">Search requests…</span><span class="btn" style="background:${f};color:#fff">New request</span></div>
+ <div class="al" style="background:#fef2f2;border-color:#fecaca;color:#991b1b">One payment request was rejected. Please follow up with the customer.</div>
+ <div class="kpi">${[["Requests this week","128"],["Completed","96"],["Avg. handling time","4.2 h"]].map(([a,b])=>`<div><small>${a}</small><strong>${b}</strong></div>`).join("")}<div style="background:${p["5"]};border-color:${p["20"]}"><small>Goal progress</small><strong style="color:${p["70"]}">75%</strong><span class="prog" style="margin-top:6px"><b style="background:${f};inline-size:75%"></b><span style="background:${p["10"]}"></span></span></div></div>
+ <div class="scroll"><table><thead><tr><th><span class="chk"><i style="background:${f};color:#fff">−</i></span></th><th>No.</th><th>Title</th><th>Owner</th><th>Status</th><th>Date</th></tr></thead><tbody>${rows.map(([n,t,w,k,d],i)=>`<tr style="${i===1?`background:${p["5"]}`:""}"><td><span class="chk"><i style="${i===1?`background:${f};color:#fff`:"border:1px solid #a1a1aa"}">${i===1?"✓":""}</i></span></td><td>${n}</td><td><span style="color:${p["60"]};text-decoration:underline">${t}</span></td><td>${w}</td><td><span class="st" style="background:${STAT[k][0]};color:${STAT[k][1]}">${STAT[k][2]}</span></td><td>${d}</td></tr>`).join("")}</tbody></table></div>
+ <div class="top"><span class="cr" style="margin-inline-end:auto">1–5 of 128</span><span class="pgn"><span>‹</span><span style="background:${f};color:#fff;border-color:${f}">1</span><span>2</span><span>3</span><span>›</span></span></div>
+ </main></div>`;
+}
+// Landing page sample
+function page(p,q){if(view==="admin")return admin(p,q);
+ const fx=fill(p),f=p[fx.f],h=p[fx.h];
+ $("pg").innerHTML=`<nav><b>Moa</b><a href="#" style="color:#18181b">Product</a><a href="#">Pricing</a><a href="#">Customers</a><a href="#" style="color:${p["60"]};font-weight:500">Log in</a><span class="btn" style="background:${f};color:#fff">Start free</span></nav>
+ <div class="hero"><span class="tag" style="background:${q["10"]};color:${q["70"]};justify-self:start">New · December update</span>
+  <h4>Your team’s work in one place, <span style="color:${p["60"]}">faster</span></h4>
+  <p>Gather scattered documents and requests in one tidy place. Nothing to install, cancel any time.</p>
+  <div class="row2"><span class="btn" style="background:${f};color:#fff">Try free for 14 days</span><span class="obtn" style="border-color:${p["50"]};color:${p["60"]}">Talk to sales</span></div></div>
+ <div class="cards">${[["Auto sorting","Groups incoming requests by type and routes them to the right owner."],["Progress","See who is working on what, on one screen."],["Reminders","Nudges owners before a deadline arrives."]].map(([t,d],i)=>`<div class="card"><i style="background:${p["10"]};color:${p["70"]}">${i+1}</i><b>${t}</b><p>${d}</p></div>`).join("")}</div>
+ <div class="band" style="background:${p["5"]}"><b>Sign up now and your first month is free</b><span class="tag" style="background:${q["60"]};color:${ratio(q["60"],"#ffffff")>=4.5?"#fff":"#18181b"}">Limited</span><span class="lnk" style="color:${p["60"]}">Compare plans</span></div>
+ <form onsubmit="return false"><span class="inp" style="border-color:${p["50"]};box-shadow:0 0 0 3px ${p["20"]};min-inline-size:220px">Email address</span><span class="btn" style="background:${h};color:#fff">Subscribe</span></form>`;
+}
+// Accent usage sample: badge (600 fill), tag (100 bg + 700 text), highlight (200 bg)
+const ROSE={"10":"#ffe4e6","20":"#fecdd3","60":"#e11d48","70":"#be123c"};
+function accent(p){
+ const f=p["60"],on=ratio(f,"#ffffff")>=4.5?"#ffffff":"#18181b";
+ return `<div class="acc"><span class="who">Accent in use</span>
+  <span class="bell">Alerts<em style="background:${f};color:${on}">3</em></span>
+  <span class="tag" style="background:${p["10"]};color:${p["70"]}">Sale</span>
+  <span class="txt">Check the <mark style="background:${p["20"]}">applications closing today</mark></span>
+ </div>`;
+}
+// Primary palette: common base colours (mostly Tailwind 600). Clicking fills the primary field.
+const PAL=[["Black (zinc)","#18181b"],["Slate","#475569"],["Indigo","#4f46e5"],["Blue","#2563eb"],["Sky","#0284c7"],["Teal","#0d9488"],["Green","#16a34a"],["Emerald","#059669"],["Violet","#7c3aed"],["Rose","#e11d48"],["Red","#dc2626"],["Orange","#ea580c"],["Amber","#d97706"]];
+function pal(pc){const cur=PAL.find(([,h])=>h===pc);$("pal").innerHTML="Primary palette"+PAL.map(([n,h])=>`<button type="button" class="chip sw" data-p="${h}" title="${n}" aria-label="${n}" aria-pressed="${pc===h}"><i style="background:${h}"></i></button>`).join("");$("pcl").textContent="Primary · "+(cur?cur[0]:"Custom");}
+$("pal").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;$("pc").value=b.dataset.p;$("pcc").value=b.dataset.p;draw();});
+// Accent suggestions: rotate the primary hue in OKLCH. Nothing changes until one is picked.
+const SUG=[["Complement",180],["Split complement 1",150],["Split complement 2",210],["Triad",120],["Analogous",35],["Analogous (other side)",-35]];
+function sug(pc,pt){
+ const rgb=[1,3,5].map(i=>parseInt(pc.slice(i,i+2),16)/255);
+ const [,a0,b0]=lab(...rgb.map(toLin));const C0=Math.hypot(a0,b0);
+ const box=$("sug");
+ if(C0<0.02){box.innerHTML="Accent suggestions: the primary is close to grey, so there is no hue to suggest from. Enter an accent yourself.";return;}
+ const H0=(((Math.atan2(b0,a0)*180/Math.PI)%360)+360)%360;
+ const L=0.68;
+ const list=SUG.map(([n,d])=>{const H=((H0+d)%360+360)%360;const C=0.9*bis(L,H,0.5);return [n,hex(lch2lin(L,C,H))];});
+ const cur=!pt?"Default (rose)":(list.find(([,h])=>h===pt)||["Custom"])[0];
+ box.innerHTML="Accent suggestions"+list.map(([n,h])=>`<button type="button" class="chip sw" data-h="${h}" title="${n}" aria-label="${n}" aria-pressed="${pt===h}"><i style="background:${h}"></i></button>`).join("")
+  +`<button type="button" class="chip sw" data-h="" title="Default (rose)" aria-label="Default (rose)" aria-pressed="${!pt}"><i style="background:#e11d48"></i></button>`
+  ;$("ptl").textContent="Accent · "+cur;
+}
+$("sug").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const h=b.dataset.h;$("ptc").value=h;if(h)$("ptcc").value=h;draw();});
+$("seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pick=b.dataset.v;draw();});
+function out(){
+ if(!last)return;const nm=$("nm").value.replace(/^-+|-+$/g,"")||"my-theme";
+ const colors={primary:last.pc};if(last.pt)colors.point=last.pt;
+ const brand={variant:pick,colors};if(last.anc!=="auto")brand.anchor={primary:last.anc};
+ const obj={name:nm,extends:"zinc",brand,overrides:{}};
+ $("outh").textContent=`Theme file (themes/${nm}.theme.json)`;
+ $("json").textContent=JSON.stringify(obj,null,2);
+ const s=last.sets.find(x=>x.v===pick);
+ $("hex").innerHTML="Generated primary steps (reference)<table><tr>"+STEPS.map(t=>`<td>${TW[t]}</td>`).join("")+"</tr><tr class=\"mono\">"+STEPS.map(t=>`<td>${s.steps[t]}</td>`).join("")+"</tr></table>";
+}
+$("cp").addEventListener("click",async()=>{const b=$("cp");try{await navigator.clipboard.writeText($("json").textContent);b.textContent="Copied";}catch(e){b.textContent="Select and copy manually";}setTimeout(()=>b.textContent="Copy",1800);});
+$("dl").addEventListener("click",()=>{const n=($("nm").value.replace(/^-+|-+$/g,"")||"my-theme")+".theme.json";const u=URL.createObjectURL(new Blob([$("json").textContent+"\n"],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);});
+draw();
+}
+</script>
+</body>
+</html>

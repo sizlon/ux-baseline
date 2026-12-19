@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/locale-pack.schema.json",
+  "lang": "en",
+  "name": "English",
+  "font_family": ["Inter", "Pretendard", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+  "bundled_font": null,
+  "line_height": null,
+  "word_break": "normal",
+  "direction": "ltr",
+  "notes": "Inter 는 함께 넣지 않았다 — 사이트가 따로 불러오지 않으면 Pretendard(라틴 글자는 Inter 기반)나 시스템 글꼴로 보인다."
+}

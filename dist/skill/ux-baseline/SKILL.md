@@ -39,6 +39,7 @@ description: 웹 UI(HTML/CSS/컴포넌트)를 만들거나 고치거나 검토�
    - `references/components/data-table.md` — 표
    - `references/components/date-input.md` — 날짜 입력 필드
    - `references/components/disclosure.md` — 디스클로저
+   - `references/components/dropdown-menu.md` — 드롭다운 메뉴(동작 메뉴)
    - `references/components/error-summary.md` — 오류 요약
    - `references/components/feedback.md` — 사용자 피드백(만족도 평가)
    - `references/components/file-upload.md` — 파일 업로드
@@ -55,6 +56,7 @@ description: 웹 UI(HTML/CSS/컴포넌트)를 만들거나 고치거나 검토�
    - `references/components/masthead.md` — 공식 배너
    - `references/components/modal.md` — 모달
    - `references/components/pagination.md` — 페이지네이션
+   - `references/components/popover.md` — 팝오버(비모달 패널)
    - `references/components/prose.md` — 본문 텍스트 블록
    - `references/components/quantity-stepper.md` — 수량 토글
    - `references/components/radio-group.md` — 라디오 버튼
@@ -62,6 +64,7 @@ description: 웹 UI(HTML/CSS/컴포넌트)를 만들거나 고치거나 검토�
    - `references/components/resize.md` — 화면 크기 조정
    - `references/components/select.md` — 셀렉트
    - `references/components/side-navigation.md` — 사이드 메뉴
+   - `references/components/skeleton.md` — 스켈레톤
    - `references/components/skip-link.md` — 건너뛰기 링크
    - `references/components/snackbar.md` — 스낵바
    - `references/components/spinner.md` — 스피너

@@ -77,6 +77,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   color: var(--color-text-basic);
 }
 .step-indicator__item--current {
+  /* stylelint-disable-next-line ux-baseline/token-family -- 강조 막대 4px: border-width 토큰에 4px 단계가 없고 선명한 화면에서도 두께가 같아야 한다 */
   border-block-start-width: var(--space-scale-3);
   border-block-start-color: var(--color-border-primary);
   color: var(--color-text-primary);

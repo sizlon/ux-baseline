@@ -11,9 +11,13 @@ measurement:
   criteria: '컴포넌트 높이 h(px)에 대해 반경 r = min(12, 짝수올림(반올림(h × 0.125))). 예: 12→2, 20→4, 40→6, 72→10, 96→12, 120→12.'
   method: 컴포넌트별 높이와 반경 토큰 값을 표로 만들어 공식 결과와 비교한다.
 automation:
-  feasibility: none
-  checks: []
-  note: '4단계: 토큰 생성 스크립트에서 공식으로 반경 토큰을 계산·검증.'
+  feasibility: partial
+  checks:
+  - tool: stylelint
+    rule: ux-baseline/radius-by-height
+    method: 한 규칙 안의 높이 토큰(--size-height-*)과 반경 토큰을 tokens.css 값으로 계산해 공식과 다르면 경고(radius-max·50% 제외)
+  note: 컴포넌트 규격은 scripts/shape_check.py(validate.py)가 형태 기준표 tokens/shape-standards.yaml 의 kind 별로 같은 공식을 검사한다(높이를
+    다른 규칙에서 정하거나 layout-target-min 을 쓰는 경우 포함). 프로젝트 CSS 에서 높이와 반경을 다른 규칙에 쓰면 lint 로는 짝을 알 수 없다.
 rationale: 높이에 비례한 반경은 크기가 달라도 같은 형태감을 유지하게 한다.
 sources:
 - ref: KRDS

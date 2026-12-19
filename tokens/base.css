@@ -22,12 +22,18 @@ body {
   font-size: var(--font-size-body-medium);
   font-weight: var(--font-weight-regular);
   line-height: var(--font-line-height-base); /* TYPO-004 본문 행간 1.5 이상 */
+  /* 긴 URL·영문 어절이 칸을 넘지 않게 끊는다 — 모든 언어 (TYPO-019, CF-052).
+     한국어 어절 단위 줄바꿈(word-break: keep-all)은 tokens.css 의 언어 팩 :lang(ko) 블록에 있다 (TYPO-017) */
+  overflow-wrap: anywhere;
 }
 
-/* 한국어는 어절 단위로 줄바꿈하고, 긴 URL·영문은 칸을 넘지 않게 끊는다 (TYPO-017, TYPO-019, CF-052) */
-:lang(ko) {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
+/* 클래스 없는 링크도 링크 토큰 색을 쓴다 — 브라우저 기본 파랑(#0000ee)·보라는 다크·선명한 화면 바탕에서 대비가 모자란다 (COLOR-002).
+   :where() 라 우선순위가 0 이어서 컴포넌트·프로젝트 CSS 가 그대로 덮어쓴다. */
+:where(a:link) {
+  color: var(--color-link-default);
+}
+:where(a:visited) {
+  color: var(--color-link-visited);
 }
 
 img,

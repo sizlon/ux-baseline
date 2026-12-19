@@ -71,6 +71,12 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .disclosure[open] > .disclosure__summary::before {
   transform: rotate(45deg);
 }
+.disclosure__summary:dir(rtl)::before {
+  transform: rotate(45deg);
+}
+.disclosure[open] > .disclosure__summary:dir(rtl)::before {
+  transform: rotate(-45deg);
+}
 .disclosure__summary::-webkit-details-marker {
   display: none;
 }

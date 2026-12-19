@@ -1,6 +1,7 @@
 id: toggle-switch
 title: 토글 스위치
 status: confirmed
+kind: composite
 summary: 켜짐·꺼짐 두 상태를 바꾸고 그 결과가 제출 없이 바로 반영되는 설정(알림 수신 등)에 쓴다.
 use_instead:
 - when: 제출·적용 버튼을 눌러야 반영되는 선택
@@ -40,11 +41,13 @@ anatomy:
   note: 처음부터 켜짐(checked) 또는 꺼짐 상태를 가진다(FORM-044). opacity 0 으로 숨기고 트랙과 같은 칸·같은 크기(40×24px)로 겹친다. display none·visibility hidden·top/left 이동으로 숨기지 않는다(CF-051, A11Y-048).
 - part: 트랙
   class: toggle-switch__track
+  kind: compact
   element: span
   required: true
   note: aria-hidden 장식. 켜짐은 주조색, 꺼짐은 회색. 인접 배경과 3:1 이상(COLOR-003). 키보드 초점 표시를 트랙에 그린다(A11Y-016).
 - part: 핸들
   class: toggle-switch__thumb
+  kind: compact
   element: span
   required: true
   note: 켜짐이면 오른쪽, 꺼짐이면 왼쪽. 위치로 상태를 전달한다(COPY-033).
@@ -118,6 +121,9 @@ css: |-
   .toggle-switch__input:checked + .toggle-switch__track .toggle-switch__thumb {
     border-color: var(--color-element-primary);
     transform: translateX(var(--space-scale-8));
+  }
+  .toggle-switch__input:checked + .toggle-switch__track .toggle-switch__thumb:dir(rtl) {
+    transform: translateX(calc(var(--space-scale-8) * -1));
   }
   .toggle-switch__input:focus-visible + .toggle-switch__track {
     outline: var(--space-scale-2) solid var(--color-border-primary);
@@ -213,3 +219,5 @@ kit_differences:
 - KRDS 키트는 input[type=checkbox] 에 role="switch" 가 없어 체크박스로 읽힌다 — 이 규격은 role="switch" 를 준다(A11Y-025).
 - KRDS 키트는 스위치 모양(switch-toggle)을 label 안에 넣고 입력 위치와 맞추지 않는다 — 이 규격은 입력과 트랙을 같은 칸에 겹쳐 초점 표시가 트랙 위에 보이게 한다(CF-051, A11Y-016).
 - KRDS 키트는 핸들 위치를 left 값으로 옮긴다 — 이 규격은 transform 으로 옮긴다(MOTION-012).
+notes:
+- 켜면 핸들이 글 진행 방향 끝(inline-end)으로 간다. translateX 는 물리 방향이라 오른쪽에서 왼쪽으로 쓰는 문서(dir="rtl")에서는 :dir(rtl) 에서 반대로 옮긴다(LAYOUT-060).

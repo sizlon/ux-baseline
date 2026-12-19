@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ngenieer/ux-baseline/schema/source.schema.json",
+  "$id": "https://github.com/sizlon/ux-baseline/schema/source.schema.json",
   "title": "ux-baseline 출처 레지스트리",
   "type": "object",
   "additionalProperties": false,

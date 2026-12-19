@@ -96,7 +96,6 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   font-size: var(--font-size-heading-xsmall);
   font-weight: var(--font-weight-bold);
   line-height: var(--font-line-height-base);
-  word-break: keep-all;
   overflow-wrap: anywhere;
 }
 .feedback__desc,
@@ -106,7 +105,6 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   color: var(--color-text-subtle);
   font-size: var(--font-size-body-small);
   line-height: var(--font-line-height-base);
-  word-break: keep-all;
 }
 .feedback__more-title {
   color: var(--color-text-basic);
@@ -122,8 +120,8 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .feedback__button {
   min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-6);
-  border: var(--border-width-static-regular) solid var(--color-button-tertiary-border);
-  border-radius: var(--radius-medium3);
+  border: var(--border-width-variable-regular) solid var(--color-button-tertiary-border);
+  border-radius: var(--radius-medium1);
   background-color: var(--color-button-tertiary-fill);
   color: var(--color-text-basic);
   font-family: inherit;
@@ -141,7 +139,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   background-color: var(--color-button-tertiary-fill-pressed);
 }
 .feedback__rating[aria-pressed="true"] {
-  border-width: var(--border-width-static-medium);
+  border-width: var(--border-width-variable-medium);
   border-color: var(--color-border-primary);
   background-color: var(--color-surface-primary-subtler);
   color: var(--color-text-primary);
@@ -150,7 +148,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .feedback__button--primary {
   border-color: var(--color-button-primary-fill);
   background-color: var(--color-button-primary-fill);
-  color: var(--color-text-inverse-static);
+  color: var(--color-text-on-primary);
   font-weight: var(--font-weight-bold);
 }
 .feedback__button--primary:hover {
@@ -211,7 +209,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   inline-size: 100%;
   padding-block: var(--space-padding-4);
   padding-inline: var(--space-padding-6);
-  border: var(--space-scale-1) solid var(--color-input-border);
+  border: var(--border-width-variable-regular) solid var(--color-input-border);
   border-radius: var(--radius-medium3);
   background-color: var(--color-input-surface);
   color: var(--color-text-basic);

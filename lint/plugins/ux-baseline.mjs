@@ -1,6 +1,9 @@
 // ux-baseline 자체 stylelint 규칙. 내장 규칙으로 표현할 수 없는 확정 룰을 검사한다.
 // 각 규칙 이름 옆 주석의 ID가 근거 룰이다.
 import stylelint from "stylelint";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const { createPlugin, utils: { report, ruleMessages, validateOptions } } = stylelint;
 const NS = "ux-baseline";
@@ -267,8 +270,130 @@ const proseMeasure = makeRule(
   }
 );
 
+// SPACE-001 · SHAPE-001 · SHAPE-004 · MOTION-010 · COLOR-022 · TYPO-032 — 속성마다 그 종류의 토큰만 쓴다.
+// declaration-strict-value 는 "var() 인가"만 본다. 이 규칙은 "어느 토큰 계열인가"를 본다(예: 높이에 테두리 두께 토큰, 테두리에 간격 토큰 금지).
+// 이 저장소의 토큰 계열(아래 KNOWN)만 검사한다 — 프로젝트가 따로 정의한 변수는 건드리지 않는다.
+const KNOWN = /^--(border|breakpoint|color|font|gap|layout|motion|padding|palette|radius|shadow|size|space)-/;
+const SPACING = ["space-", "gap-", "padding-", "layout-"];
+const SIZE = ["size-", "space-scale-", "layout-"];
+const FAMILIES = [
+  [/^(color|background-color|border(-(top|right|bottom|left|block|inline)(-(start|end))?)?-color|outline-color|fill|stroke|text-decoration-color|caret-color|accent-color|column-rule-color)$/, ["color-"], "색"],
+  [/^border(-.*)?-radius$/, ["radius-"], "반경"],
+  [/^box-shadow$/, ["shadow-"], "그림자"],
+  [/^font-size$/, ["font-size-"], "글자 크기"],
+  [/^font-weight$/, ["font-weight-"], "글자 굵기"],
+  [/^line-height$/, ["font-line-height-"], "줄 간격"],
+  [/^font-family$/, ["font-family-"], "글꼴"],
+  [/^border(-(top|right|bottom|left|block|inline)(-(start|end))?)?-width$/, ["border-width-"], "테두리 두께"],
+  [/^border(-(top|right|bottom|left|block|inline)(-(start|end))?)?$/, ["border-width-", "color-"], "테두리"],
+  [/^outline$/, ["space-scale-", "border-width-", "color-"], "초점 외곽선"],
+  [/^outline-(width|offset)$/, ["space-scale-", "border-width-"], "초점 외곽선"],
+  [/^(min-|max-)?(block|inline)-size$|^(min-|max-)?(width|height)$|^flex-basis$/, SIZE, "크기"],
+  [/^(margin|padding|scroll-margin|scroll-padding)(-.*)?$|^(row-|column-)?gap$|^inset(-.*)?$|^(top|right|bottom|left)$/, [...SPACING, "size-"], "간격·위치"],
+  [/^(transition|animation)-(duration|delay)$/, ["motion-duration-"], "모션 시간"],
+  [/^(transition|animation)-timing-function$/, ["motion-easing-"], "모션 이징"],
+  [/^(transition|animation)$/, ["motion-"], "모션"],
+];
+const tokenFamily = makeRule(
+  "token-family",
+  {
+    palette: (p, t) => `${p}: var(${t}) — 원시 팔레트 토큰은 직접 쓰지 않는다. 의미 토큰 var(--color-*) 를 쓴다 (COLOR-022)`,
+    family: (p, t, what, allowed) => `${p}: var(${t}) — ${what}에는 ${allowed.map((a) => `--${a}*`).join(" · ")} 토큰만 쓴다 (SPACE-001·SHAPE-001·SHAPE-004·MOTION-010·TYPO-032)`,
+  },
+  ({ root, result, ruleName, msgs }) => {
+    root.walkDecls((d) => {
+      if (d.prop.startsWith("--")) return;
+      const vars = [...d.value.matchAll(/var\(\s*(--[a-z0-9-]+)/g)].map((m) => m[1]).filter((v) => KNOWN.test(v));
+      if (!vars.length) return;
+      const fam = FAMILIES.find(([re]) => re.test(d.prop));
+      for (const v of vars) {
+        if (v.startsWith("--palette-")) { report({ ruleName, result, node: d, message: msgs.palette(d.prop, v) }); continue; }
+        if (fam && !fam[1].some((a) => v.startsWith(`--${a}`))) report({ ruleName, result, node: d, message: msgs.family(d.prop, v, fam[2], fam[1]) });
+      }
+    });
+  }
+);
+
+// SHAPE-002 — 높이 토큰과 반경 토큰을 같은 규칙에 쓰면 반경 = 높이 × 0.125 를 반올림, 홀수면 다음 짝수, 12px 상한
+// 토큰 값은 tokens.css(:root)에서 읽는다(옵션 tokens 로 경로 지정). radius-max(알약)·50%(원형)·0 은 대상이 아니다.
+const PLUGIN_DIR = dirname(fileURLToPath(import.meta.url));
+const tokenCache = new Map();
+function rootTokens(path) {
+  if (tokenCache.has(path)) return tokenCache.get(path);
+  const vals = {};
+  if (existsSync(path)) {
+    const css = readFileSync(path, "utf8");
+    const m = css.match(/(^|\n):root\s*\{([^}]*)\}/);
+    for (const [, k, v] of (m ? m[2] : "").matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/g)) vals[k] = v.trim();
+  }
+  tokenCache.set(path, vals);
+  return vals;
+}
+function tokenPx(name, vals, depth = 0) {
+  const v = vals[name];
+  if (v === undefined || depth > 10) return null;
+  const ref = v.match(/^var\((--[a-z0-9-]+)\)$/);
+  if (ref) return tokenPx(ref[1], vals, depth + 1);
+  const n = v.match(/^(-?\d*\.?\d+)(rem|px)$/);
+  return n ? parseFloat(n[1]) * (n[2] === "rem" ? 16 : 1) : null;
+}
+export function shape002(heightPx) {
+  let r = Math.round(heightPx * 0.125);
+  if (r % 2) r += 1;
+  return Math.min(r, 12);
+}
+const radiusByHeight = makeRule(
+  "radius-by-height",
+  { wrong: (sel, h, r, want) => `"${sel}" 높이 ${h}px 에 반경 ${r}px — SHAPE-002 로는 ${want}px (높이 × 0.125, 반올림, 홀수면 다음 짝수, 12px 상한)` },
+  ({ root, result, ruleName, msgs, options }) => {
+    const vals = rootTokens(options.tokens || join(PLUGIN_DIR, "../../tokens/build/tokens.css"));
+    root.walkRules((r) => {
+      let h = null, rad = null, radNode = null;
+      r.each((d) => {
+        if (d.type !== "decl") return;
+        const v = d.value.trim().match(/^var\((--[a-z0-9-]+)\)$/);
+        if (/^(min-)?block-size$|^(min-)?height$/.test(d.prop) && v && /^--size-height-/.test(v[1])) h = tokenPx(v[1], vals);
+        if (d.prop === "border-radius" && v && /^--radius-/.test(v[1]) && v[1] !== "--radius-max") { rad = tokenPx(v[1], vals); radNode = d; }
+      });
+      if (h == null || rad == null) return;
+      const want = shape002(h);
+      if (rad !== want) report({ ruleName, result, node: radNode, message: msgs.wrong(r.selector, h, rad, want) });
+    });
+  }
+);
+
+// TYPO-017·TYPO-024 — 어절 단위 줄바꿈(keep-all·auto-phrase)은 한국어 범위(:lang(ko))에서만, auto-phrase 앞에는 keep-all
+// 띄어쓰기가 없는 언어(일본어·중국어 등)에 keep-all 이 걸리면 문장 전체가 한 덩어리가 되어 줄이 끊기지 않는다.
+const LANG_KO = /:lang\(\s*["']?ko(-[\w-]+)?["']?\s*\)|\[lang\|=["']?ko["']?\]/i;
+const keepAllLangKo = makeRule(
+  "keep-all-lang-ko",
+  {
+    scope: (sel, v) => `word-break: ${v} 는 한국어 범위에서만 쓴다 — "${sel}" 에 :lang(ko) 를 붙이거나 tokens.css 언어 팩(:lang(ko))에 맡긴다 (TYPO-017)`,
+    order: (sel) => `"${sel}": word-break: auto-phrase 앞에 같은 블록에서 word-break: keep-all 을 먼저 선언한다 (TYPO-024)`,
+  },
+  ({ root, result, ruleName, msgs }) => {
+    root.walkDecls("word-break", (d) => {
+      const v = d.value.trim().toLowerCase();
+      if (v !== "keep-all" && v !== "auto-phrase") return;
+      let r = d.parent;
+      while (r && r.type !== "rule") r = r.parent;
+      if (!r || !r.selectors.every((sel) => LANG_KO.test(sel))) {
+        report({ ruleName, result, node: d, message: msgs.scope(r ? r.selector : "(규칙 밖)", v) });
+      }
+      if (v === "auto-phrase") {
+        let ok = false;
+        for (let n = d.prev(); n; n = n.prev()) {
+          if (n.type === "decl" && n.prop.toLowerCase() === "word-break" && n.value.trim().toLowerCase() === "keep-all") { ok = true; break; }
+        }
+        if (!ok) report({ ruleName, result, node: d, message: msgs.order(r ? r.selector : "(규칙 밖)") });
+      }
+    });
+  }
+);
+
 export default [
   noOutlineNone, srNoHidden, srNoZero, noAnimatedPosition,
   tableNoVerticalBorder, fileNameEllipsis, menuPanelHeight, textFieldSpacing,
   radiusPercent, feedbackNotFixed, flexGridBreakWord, proseMeasure,
+  tokenFamily, radiusByHeight, keepAllLangKo,
 ];

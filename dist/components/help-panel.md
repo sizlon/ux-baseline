@@ -75,7 +75,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .help-panel {
   position: sticky;
   inset-block-start: 0;
-  inline-size: 24.375rem;
+  inline-size: var(--layout-help-panel-width);
   max-block-size: 100dvh;
   overflow-y: auto;
   padding: var(--space-padding-10);
@@ -105,6 +105,9 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   font-size: var(--font-size-heading-small);
   font-weight: var(--font-weight-bold);
 }
+.help-panel__toggle-icon:dir(rtl) {
+  scale: -1 1;
+}
 .help-panel__toggle-icon {
   inline-size: var(--size-height-3);
   block-size: var(--size-height-3);
@@ -119,7 +122,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   min-block-size: var(--size-height-5);
   padding-inline: var(--space-padding-4);
   border: var(--border-width-variable-regular) solid var(--color-button-tertiary-border);
-  border-radius: var(--radius-medium1);
+  border-radius: var(--radius-small1);
   background-color: var(--color-button-tertiary-fill);
   color: var(--color-text-basic);
   font-size: var(--font-size-label-small);
@@ -134,6 +137,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 }
 .help-panel__tab[aria-selected="true"] {
   border-color: var(--color-border-primary);
+  /* stylelint-disable-next-line ux-baseline/token-family -- 강조 막대 4px: border-width 토큰에 4px 단계가 없고 선명한 화면에서도 두께가 같아야 한다 */
   border-block-end-width: var(--space-scale-3);
   color: var(--color-text-primary);
   font-weight: var(--font-weight-bold);
@@ -194,7 +198,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   min-block-size: var(--size-height-5);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-medium1);
+  border-radius: var(--radius-small1);
   background-color: transparent;
   color: var(--color-icon-gray);
   vertical-align: middle;

@@ -1,6 +1,7 @@
 id: date-input
 title: 날짜 입력 필드
 status: confirmed
+kind: composite
 summary: 날짜 하나(예약일·방문일 등), 년·월·일로 나눈 날짜(생년월일 등), 시작일·종료일 범위를 키보드로 직접 입력받을 때 쓴다.
 use_instead:
 - when: '''5일 이내'', ''1일 후''처럼 기준일에서 상대적인 날짜를 받는 경우'
@@ -55,13 +56,15 @@ anatomy:
   note: 입력 박스와 달력 열기 버튼을 한 줄에 둔다.
 - part: 입력 박스
   class: date-input__input
+  kind: control
   element: input
   required: true
   note: type="text" inputmode="numeric". disabled·readonly 로 막지 않고 직접 입력할 수 있게 한다(A11Y-011). 본인 날짜(생년월일)는 autocomplete bday-year·bday-month·bday-day(FORM-001). 붙여넣기를 막지 않는다(FORM-018, FORM-047).
 - part: 달력 열기 버튼
   class: date-input__picker
+  kind: control
   element: button
-  note: 먼 날짜·요일이 중요한 날짜·인접 날짜와 비교해 고르는 날짜에만 둔다(FORM-049). 생년월일에는 두지 않는다(FORM-021). aria-label 에 어느 날짜의 달력인지 쓴다(COPY-003). 크기 56px(size-height-8)로 24px 이상이다(LAYOUT-002).
+  note: 먼 날짜·요일이 중요한 날짜·인접 날짜와 비교해 고르는 날짜에만 둔다(FORM-049). 생년월일에는 두지 않는다(FORM-021). aria-label 에 어느 날짜의 달력인지 쓴다(COPY-003). 크기 40px(size-height-6)로 24px 이상이다(LAYOUT-002).
 - part: 아이콘
   class: date-input__icon
   element: svg
@@ -177,10 +180,10 @@ css: |-
     flex: 1 1 auto;
     inline-size: 100%;
     min-inline-size: 0;
-    min-block-size: var(--size-height-8);
+    min-block-size: var(--size-height-6);
     padding-inline: var(--space-padding-6);
-    border: var(--space-scale-1) solid var(--color-input-border);
-    border-radius: var(--radius-medium3);
+    border: var(--border-width-variable-regular) solid var(--color-input-border);
+    border-radius: var(--radius-medium1);
     background-color: var(--color-input-surface);
     color: var(--color-text-basic);
     font-size: var(--font-size-body-medium);
@@ -203,11 +206,11 @@ css: |-
     flex: none;
     align-items: center;
     justify-content: center;
-    inline-size: var(--size-height-8);
-    block-size: var(--size-height-8);
+    inline-size: var(--size-height-6);
+    block-size: var(--size-height-6);
     padding: 0;
-    border: var(--space-scale-1) solid var(--color-button-tertiary-border);
-    border-radius: var(--radius-medium3);
+    border: var(--border-width-variable-regular) solid var(--color-button-tertiary-border);
+    border-radius: var(--radius-medium1);
     background-color: var(--color-button-tertiary-fill);
     color: var(--color-icon-gray);
     cursor: pointer;

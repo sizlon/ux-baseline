@@ -17,7 +17,7 @@ ux-baseline 확정 룰. 자동 생성 파일이다.
 - 룰: 모서리 반경은 디자인 토큰의 단계 값에서만 고르고, 같은 크기 단계에 속하거나 함께 배치되는 비슷한 크기의 컴포넌트에는 같은 반경 토큰을 쓴다.
 - 측정 기준: (1) CSS의 border-radius* 값이 var(--radius-*) 토큰, 0, 또는 완전한 원형용 토큰(radius-max) 중 하나다. (2) 같은 단계 컴포넌트는 같은 토큰을 쓴다 — KRDS 표준형: Small(칩·체크박스·라디오·스위치·태그), Medium(버튼·텍스트 입력·텍스트 영역·셀렉트·캐러셀 숫자·단계 표시기·페이지네이션), Large(카드·대화상자), Xlarge(배너·대화상자·바텀시트).
 - 판정 방법: stylelint로 값 형식을 검사하고, 컴포넌트별 반경 토큰 매핑표를 대조한다.
-- 자동 검사: partial (stylelint/scale-unlimited/declaration-strict-value)
+- 자동 검사: partial (stylelint/scale-unlimited/declaration-strict-value, stylelint/ux-baseline/token-family)
 - 적용 대상: border-radius
 - 예외: 외부 라이브러리·KRDS 키트 원본 CSS(CF-049)
 - 결정 CF-024: SPACE-001, SHAPE-001, MOTION-010을 MUST로 올린다. 색·타이포 토큰 강제 룰은 COLOR-022·TYPO-032(MUST)로 새로 만든다(4단계 토큰 정의 후). 다섯 룰 모두 프로젝트가 작성한 CSS·JS에만 적용하고, 외부 라이브러리·KRDS 키트 원본 CSS는 검사 대상에서 뺀다(CF-049).
@@ -82,7 +82,7 @@ dialog::backdrop { background: var(--color-background-dim); } /* 모달 위에 �
 - 룰: KRDS 표준형 반경은 컨테이너 높이 × 0.125를 반올림하고, 결과가 홀수면 바로 위 짝수로 올리며, 12px를 넘지 않게 한다.
 - 측정 기준: 컴포넌트 높이 h(px)에 대해 반경 r = min(12, 짝수올림(반올림(h × 0.125))). 예: 12→2, 20→4, 40→6, 72→10, 96→12, 120→12.
 - 판정 방법: 컴포넌트별 높이와 반경 토큰 값을 표로 만들어 공식 결과와 비교한다.
-- 자동 검사: none
+- 자동 검사: partial (stylelint/ux-baseline/radius-by-height)
 - 적용 대상: KRDS 표준형 스타일을 쓰는 공공 서비스
 - 예외: KRDS 확장형 스타일은 기관별 비율로 반경을 정할 수 있다(표준형 계층 구조를 참고해 일관성 유지).
 - 결정 CF-057: 계산법을 정본으로 한다. 56px·64px 컨테이너의 반경은 8px(토큰 값)이고, 표의 6px는 따르지 않는다.
@@ -105,7 +105,7 @@ dialog::backdrop { background: var(--color-background-dim); } /* 모달 위에 �
 - 룰: 그림자는 정의된 단계 토큰만 쓰고 단계를 용도에 고정한다(KRDS: 셀렉트 shadow2, 툴팁 shadow3, 모달 shadow4와 딤드, 긴급 공지 shadow2와 고도 -1 표면).
 - 측정 기준: (1) box-shadow 값이 그림자 단계 토큰(var(--shadow-1~4)) 또는 none이다. (2) 컴포넌트별 단계가 매핑표와 같다: 기본 버튼·카드 1, 드롭다운·셀렉트·메인 메뉴 2, 툴팁·패널 3, 플로팅 버튼 2(체계 선택, CF-060), 긴급 공지 2(KRDS 엘리베이션 적용 절 — 단계 설명의 '긴급 알림 4단계'는 같은 컴포넌트로 보고 적용 절을 따름, CF-060), 모달 4.
 - 판정 방법: stylelint로 값 형식을 검사하고 컴포넌트별 토큰을 매핑표와 대조한다.
-- 자동 검사: partial (stylelint/scale-unlimited/declaration-strict-value)
+- 자동 검사: partial (stylelint/scale-unlimited/declaration-strict-value, stylelint/ux-baseline/token-family)
 - 적용 대상: box-shadow, select, [role=tooltip], dialog, 긴급 공지
 - 결정 CF-060: FORM-072: aria-disabled 만 쓰고 disabled 금지, aria-disabled 상태에서 클릭·Enter·Space를 해도 값은 경계값 그대로. A11Y-039: 첫 태그를 지우면 새 첫 태그로 초점. STATE-020: 네이티브 progress 우선(html-validate prefer-native-element 와 일치). COPY-048: 아이콘 버튼 이름 툴팁은 대상 아님. SHAPE-004: 플로팅 버튼 2(KRDS에 없는 체계 선택), 긴급 공지 2, 모달 4. KRDS 그림자 단계 설명(PDF 183쪽)의 '4단계: 모달, 긴급 알림'과 엘리베이션 적용(PDF 191쪽)의 '긴급 공지 shadow2'는 같은 컴포넌트(KRDS 컴포넌트 목록에는 '긴급 알림'이 없고 '긴급 공지(Critical alerts)'만 있다)로 보고, 컴포넌트별로 지정한 적용 절(2단계)을 따른다. SPACE-001: var(--layout-screen-margin-*) 도 간격 값으로 허용.
 - 근거: 용도별 그림자 단계를 고정하면 요소의 중요도와 상호작용 우선순위가 화면 전체에서 같은 깊이로 읽힌다.

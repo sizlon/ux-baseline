@@ -1,6 +1,7 @@
 id: badge
 title: 배지
 status: confirmed
+kind: compact
 summary: 목록 항목·카드·메뉴 같은 요소에 상태·분류·개수 같은 속성을 상호작용 없이 짧은 텍스트로 강조할 때 쓴다.
 use_instead:
 - when: 사용자가 설정한 필터·정렬 조건을 보여 주고 해제하게 하는 경우처럼 클릭·삭제가 필요한 경우
@@ -28,6 +29,7 @@ anatomy:
   note: badge--danger·--warning·--success·--information·--point·--secondary·--gray 중 레이블 의미에 맞는 하나를 붙인다(COLOR-018). 주조색(primary) 변형은 없다(COLOR-017).
 - part: 숫자형 변형
   class: badge--number
+  kind: compact
   element: span
   note: 개수를 표시한다. 상한을 넘으면 '999+' 처럼 '상한+' 로 쓴다(COPY-024).
 markup: |-

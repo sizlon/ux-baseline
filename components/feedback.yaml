@@ -1,6 +1,7 @@
 id: feedback
 title: 사용자 피드백(만족도 평가)
 status: confirmed
+kind: container
 summary: 화면·기능 이용을 마친 사용자에게 만족 여부(폐쇄형 질문)를 묻고, 원하면 추가 의견 1~3개를 받는 본문 아래(또는 사이드) 영역이다.
 use_instead:
 - when: 서비스 전체에 대한 종합 의견을 여러 질문·여러 단계로 받는 경우
@@ -41,6 +42,7 @@ anatomy:
   note: aria-labelledby 로 제목을 그룹 이름으로 준다(A11Y-007). 감정 평가 2개(네·아니요) 또는 별점 5개 이하.
 - part: 평가 버튼
   class: feedback__rating
+  kind: control
   element: button
   required: true
   note: 누르면 평가를 기록하는 명시적 동작이므로 라디오가 아니라 button 을 쓴다(FORM-002). 선택한 버튼은 aria-pressed="true".
@@ -71,6 +73,7 @@ anatomy:
   note: 형식 안내는 플레이스홀더가 아니라 여기에(FORM-017). textarea 의 aria-describedby 로 연결한다.
 - part: 의견 입력
   class: feedback__textarea
+  kind: control
   element: textarea
   note: 개방형 질문은 마지막에 둔다(KRDS).
 - part: 글자 수
@@ -82,6 +85,7 @@ anatomy:
   element: div
 - part: 버튼
   class: feedback__button
+  kind: control
   element: button
   note: 추가 의견 없이 마치기(건너뛰기)와 제출(의견 보내기). 주 버튼은 feedback__button--primary.
 - part: 완료 메시지
@@ -149,7 +153,6 @@ css: |-
     font-size: var(--font-size-heading-xsmall);
     font-weight: var(--font-weight-bold);
     line-height: var(--font-line-height-base);
-    word-break: keep-all;
     overflow-wrap: anywhere;
   }
   .feedback__desc,
@@ -159,7 +162,6 @@ css: |-
     color: var(--color-text-subtle);
     font-size: var(--font-size-body-small);
     line-height: var(--font-line-height-base);
-    word-break: keep-all;
   }
   .feedback__more-title {
     color: var(--color-text-basic);
@@ -175,8 +177,8 @@ css: |-
   .feedback__button {
     min-block-size: var(--size-height-6);
     padding-inline: var(--space-padding-6);
-    border: var(--border-width-static-regular) solid var(--color-button-tertiary-border);
-    border-radius: var(--radius-medium3);
+    border: var(--border-width-variable-regular) solid var(--color-button-tertiary-border);
+    border-radius: var(--radius-medium1);
     background-color: var(--color-button-tertiary-fill);
     color: var(--color-text-basic);
     font-family: inherit;
@@ -194,7 +196,7 @@ css: |-
     background-color: var(--color-button-tertiary-fill-pressed);
   }
   .feedback__rating[aria-pressed="true"] {
-    border-width: var(--border-width-static-medium);
+    border-width: var(--border-width-variable-medium);
     border-color: var(--color-border-primary);
     background-color: var(--color-surface-primary-subtler);
     color: var(--color-text-primary);
@@ -203,7 +205,7 @@ css: |-
   .feedback__button--primary {
     border-color: var(--color-button-primary-fill);
     background-color: var(--color-button-primary-fill);
-    color: var(--color-text-inverse-static);
+    color: var(--color-text-on-primary);
     font-weight: var(--font-weight-bold);
   }
   .feedback__button--primary:hover {
@@ -264,7 +266,7 @@ css: |-
     inline-size: 100%;
     padding-block: var(--space-padding-4);
     padding-inline: var(--space-padding-6);
-    border: var(--space-scale-1) solid var(--color-input-border);
+    border: var(--border-width-variable-regular) solid var(--color-input-border);
     border-radius: var(--radius-medium3);
     background-color: var(--color-input-surface);
     color: var(--color-text-basic);

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ngenieer/ux-baseline/schema/conflict.schema.json",
+  "$id": "https://github.com/sizlon/ux-baseline/schema/conflict.schema.json",
   "title": "ux-baseline 충돌 해소 기록",
   "type": "object",
   "additionalProperties": false,

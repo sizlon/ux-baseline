@@ -1,6 +1,7 @@
 id: text-area
 title: 텍스트 영역
 status: confirmed
+kind: composite
 summary: 사유·의견·상세 설명처럼 여러 문장으로 된 텍스트를 입력받을 때 쓴다.
 use_instead:
 - when: 한 줄로 끝나는 값(이름·이메일·전화번호·검색어 등)을 받는 경우
@@ -35,6 +36,7 @@ anatomy:
   note: 무엇을 쓰는지·형식 안내는 플레이스홀더가 아니라 여기에 쓴다(FORM-017). textarea 의 aria-describedby 로 연결한다.
 - part: 텍스트 영역
   class: text-area__input
+  kind: control
   element: textarea
   required: true
   note: rows 는 예상 최대 입력 길이에 비례해 정한다(FORM-051). 글자 수 제한이 있으면 maxlength 를 준다. 복사·붙여넣기를 막지 않는다(FORM-018).
@@ -90,7 +92,7 @@ css: |-
     inline-size: 100%;
     padding-block: var(--space-padding-4);
     padding-inline: var(--space-padding-6);
-    border: var(--space-scale-1) solid var(--color-input-border);
+    border: var(--border-width-variable-regular) solid var(--color-input-border);
     border-radius: var(--radius-medium3);
     background-color: var(--color-input-surface);
     color: var(--color-text-basic);

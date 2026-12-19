@@ -1,10 +1,12 @@
 # UI/UX 기준 — 핵심 요약 (ux-baseline)
 
-이 파일은 ngenieer/ux-baseline 에서 자동 생성된다. 고치려면 룰 저장소를 고친다.
+이 파일은 sizlon/ux-baseline 에서 자동 생성된다. 고치려면 룰 저장소를 고친다.
 웹 UI를 만들거나 고칠 때 아래 MUST 룰을 지킨다. SHOULD·MAY와 상세 측정 기준·예시는 카테고리별 상세 파일을 읽는다.
 
 ## 작업 방식
-- 페이지는 `tokens.css`(디자인 토큰) → `base.css`(기본 스타일: box-sizing, 한국어 줄바꿈, 행간) → 프로젝트 CSS 순서로 불러온다.
+- 페이지는 `tokens.css`(디자인 토큰) → `base.css`(기본 스타일: box-sizing, 긴 단어 줄바꿈, 행간) → 프로젝트 CSS 순서로 불러온다. 한국어 글꼴 Pretendard 는 `fonts.css` 를 그 앞에 불러온다.
+- 언어는 `<html lang>`(언어 팩 ko·en·ja 가 글꼴·줄바꿈을 바꾼다. 한국어만 keep-all — 컴포넌트에 다시 쓰지 않는다), 글 방향은 `<html dir>`(논리 방향 속성만 쓰면 rtl 에서 저절로 뒤집힌다).
+- 색 모드: 밝은 화면·다크(시스템 설정 또는 `<html data-color-scheme="dark|light">`)·선명한 화면(`data-theme="high-contrast"`, 가장 우선). 색은 의미 토큰만 쓰면 모드가 저절로 바뀐다. 사용자 선택은 `color-scheme.js`.
 - 색·간격·글자·반경·그림자·모션 값은 디자인 토큰(CSS 변수)만 쓴다. 토큰에 없는 값을 직접 쓰지 않는다.
 - 초점 표시(outline)를 없애지 않는다. 스크립트로 초점을 옮기는 제목·영역(tabindex="-1")도 마찬가지다.
 - UI를 만든 뒤 자동 검사(axe-core, stylelint, html-validate 등)를 돌리고 위반을 고친다. "지켰다"는 자기 보고는 검증이 아니다 — 검사 결과를 보고한다.
@@ -100,8 +102,8 @@ WCAG 2.2 성공기준을 그대로 따르는 룰은 'ID 제목 (SC 번호)'만 �
 
 ## 상세 파일
 
-확정 룰 484개 (MUST 68 / SHOULD 333 / MAY 83). 카테고리별 상세: `categories/<CAT>.md`.
-- `categories/LAYOUT.md` — 레이아웃 (59개)
+확정 룰 486개 (MUST 68 / SHOULD 335 / MAY 83). 카테고리별 상세: `categories/<CAT>.md`.
+- `categories/LAYOUT.md` — 레이아웃 (60개)
 - `categories/TYPO.md` — 타이포그래피 (32개)
 - `categories/COLOR.md` — 색상·대비 (21개)
 - `categories/SPACE.md` — 간격 (3개)
@@ -109,13 +111,13 @@ WCAG 2.2 성공기준을 그대로 따르는 룰은 'ID 제목 (SC 번호)'만 �
 - `categories/NAV.md` — 내비게이션 (68개)
 - `categories/FORM.md` — 폼·입력 (76개)
 - `categories/STATE.md` — 피드백·상태 (로딩·에러·빈 화면) (43개)
-- `categories/A11Y.md` — 접근성 (57개)
+- `categories/A11Y.md` — 접근성 (58개)
 - `categories/RESP.md` — 반응형 (17개)
 - `categories/MOTION.md` — 모션 (12개)
 - `categories/COPY.md` — 문구·마이크로카피 (56개)
 - `categories/PERF.md` — 성능 체감 (16개)
 - `categories/AI.md` — AI 기능 (스트리밍·중단·재생성·출처·불확실성·오류와 답 없음 구분·검토 확정 흐름) (18개)
 
-## 컴포넌트 규격 (56개)
+## 컴포넌트 규격 (59개)
 
-아래 컴포넌트를 만들 때는 `components/<이름>.md`의 표준 마크업·CSS·키보드 동작을 그대로 쓴다: `accessible-media`(접근 가능한 미디어), `accordion`(아코디언), `back-button`(뒤로가기 버튼), `badge`(배지), `bottom-sheet`(바텀시트), `breadcrumb`(브레드크럼), `button`(버튼), `calendar`(달력), `carousel`(캐러셀), `checkbox`(체크박스), `coach-mark`(코치마크), `contextual-help`(맥락적 도움말), `critical-alert`(긴급 공지), `data-table`(표), `date-input`(날짜 입력 필드), `disclosure`(디스클로저), `error-summary`(오류 요약), `feedback`(사용자 피드백(만족도 평가)), `file-upload`(파일 업로드), `floating-button`(플로팅 버튼), `footer`(푸터), `header`(헤더), `help-panel`(도움 패널), `identifier`(운영기관 식별자), `image`(이미지), `in-page-navigation`(콘텐츠 내 탐색), `language-switcher`(언어 변경), `link`(링크), `main-menu`(메인 메뉴), `masthead`(공식 배너), `modal`(모달), `pagination`(페이지네이션), `prose`(본문 텍스트 블록), `quantity-stepper`(수량 토글), `radio-group`(라디오 버튼), `range-slider`(범위 슬라이드), `resize`(화면 크기 조정), `select`(셀렉트), `side-navigation`(사이드 메뉴), `skip-link`(건너뛰기 링크), `snackbar`(스낵바), `spinner`(스피너), `sr-only`(숨긴 콘텐츠(스크린 리더 전용 텍스트)), `step-indicator`(단계 표시기), `structured-list`(구조화 목록), `tab-bar`(탭바), `tabs`(탭), `tag`(태그), `text-area`(텍스트 영역), `text-field`(텍스트 입력 필드), `text-list`(텍스트 목록), `toast`(토스트), `toggle-switch`(토글 스위치), `tooltip`(툴팁), `tts`(음성지원), `tutorial-panel`(따라하기 패널).
+아래 컴포넌트를 만들 때는 `components/<이름>.md`의 표준 마크업·CSS·키보드 동작을 그대로 쓴다: `accessible-media`(접근 가능한 미디어), `accordion`(아코디언), `back-button`(뒤로가기 버튼), `badge`(배지), `bottom-sheet`(바텀시트), `breadcrumb`(브레드크럼), `button`(버튼), `calendar`(달력), `carousel`(캐러셀), `checkbox`(체크박스), `coach-mark`(코치마크), `contextual-help`(맥락적 도움말), `critical-alert`(긴급 공지), `data-table`(표), `date-input`(날짜 입력 필드), `disclosure`(디스클로저), `dropdown-menu`(드롭다운 메뉴(동작 메뉴)), `error-summary`(오류 요약), `feedback`(사용자 피드백(만족도 평가)), `file-upload`(파일 업로드), `floating-button`(플로팅 버튼), `footer`(푸터), `header`(헤더), `help-panel`(도움 패널), `identifier`(운영기관 식별자), `image`(이미지), `in-page-navigation`(콘텐츠 내 탐색), `language-switcher`(언어 변경), `link`(링크), `main-menu`(메인 메뉴), `masthead`(공식 배너), `modal`(모달), `pagination`(페이지네이션), `popover`(팝오버(비모달 패널)), `prose`(본문 텍스트 블록), `quantity-stepper`(수량 토글), `radio-group`(라디오 버튼), `range-slider`(범위 슬라이드), `resize`(화면 크기 조정), `select`(셀렉트), `side-navigation`(사이드 메뉴), `skeleton`(스켈레톤), `skip-link`(건너뛰기 링크), `snackbar`(스낵바), `spinner`(스피너), `sr-only`(숨긴 콘텐츠(스크린 리더 전용 텍스트)), `step-indicator`(단계 표시기), `structured-list`(구조화 목록), `tab-bar`(탭바), `tabs`(탭), `tag`(태그), `text-area`(텍스트 영역), `text-field`(텍스트 입력 필드), `text-list`(텍스트 목록), `toast`(토스트), `toggle-switch`(토글 스위치), `tooltip`(툴팁), `tts`(음성지원), `tutorial-panel`(따라하기 패널).

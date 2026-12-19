@@ -77,6 +77,9 @@ HTML·CSS·컴포넌트를 만들거나 고칠 때 이 구역을 따른다.
 
 ### 파일
 - 페이지는 \`${cfg.cssDir}/tokens.css\` → \`${cfg.cssDir}/base.css\` → 프로젝트 CSS 순서로 불러온다. 번들러를 쓰면 \`@import "ux-baseline/tokens.css";\` 로 가져와도 된다.
+- 한국어 글꼴 Pretendard(400·700)를 쓰려면 \`${cfg.cssDir}/fonts.css\` 를 tokens.css 앞에 불러온다(한글 서브셋이라 쓰인 글자의 파일만 내려받는다. SIL OFL 1.1 — \`${cfg.cssDir}/fonts/pretendard/LICENSE.txt\` 를 함께 배포한다). 불러오지 않으면 시스템 글꼴로 보인다.
+- 언어는 \`<html lang>\` 으로 정한다. 언어 팩(ko·en·ja)이 글꼴과 줄바꿈을 바꾼다 — 한국어만 어절 단위(word-break: keep-all)이고, 컴포넌트 CSS 에 keep-all 을 다시 쓰지 않는다. 영어 Inter·일본어 Noto Sans JP 는 사이트가 따로 불러온다(없으면 시스템 글꼴). 오른쪽에서 왼쪽 언어는 \`<html dir="rtl">\` — 논리 방향 속성(LAYOUT-060)만 쓰면 배치가 저절로 뒤집힌다.
+- 다크 모드는 시스템 설정을 따른다. 사용자가 고르게 하려면 \`<head>\` 에서 CSS 앞에 \`${cfg.cssDir}/color-scheme.js\` 를 동기 스크립트로 불러오고 \`uxbColorScheme.set("light" | "dark" | "system")\` 을 쓴다(새로 고칠 때 깜빡임 방지).
 - 카테고리별 상세 룰과 컴포넌트 규격(표준 마크업·CSS): \`${SKILL_DIR}/\` — \`SKILL.md\` 부터 읽는다.
 
 ${core.trim()}
@@ -88,11 +91,18 @@ function installManaged(cfg) {
   // 토큰·기본 스타일
   const cssDir = join(CWD, cfg.cssDir);
   mkdirSync(cssDir, { recursive: true });
-  for (const [src, name] of [["tokens/build/tokens.css", "tokens.css"], ["tokens/base.css", "base.css"]]) {
+  for (const [src, name] of [["tokens/build/tokens.css", "tokens.css"], ["tokens/base.css", "base.css"], ["tokens/color-scheme.js", "color-scheme.js"]]) {
     const header = `/* ux-baseline v${VERSION} — npx ux-baseline update 가 다시 쓴다. 손으로 고치지 않는다. */\n`;
     writeFileSync(join(cssDir, name), header + readFileSync(join(PKG_DIR, src), "utf8"));
     log(`  갱신  ${cfg.cssDir}/${name}`);
   }
+  // 함께 넣은 글꼴(Pretendard, SIL OFL 1.1) — fonts.css 는 머리말의 저작권 고지를 그대로 두고, 글꼴 파일·라이선스는 글꼴 폴더째 교체
+  writeFileSync(join(cssDir, "fonts.css"), `/* ux-baseline v${VERSION} — npx ux-baseline update 가 다시 쓴다. 손으로 고치지 않는다. */\n` + readFileSync(join(PKG_DIR, "tokens/fonts.css"), "utf8"));
+  for (const fam of ["pretendard"]) {  // 이 꾸러미가 넣은 글꼴 폴더만 교체한다(사이트가 fonts/ 에 둔 다른 글꼴은 건드리지 않는다)
+    rmSync(join(cssDir, "fonts", fam), { recursive: true, force: true });
+    cpSync(join(PKG_DIR, "tokens", "fonts", fam), join(cssDir, "fonts", fam), { recursive: true });
+  }
+  log(`  갱신  ${cfg.cssDir}/fonts.css, ${cfg.cssDir}/fonts/ (Pretendard, SIL OFL 1.1)`);
   // Claude 스킬 (통째로 교체)
   const skill = join(CWD, SKILL_DIR);
   rmSync(skill, { recursive: true, force: true });

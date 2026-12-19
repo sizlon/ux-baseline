@@ -1,0 +1,15 @@
+{
+  "$description": "KRDS 에 없는 의미 토큰을 이 체계가 더한다. 경로 = 통합 토큰 경로. 모든 테마에 먼저 들어가고, 테마는 값만 바꿀 수 있다(선명한 화면 값은 못 바꾼다). 다크(theme.dark)는 밝은 화면 값에서 build_tokens.py 가 만든다.",
+  "tokens": {
+    "theme.light.color.text.on-primary": {
+      "$type": "color",
+      "$value": "{palette.light.gray.0}",
+      "source": "ux-baseline: 주조색 채움(color-button-primary-fill) 위 글자. 밝은 화면은 text-inverse-static 과 같은 흰색(테마 교체 설계 결정 (나), 2026-12)"
+    },
+    "theme.high-contrast.color.text.on-primary": {
+      "$type": "color",
+      "$value": "{palette.high-contrast.gray.0}",
+      "source": "ux-baseline: 선명한 화면은 text-inverse-static 과 같은 흰색(테마 교체 설계 결정 (나), 2026-12)"
+    }
+  }
+}

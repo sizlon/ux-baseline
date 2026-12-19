@@ -1,0 +1,2109 @@
+# 디자인 시스템(claude.ai "UX Baseline design system") 내용의 정본.
+# scripts/ds_sync.py 가 이 파일 + 토큰 빌드(tokens/build/tokens.css)·tokens/fonts.css 에서 디자인 시스템의 tokens.json·tokens.css 를 만든다.
+# 값·대비 수치·기준 미달 표시·테두리 3:1 분류·팔레트 흰색/검정 대비는 생성한다. 여기에는 설명 문구와 대비를 잴 짝만 적는다.
+#   usage 자리표시: {contrast} 대비 구간(머리말 + 짝별 모드 수치) · {warn} 기준 미달 문장(없으면 빈 문자열)
+#                   {border} 테두리 3:1 이상/미만 분류 문장 · {white_black} 팔레트의 흰색·검정 대비
+#   contrast.role: fg = 이 토큰이 글자·아이콘(짝은 바탕) / bg = 이 토큰이 바탕(짝은 위에 올리는 것)
+# 토큰 빌드에 토큰을 더하면 여기에도 설명을 더해야 ds_sync.py 가 통과한다(빠진 토큰은 오류).
+name: UX Baseline
+version: 1
+themes:
+- id: light
+  name: 기본
+- id: dark
+  name: 다크
+- id: high-contrast
+  name: 선명한 화면
+groups:
+  color:
+    tokens:
+      color-background-white:
+        usage: 페이지 배경 색 — white. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-background-inverse:
+        usage: 페이지 배경 색 — inverse. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic-inverse
+      color-background-gray-subtler:
+        usage: 페이지 배경 색 — gray subtler. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-background-gray-subtle:
+        usage: 페이지 배경 색 — gray subtle. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-background-dim:
+        usage: 페이지 배경 색 — dim. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-inverse-static
+      color-surface-gray-subtler:
+        usage: 면(카드·영역 배경) 색 — gray subtler. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+          - color-text-subtle
+      color-surface-gray-subtle:
+        usage: 면(카드·영역 배경) 색 — gray subtle. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-surface-disabled:
+        usage: 면(카드·영역 배경) 색 — disabled. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-surface-primary-subtler:
+        usage: 면(카드·영역 배경) 색 — primary subtler. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-primary
+      color-surface-secondary-subtler:
+        usage: 면(카드·영역 배경) 색 — secondary subtler. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-bolder
+      color-surface-danger-subtler:
+        usage: 면(카드·영역 배경) 색 — danger subtler. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-surface-warning-subtler:
+        usage: 면(카드·영역 배경) 색 — warning subtler. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-surface-success-subtler:
+        usage: 면(카드·영역 배경) 색 — success subtler. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-surface-information-subtler:
+        usage: 면(카드·영역 배경) 색 — information subtler. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-surface-point-subtler:
+        usage: 면(카드·영역 배경) 색 — point subtler. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-surface-white:
+        usage: 면(카드·영역 배경) 색 — white. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-icon-gray
+          - color-text-basic
+      color-surface-inverse:
+        usage: 면(카드·영역 배경) 색 — inverse. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic-inverse
+      color-surface-white-static:
+        usage: 면(카드·영역 배경) 색 — white static. 모드와 관계없이 같은 값 — 모드가 바뀌어도 그대로인 면(color-surface-white-static·color-surface-inverse-static) 위에만 쓴다. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-static
+      color-surface-inverse-static:
+        usage: 면(카드·영역 배경) 색 — inverse static. 모드와 관계없이 같은 값 — 모드가 바뀌어도 그대로인 면(color-surface-white-static·color-surface-inverse-static) 위에만 쓴다. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-inverse-static
+      color-surface-white-subtle:
+        usage: 면(카드·영역 배경) 색 — white subtle. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-surface-white-subtler:
+        usage: 면(카드·영역 배경) 색 — white subtler. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-text-bolder:
+        usage: 텍스트 색 — bolder. {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+          - color-surface-secondary-subtler
+      color-text-subtle:
+        usage: 텍스트 색 — subtle. {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+          - color-action-secondary
+          - color-element-gray-light
+      color-text-disabled:
+        usage: 텍스트 색 — disabled. 비활성 텍스트(대비 요구 예외, WCAG 1.4.3). {contrast}. 비활성 텍스트는 대비 요구 예외(WCAG 1.4.3)지만 다른 단서(모양·문구)를 함께 준다.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-button-disabled-fill
+          - color-button-text-fill
+          - color-input-surface-disabled
+      color-text-disabled-on:
+        usage: 텍스트 색 — disabled on. 비활성 버튼(color-button-disabled-fill) 위 레이블. {contrast}. 비활성 텍스트는 대비 요구 예외(WCAG 1.4.3)지만 다른 단서(모양·문구)를 함께 준다.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-button-disabled-fill
+      color-text-primary:
+        usage: 텍스트 색 — primary. {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+          - color-action-primary-selected
+          - color-button-secondary-fill
+          - color-surface-primary-subtler
+      color-text-secondary:
+        usage: 텍스트 색 — secondary. {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+          - color-action-secondary-selected
+          - color-element-secondary-lighter
+      color-text-danger:
+        usage: 텍스트 색 — danger. {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+          - color-element-danger-lighter
+      color-text-warning:
+        usage: 텍스트 색 — warning. {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+          - color-element-warning-lighter
+      color-text-success:
+        usage: 텍스트 색 — success. {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+          - color-element-success-lighter
+      color-text-information:
+        usage: 텍스트 색 — information. {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+          - color-element-information-lighter
+      color-text-basic:
+        usage: 텍스트 색 — basic. {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+          - color-action-secondary
+          - color-action-white
+          - color-button-tertiary-fill
+          - color-button-text-fill
+          - color-input-surface
+          - color-surface-white-subtler
+      color-text-point:
+        usage: 텍스트 색 — point. {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+          - color-element-point-lighter
+      color-text-bolder-inverse:
+        usage: 텍스트 색 — bolder inverse. color-surface-inverse 같은 어두운 면 위 텍스트. {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-inverse
+      color-text-basic-inverse:
+        usage: 텍스트 색 — basic inverse. color-surface-inverse 같은 어두운 면 위 텍스트. {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-inverse
+          - color-background-inverse
+      color-text-subtle-inverse:
+        usage: 텍스트 색 — subtle inverse. color-surface-inverse 같은 어두운 면 위 텍스트. {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-inverse
+      color-text-inverse-static:
+        usage: 텍스트 색 — inverse static. 모드와 관계없이 같은 값 — 모드가 바뀌어도 그대로인 면(color-surface-white-static·color-surface-inverse-static) 위에만 쓴다. {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-inverse-static
+          - color-action-secondary-active
+          - color-background-dim
+          - color-element-danger
+          - color-element-information
+          - color-element-point
+      color-text-on-primary:
+        usage: 텍스트 색 — on primary. 주조색 채움(color-button-primary-fill·hover·pressed) 위 글자·아이콘. 테마가 주조색을 바꾸면 이 값도 함께 맞춘다 — 다크에서는 주조색 채움이 밝아져 어두운 글자가 된다. {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-button-primary-fill
+          - color-button-primary-fill-hover
+          - color-button-primary-fill-pressed
+      color-text-static:
+        usage: 텍스트 색 — static. 모드와 관계없이 같은 값 — 모드가 바뀌어도 그대로인 면(color-surface-white-static·color-surface-inverse-static) 위에만 쓴다. {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white-static
+          - color-element-warning
+      color-link-default:
+        usage: 링크 색 — default. 강조 링크는 가장 중요한 과업에만(COLOR-014). {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+      color-link-hover:
+        usage: 링크 색 — hover. 강조 링크는 가장 중요한 과업에만(COLOR-014). {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+      color-link-pressed:
+        usage: 링크 색 — pressed. 강조 링크는 가장 중요한 과업에만(COLOR-014). {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+      color-link-visited:
+        usage: 방문한 링크 색. KRDS 팔레트 밖 값이라 체계가 직접 정했다. {contrast}. 기준 본문 4.5:1, 선명한 화면 7:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+      color-icon-gray:
+        usage: 아이콘 색 — gray. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). {contrast}. 기준 의미 있는 아이콘 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+          - color-button-tertiary-fill
+      color-icon-gray-fill:
+        usage: 아이콘 색 — gray fill. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). {contrast}. 아이콘 안쪽 채움 — 윤곽(color-icon-gray)이 경계를 맡으므로 단독으로 정보를 전하지 않는다.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-icon-inverse:
+        usage: 아이콘 색 — inverse. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). {contrast}. 기준 의미 있는 아이콘 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-inverse
+      color-icon-primary:
+        usage: 아이콘 색 — primary. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). {contrast}. 기준 의미 있는 아이콘 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+      color-icon-secondary:
+        usage: 아이콘 색 — secondary. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). {contrast}. 기준 의미 있는 아이콘 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+      color-icon-point:
+        usage: 아이콘 색 — point. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). {contrast}. 기준 의미 있는 아이콘 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+      color-icon-danger:
+        usage: 아이콘 색 — danger. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). {contrast}. 기준 의미 있는 아이콘 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+      color-icon-warning:
+        usage: 아이콘 색 — warning. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). {contrast}. 기준 의미 있는 아이콘 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+      color-icon-success:
+        usage: 아이콘 색 — success. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). {contrast}. 기준 의미 있는 아이콘 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+      color-icon-information:
+        usage: 아이콘 색 — information. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). {contrast}. 기준 의미 있는 아이콘 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+          - color-action-secondary
+      color-icon-gray-light:
+        usage: 아이콘 색 — gray light. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). {contrast}. 기준 의미 있는 아이콘 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+          - color-surface-gray-subtle
+      color-icon-disabled:
+        usage: 아이콘 색 — disabled. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). {contrast}. 비활성 아이콘 — 대비 요구 예외.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-button-disabled-fill
+      color-icon-disabled-on:
+        usage: 아이콘 색 — disabled on. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). {contrast}. 비활성 아이콘 — 대비 요구 예외.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-icon-inverse-static:
+        usage: 아이콘 색 — inverse static. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). 모드와 관계없이 같은 값 — 모드가 바뀌어도 그대로인 면(color-surface-white-static·color-surface-inverse-static) 위에만 쓴다. {contrast}. 기준 의미 있는 아이콘 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-inverse-static
+      color-icon-primary-static:
+        usage: 아이콘 색 — primary static. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). 모드와 관계없이 같은 값 — 모드가 바뀌어도 그대로인 면(color-surface-white-static·color-surface-inverse-static) 위에만 쓴다. {contrast}. 기준 의미 있는 아이콘 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white-static
+      color-icon-secondary-static:
+        usage: 아이콘 색 — secondary static. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). 모드와 관계없이 같은 값 — 모드가 바뀌어도 그대로인 면(color-surface-white-static·color-surface-inverse-static) 위에만 쓴다. {contrast}. 기준 의미 있는 아이콘 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white-static
+      color-icon-point-static:
+        usage: 아이콘 색 — point static. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). 모드와 관계없이 같은 값 — 모드가 바뀌어도 그대로인 면(color-surface-white-static·color-surface-inverse-static) 위에만 쓴다. {contrast}. 기준 의미 있는 아이콘 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white-static
+      color-icon-danger-static:
+        usage: 아이콘 색 — danger static. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). 모드와 관계없이 같은 값 — 모드가 바뀌어도 그대로인 면(color-surface-white-static·color-surface-inverse-static) 위에만 쓴다. {contrast}. 기준 의미 있는 아이콘 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white-static
+      color-icon-warning-static:
+        usage: 아이콘 색 — warning static. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). 모드와 관계없이 같은 값 — 모드가 바뀌어도 그대로인 면(color-surface-white-static·color-surface-inverse-static) 위에만 쓴다. {contrast}. 기준 의미 있는 아이콘 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white-static
+      color-icon-success-static:
+        usage: 아이콘 색 — success static. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). 모드와 관계없이 같은 값 — 모드가 바뀌어도 그대로인 면(color-surface-white-static·color-surface-inverse-static) 위에만 쓴다. {contrast}. 기준 의미 있는 아이콘 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white-static
+      color-icon-information-static:
+        usage: 아이콘 색 — information static. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). 모드와 관계없이 같은 값 — 모드가 바뀌어도 그대로인 면(color-surface-white-static·color-surface-inverse-static) 위에만 쓴다. {contrast}. 기준 의미 있는 아이콘 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white-static
+      color-icon-gray-static:
+        usage: 아이콘 색 — gray static. 의미 있는 아이콘은 바탕과 3:1 이상(COLOR-003). 모드와 관계없이 같은 값 — 모드가 바뀌어도 그대로인 면(color-surface-white-static·color-surface-inverse-static) 위에만 쓴다. {contrast}. 기준 의미 있는 아이콘 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white-static
+      color-border-gray-light:
+        usage: 테두리 색 — gray light. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-border-gray:
+        usage: 테두리 색 — gray. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-border-secondary-light:
+        usage: 테두리 색 — secondary light. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-border-danger-light:
+        usage: 테두리 색 — danger light. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-border-danger:
+        usage: 테두리 색 — danger. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-border-warning-light:
+        usage: 테두리 색 — warning light. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-border-warning:
+        usage: 테두리 색 — warning. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-border-success-light:
+        usage: 테두리 색 — success light. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-border-success:
+        usage: 테두리 색 — success. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-border-information-light:
+        usage: 테두리 색 — information light. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-border-information:
+        usage: 테두리 색 — information. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-border-gray-dark:
+        usage: 테두리 색 — gray dark. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-border-primary:
+        usage: 테두리 색 — primary. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-border-disabled:
+        usage: 테두리 색 — disabled. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. 비활성 — 대비 요구 예외.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-border-gray-darker:
+        usage: 테두리 색 — gray darker. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-border-secondary:
+        usage: 테두리 색 — secondary. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-border-inverse:
+        usage: 테두리 색 — inverse. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-inverse
+      color-border-transparency:
+        usage: 테두리 색 — transparency. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). 투명 — 상태가 바뀌어도 크기가 그대로이게 자리만 잡는 테두리.
+      color-border-primary-light:
+        usage: 테두리 색 — primary light. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-border-point:
+        usage: 테두리 색 — point. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-border-point-light:
+        usage: 테두리 색 — point light. 컨트롤 경계는 바탕과 3:1 이상(COLOR-003). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-divider-gray-light:
+        usage: 구분선 색 — gray light. {contrast}. 구분선은 장식 — 구분선만으로 구조를 전할 때만 3:1이 필요하다.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-divider-gray:
+        usage: 구분선 색 — gray. {contrast}. 구분선은 장식 — 구분선만으로 구조를 전할 때만 3:1이 필요하다.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-divider-gray-dark:
+        usage: 구분선 색 — gray dark. {contrast}. 구분선은 장식 — 구분선만으로 구조를 전할 때만 3:1이 필요하다.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-divider-primary:
+        usage: 구분선 색 — primary. {contrast}. 구분선은 장식 — 구분선만으로 구조를 전할 때만 3:1이 필요하다.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-divider-secondary-light:
+        usage: 구분선 색 — secondary light. {contrast}. 구분선은 장식 — 구분선만으로 구조를 전할 때만 3:1이 필요하다.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-divider-secondary:
+        usage: 구분선 색 — secondary. {contrast}. 구분선은 장식 — 구분선만으로 구조를 전할 때만 3:1이 필요하다.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-divider-error:
+        usage: 구분선 색 — error. {contrast}. 구분선은 장식 — 구분선만으로 구조를 전할 때만 3:1이 필요하다.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-divider-primary-light:
+        usage: 구분선 색 — primary light. {contrast}. 구분선은 장식 — 구분선만으로 구조를 전할 때만 3:1이 필요하다.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-divider-inverse:
+        usage: 구분선 색 — inverse. {contrast}. 구분선은 장식 — 구분선만으로 구조를 전할 때만 3:1이 필요하다.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-inverse
+      color-divider-gray-darker:
+        usage: 구분선 색 — gray darker. {contrast}. 구분선은 장식 — 구분선만으로 구조를 전할 때만 3:1이 필요하다.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-divider-point:
+        usage: 구분선 색 — point. {contrast}. 구분선은 장식 — 구분선만으로 구조를 전할 때만 3:1이 필요하다.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-input-border:
+        usage: 입력 필드 색 — border. 팔레트 단계 밖 값(#8b8b94, zinc-400 과 500 사이) — 흰 바탕 3:1 이상을 지키는 가장 옅은 회색으로 정했다. {contrast}. 기준 입력 경계 3:1(COLOR-003).{warn}
+        contrast:
+          role: fg
+          with:
+          - color-input-surface
+          - color-surface-white
+      color-input-border-disabled:
+        usage: 입력 필드 색 — border disabled. {contrast}. 비활성 — 대비 요구 예외.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-input-surface-disabled
+      color-input-border-active:
+        usage: 입력 필드 색 — border active. {contrast}. 기준 입력 경계 3:1(COLOR-003).{warn}
+        contrast:
+          role: fg
+          with:
+          - color-input-surface
+          - color-surface-white
+      color-input-border-error:
+        usage: 입력 필드 색 — border error. {contrast}. 기준 입력 경계 3:1(COLOR-003).{warn}
+        contrast:
+          role: fg
+          with:
+          - color-input-surface
+          - color-surface-white
+      color-input-surface:
+        usage: 입력 필드 색 — surface. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-input-surface-disabled:
+        usage: 입력 필드 색 — surface disabled. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-disabled
+      color-button-primary-fill:
+        usage: 버튼 색 — primary fill. 상태는 같은 색 계열 명도 단계로만 바꾼다(COLOR-007). {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-on-primary
+      color-button-primary-fill-hover:
+        usage: 버튼 색 — primary fill hover. 상태는 같은 색 계열 명도 단계로만 바꾼다(COLOR-007). {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-on-primary
+      color-button-primary-fill-pressed:
+        usage: 버튼 색 — primary fill pressed. 상태는 같은 색 계열 명도 단계로만 바꾼다(COLOR-007). {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-on-primary
+      color-button-secondary-fill:
+        usage: 버튼 색 — secondary fill. 상태는 같은 색 계열 명도 단계로만 바꾼다(COLOR-007). {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-primary
+      color-button-secondary-fill-hover:
+        usage: 버튼 색 — secondary fill hover. 상태는 같은 색 계열 명도 단계로만 바꾼다(COLOR-007). {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-primary
+      color-button-secondary-fill-pressed:
+        usage: 버튼 색 — secondary fill pressed. 상태는 같은 색 계열 명도 단계로만 바꾼다(COLOR-007). {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-primary
+      color-button-secondary-border:
+        usage: 버튼 색 — secondary border. 상태는 같은 색 계열 명도 단계로만 바꾼다(COLOR-007). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-button-tertiary-fill:
+        usage: 버튼 색 — tertiary fill. 상태는 같은 색 계열 명도 단계로만 바꾼다(COLOR-007). {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-icon-gray
+          - color-text-basic
+      color-button-tertiary-fill-hover:
+        usage: 버튼 색 — tertiary fill hover. 상태는 같은 색 계열 명도 단계로만 바꾼다(COLOR-007). {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-icon-gray
+          - color-text-basic
+      color-button-tertiary-fill-pressed:
+        usage: 버튼 색 — tertiary fill pressed. 상태는 같은 색 계열 명도 단계로만 바꾼다(COLOR-007). {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-icon-gray
+          - color-text-basic
+      color-button-tertiary-border:
+        usage: 버튼 색 — tertiary border. 상태는 같은 색 계열 명도 단계로만 바꾼다(COLOR-007). {contrast}. {border}{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+          - color-surface-gray-subtler
+      color-button-disabled-fill:
+        usage: 버튼 색 — disabled fill. 상태는 같은 색 계열 명도 단계로만 바꾼다(COLOR-007). {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-icon-disabled
+          - color-text-disabled
+          - color-text-disabled-on
+      color-button-text-fill-hover:
+        usage: 버튼 색 — text fill hover. 상태는 같은 색 계열 명도 단계로만 바꾼다(COLOR-007). {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+          - color-text-disabled
+      color-button-text-fill-pressed:
+        usage: 버튼 색 — text fill pressed. 상태는 같은 색 계열 명도 단계로만 바꾼다(COLOR-007). {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+          - color-text-disabled
+      color-button-text-fill:
+        usage: 버튼 색 — text fill. 상태는 같은 색 계열 명도 단계로만 바꾼다(COLOR-007). {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+          - color-text-disabled
+      color-button-text-border:
+        usage: 버튼 색 — text border. 상태는 같은 색 계열 명도 단계로만 바꾼다(COLOR-007). 투명 — 상태가 바뀌어도 크기가 그대로이게 자리만 잡는 테두리.
+      color-button-disabled-border:
+        usage: 버튼 색 — disabled border. 상태는 같은 색 계열 명도 단계로만 바꾼다(COLOR-007). {contrast}. 비활성 — 대비 요구 예외.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-action-white:
+        usage: 목록·메뉴 항목 같은 상호작용 면의 상태 색 — white. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-action-primary:
+        usage: 목록·메뉴 항목 같은 상호작용 면의 상태 색 — primary. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-action-primary-hover:
+        usage: 목록·메뉴 항목 같은 상호작용 면의 상태 색 — primary hover. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-action-primary-pressed:
+        usage: 목록·메뉴 항목 같은 상호작용 면의 상태 색 — primary pressed. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-action-secondary:
+        usage: 목록·메뉴 항목 같은 상호작용 면의 상태 색 — secondary. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-icon-information
+          - color-text-basic
+          - color-text-subtle
+      color-action-secondary-hover:
+        usage: 목록·메뉴 항목 같은 상호작용 면의 상태 색 — secondary hover. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-icon-information
+          - color-text-basic
+          - color-text-subtle
+      color-action-secondary-pressed:
+        usage: 목록·메뉴 항목 같은 상호작용 면의 상태 색 — secondary pressed. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-icon-information
+          - color-text-basic
+          - color-text-subtle
+      color-action-secondary-selected:
+        usage: 목록·메뉴 항목 같은 상호작용 면의 상태 색 — secondary selected. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-secondary
+      color-action-secondary-on:
+        usage: 목록·메뉴 항목 같은 상호작용 면의 상태 색 — secondary on. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-action-secondary-on-hover:
+        usage: 목록·메뉴 항목 같은 상호작용 면의 상태 색 — secondary on hover. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-action-secondary-on-pressed:
+        usage: 목록·메뉴 항목 같은 상호작용 면의 상태 색 — secondary on pressed. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-action-secondary-on-selected:
+        usage: 목록·메뉴 항목 같은 상호작용 면의 상태 색 — secondary on selected. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-action-secondary-active:
+        usage: 목록·메뉴 항목 같은 상호작용 면의 상태 색 — secondary active. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-inverse-static
+      color-action-primary-active:
+        usage: 목록·메뉴 항목 같은 상호작용 면의 상태 색 — primary active. {contrast}. 기준 현재 위치 표식 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-action-disabled:
+        usage: 목록·메뉴 항목 같은 상호작용 면의 상태 색 — disabled. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-action-primary-selected:
+        usage: 목록·메뉴 항목 같은 상호작용 면의 상태 색 — primary selected. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-primary
+      color-element-disabled-light:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — disabled light. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-element-disabled-dark:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — disabled dark. {contrast}. 기준 점·막대 같은 의미 있는 표식 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-element-gray-lighter:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — gray lighter. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-element-gray-light:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — gray light. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-subtle
+      color-element-gray:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — gray. {contrast}. 기준 점·막대 같은 의미 있는 표식 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-element-primary-lighter:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — primary lighter. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-element-primary-light:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — primary light. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-element-primary:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — primary. {contrast}. 기준 점·막대 같은 의미 있는 표식 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-element-secondary-lighter:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — secondary lighter. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-secondary
+      color-element-secondary-light:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — secondary light. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-element-secondary:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — secondary. {contrast}. 기준 점·막대 같은 의미 있는 표식 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-element-point-lighter:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — point lighter. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-point
+      color-element-point-light:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — point light. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-basic
+      color-element-point:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — point. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-inverse-static
+      color-element-danger-lighter:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — danger lighter. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-danger
+      color-element-danger:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — danger. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-inverse-static
+      color-element-warning-lighter:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — warning lighter. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-warning
+      color-element-warning:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — warning. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-static
+      color-element-success-lighter:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — success lighter. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-success
+      color-element-success:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — success. {contrast}. 기준 점·막대 같은 의미 있는 표식 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-element-information-lighter:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — information lighter. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-information
+      color-element-information:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — information. {contrast}. 기준 글자 4.5:1(선명한 화면 7:1), 아이콘 3:1.{warn}
+        contrast:
+          role: bg
+          with:
+          - color-text-inverse-static
+      color-element-inverse:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — inverse. {contrast}. 기준 점·막대 같은 의미 있는 표식 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-inverse
+      color-element-gray-dark:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — gray dark. {contrast}. 기준 점·막대 같은 의미 있는 표식 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-element-inverse-static:
+        usage: 작은 그래픽 요소(점·막대·배지 바탕 등) 색 — inverse static. 모드와 관계없이 같은 값 — 모드가 바뀌어도 그대로인 면(color-surface-white-static·color-surface-inverse-static) 위에만 쓴다. {contrast}. 기준 표식 3:1.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-inverse-static
+      color-graphic-blue-subtler:
+        usage: 차트·도식용 그래픽 색 — blue subtler. {contrast}. 옅은 단계 — 넓은 면 채움용. 경계나 단독 표식에는 진한 단계를 쓴다.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-graphic-blue-subtle:
+        usage: 차트·도식용 그래픽 색 — blue subtle. {contrast}. 옅은 단계 — 넓은 면 채움용. 경계나 단독 표식에는 진한 단계를 쓴다.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-graphic-blue:
+        usage: 차트·도식용 그래픽 색 — blue. {contrast}. 기준 차트 표식 3:1.{warn} 색만으로 계열을 구분하지 않는다(패턴·직접 레이블 함께).
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-graphic-blue-dark:
+        usage: 차트·도식용 그래픽 색 — blue dark. {contrast}. 기준 차트 표식 3:1.{warn} 색만으로 계열을 구분하지 않는다(패턴·직접 레이블 함께).
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-graphic-blue-darker:
+        usage: 차트·도식용 그래픽 색 — blue darker. {contrast}. 기준 차트 표식 3:1.{warn} 색만으로 계열을 구분하지 않는다(패턴·직접 레이블 함께).
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-graphic-red-subtler:
+        usage: 차트·도식용 그래픽 색 — red subtler. {contrast}. 옅은 단계 — 넓은 면 채움용. 경계나 단독 표식에는 진한 단계를 쓴다.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-graphic-red-subtle:
+        usage: 차트·도식용 그래픽 색 — red subtle. {contrast}. 옅은 단계 — 넓은 면 채움용. 경계나 단독 표식에는 진한 단계를 쓴다.{warn}
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-graphic-red:
+        usage: 차트·도식용 그래픽 색 — red. {contrast}. 기준 차트 표식 3:1.{warn} 색만으로 계열을 구분하지 않는다(패턴·직접 레이블 함께).
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-graphic-red-dark:
+        usage: 차트·도식용 그래픽 색 — red dark. {contrast}. 기준 차트 표식 3:1.{warn} 색만으로 계열을 구분하지 않는다(패턴·직접 레이블 함께).
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-graphic-red-darker:
+        usage: 차트·도식용 그래픽 색 — red darker. {contrast}. 기준 차트 표식 3:1.{warn} 색만으로 계열을 구분하지 않는다(패턴·직접 레이블 함께).
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-graphic-brand:
+        usage: 차트·도식용 그래픽 색 — brand. {contrast}. 기준 차트 표식 3:1.{warn} 색만으로 계열을 구분하지 않는다(패턴·직접 레이블 함께).
+        contrast:
+          role: fg
+          with:
+          - color-surface-white
+      color-alpha-base100:
+        usage: 반투명 덧칠·그림자 색 — base100. 비활성 표현에는 쓰지 않는다(COLOR-006).
+      color-alpha-base50:
+        usage: 반투명 덧칠·그림자 색 — base50. 비활성 표현에는 쓰지 않는다(COLOR-006).
+      color-alpha-base25:
+        usage: 반투명 덧칠·그림자 색 — base25. 비활성 표현에는 쓰지 않는다(COLOR-006).
+      color-alpha-base0:
+        usage: 반투명 덧칠·그림자 색 — base0. 비활성 표현에는 쓰지 않는다(COLOR-006).
+      color-alpha-inverse100:
+        usage: 반투명 덧칠·그림자 색 — inverse100. 비활성 표현에는 쓰지 않는다(COLOR-006).
+      color-alpha-inverse50:
+        usage: 반투명 덧칠·그림자 색 — inverse50. 비활성 표현에는 쓰지 않는다(COLOR-006).
+      color-alpha-inverse25:
+        usage: 반투명 덧칠·그림자 색 — inverse25. 비활성 표현에는 쓰지 않는다(COLOR-006).
+      color-alpha-inverse0:
+        usage: 반투명 덧칠·그림자 색 — inverse0. 비활성 표현에는 쓰지 않는다(COLOR-006).
+      color-alpha-base75:
+        usage: 반투명 덧칠·그림자 색 — base75. 비활성 표현에는 쓰지 않는다(COLOR-006).
+      color-alpha-inverse75:
+        usage: 반투명 덧칠·그림자 색 — inverse75. 비활성 표현에는 쓰지 않는다(COLOR-006).
+      color-alpha-inverse10:
+        usage: 반투명 덧칠·그림자 색 — inverse10. 비활성 표현에는 쓰지 않는다(COLOR-006).
+      color-alpha-base10:
+        usage: 반투명 덧칠·그림자 색 — base10. 비활성 표현에는 쓰지 않는다(COLOR-006).
+      color-alpha-shadow1:
+        usage: 반투명 덧칠·그림자 색 — shadow1. 비활성 표현에는 쓰지 않는다(COLOR-006).
+      color-alpha-shadow2:
+        usage: 반투명 덧칠·그림자 색 — shadow2. 비활성 표현에는 쓰지 않는다(COLOR-006).
+      color-alpha-shadow3:
+        usage: 반투명 덧칠·그림자 색 — shadow3. 비활성 표현에는 쓰지 않는다(COLOR-006).
+      palette-primary-5:
+        usage: 원시 팔레트 — 주조색(거의 검정) 단계 = Tailwind zinc-50(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-primary-10:
+        usage: 원시 팔레트 — 주조색(거의 검정) 단계 = Tailwind zinc-100(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-primary-20:
+        usage: 원시 팔레트 — 주조색(거의 검정) 단계 = Tailwind zinc-200(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-primary-30:
+        usage: 원시 팔레트 — 주조색(거의 검정) 단계 = Tailwind zinc-300(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-primary-40:
+        usage: 원시 팔레트 — 주조색(거의 검정) 단계 = Tailwind zinc-500(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-primary-50:
+        usage: 원시 팔레트 — 주조색(거의 검정) 단계 = Tailwind zinc-900(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-primary-60:
+        usage: 원시 팔레트 — 주조색(거의 검정) 단계 = Tailwind zinc-800(shadcn/ui 재스타일). hover·pressed 단계(60·70)는 50보다 밝아진다. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-primary-70:
+        usage: 원시 팔레트 — 주조색(거의 검정) 단계 = Tailwind zinc-700(shadcn/ui 재스타일). hover·pressed 단계(60·70)는 50보다 밝아진다. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-primary-80:
+        usage: 원시 팔레트 — 주조색(거의 검정) 단계 = Tailwind zinc-950(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-primary-90:
+        usage: 원시 팔레트 — 주조색(거의 검정) 단계 = Tailwind zinc-950(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-primary-95:
+        usage: 원시 팔레트 — 주조색(거의 검정) 단계 = Tailwind zinc-950(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-secondary-5:
+        usage: 원시 팔레트 — 보조색(슬레이트) 단계 = Tailwind slate-50(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-secondary-10:
+        usage: 원시 팔레트 — 보조색(슬레이트) 단계 = Tailwind slate-100(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-secondary-20:
+        usage: 원시 팔레트 — 보조색(슬레이트) 단계 = Tailwind slate-200(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-secondary-30:
+        usage: 원시 팔레트 — 보조색(슬레이트) 단계 = Tailwind slate-300(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-secondary-40:
+        usage: 원시 팔레트 — 보조색(슬레이트) 단계 = Tailwind slate-400(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-secondary-50:
+        usage: 원시 팔레트 — 보조색(슬레이트) 단계 = Tailwind slate-500(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-secondary-60:
+        usage: 원시 팔레트 — 보조색(슬레이트) 단계 = Tailwind slate-600(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-secondary-70:
+        usage: 원시 팔레트 — 보조색(슬레이트) 단계 = Tailwind slate-700(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-secondary-80:
+        usage: 원시 팔레트 — 보조색(슬레이트) 단계 = Tailwind slate-800(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-secondary-90:
+        usage: 원시 팔레트 — 보조색(슬레이트) 단계 = Tailwind slate-900(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-secondary-95:
+        usage: 원시 팔레트 — 보조색(슬레이트) 단계 = Tailwind slate-950(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-gray-0:
+        usage: 원시 팔레트 — 회색 단계 = 흰색(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-gray-5:
+        usage: 원시 팔레트 — 회색 단계 = Tailwind zinc-50(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-gray-10:
+        usage: 원시 팔레트 — 회색 단계 = Tailwind zinc-100(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-gray-20:
+        usage: 원시 팔레트 — 회색 단계 = Tailwind zinc-200(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-gray-30:
+        usage: 원시 팔레트 — 회색 단계 = Tailwind zinc-300(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-gray-40:
+        usage: 원시 팔레트 — 회색 단계 = Tailwind zinc-400(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-gray-50:
+        usage: 원시 팔레트 — 회색 단계 = Tailwind zinc-500(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-gray-60:
+        usage: 원시 팔레트 — 회색 단계 = Tailwind zinc-600(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-gray-70:
+        usage: 원시 팔레트 — 회색 단계 = Tailwind zinc-700(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-gray-80:
+        usage: 원시 팔레트 — 회색 단계 = Tailwind zinc-800(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-gray-90:
+        usage: 원시 팔레트 — 회색 단계 = Tailwind zinc-900(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-gray-95:
+        usage: 원시 팔레트 — 회색 단계 = Tailwind zinc-950(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-gray-100:
+        usage: 원시 팔레트 — 회색 단계 = 검정(KRDS 값 그대로). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-alpha-black100:
+        usage: KRDS 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-alpha-black75:
+        usage: KRDS 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-alpha-black50:
+        usage: KRDS 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-alpha-black25:
+        usage: KRDS 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-alpha-black10:
+        usage: KRDS 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-alpha-black0:
+        usage: KRDS 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-alpha-white100:
+        usage: KRDS 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-alpha-white75:
+        usage: KRDS 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-alpha-white50:
+        usage: KRDS 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-alpha-white25:
+        usage: KRDS 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-alpha-white10:
+        usage: KRDS 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-alpha-white0:
+        usage: KRDS 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-danger-5:
+        usage: 원시 팔레트 — 위험·오류 단계 = Tailwind red-50(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-danger-10:
+        usage: 원시 팔레트 — 위험·오류 단계 = Tailwind red-100(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-danger-20:
+        usage: 원시 팔레트 — 위험·오류 단계 = Tailwind red-200(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-danger-30:
+        usage: 원시 팔레트 — 위험·오류 단계 = Tailwind red-300(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-danger-40:
+        usage: 원시 팔레트 — 위험·오류 단계 = Tailwind red-400(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-danger-50:
+        usage: 원시 팔레트 — 위험·오류 단계 = Tailwind red-500(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-danger-60:
+        usage: 원시 팔레트 — 위험·오류 단계 = Tailwind red-600(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-danger-70:
+        usage: 원시 팔레트 — 위험·오류 단계 = Tailwind red-700(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-danger-80:
+        usage: 원시 팔레트 — 위험·오류 단계 = Tailwind red-800(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-danger-90:
+        usage: 원시 팔레트 — 위험·오류 단계 = Tailwind red-900(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-danger-95:
+        usage: 원시 팔레트 — 위험·오류 단계 = Tailwind red-950(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-information-5:
+        usage: 원시 팔레트 — 정보 단계 = Tailwind blue-50(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-information-10:
+        usage: 원시 팔레트 — 정보 단계 = Tailwind blue-100(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-information-20:
+        usage: 원시 팔레트 — 정보 단계 = Tailwind blue-200(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-information-30:
+        usage: 원시 팔레트 — 정보 단계 = Tailwind blue-300(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-information-40:
+        usage: 원시 팔레트 — 정보 단계 = Tailwind blue-400(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-information-50:
+        usage: 원시 팔레트 — 정보 단계 = Tailwind blue-500(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-information-60:
+        usage: 원시 팔레트 — 정보 단계 = Tailwind blue-600(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-information-70:
+        usage: 원시 팔레트 — 정보 단계 = Tailwind blue-700(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-information-80:
+        usage: 원시 팔레트 — 정보 단계 = Tailwind blue-800(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-information-90:
+        usage: 원시 팔레트 — 정보 단계 = Tailwind blue-900(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-information-95:
+        usage: 원시 팔레트 — 정보 단계 = Tailwind blue-950(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-warning-5:
+        usage: 원시 팔레트 — 경고 단계 = Tailwind amber-50(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-warning-10:
+        usage: 원시 팔레트 — 경고 단계 = Tailwind amber-100(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-warning-20:
+        usage: 원시 팔레트 — 경고 단계 = Tailwind amber-200(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-warning-30:
+        usage: 원시 팔레트 — 경고 단계 = Tailwind amber-300(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-warning-40:
+        usage: 원시 팔레트 — 경고 단계 = Tailwind amber-400(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-warning-50:
+        usage: 원시 팔레트 — 경고 단계 = Tailwind amber-500(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-warning-60:
+        usage: 원시 팔레트 — 경고 단계 = Tailwind amber-600(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-warning-70:
+        usage: 원시 팔레트 — 경고 단계 = Tailwind amber-700(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-warning-80:
+        usage: 원시 팔레트 — 경고 단계 = Tailwind amber-800(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-warning-90:
+        usage: 원시 팔레트 — 경고 단계 = Tailwind amber-900(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-warning-95:
+        usage: 원시 팔레트 — 경고 단계 = Tailwind amber-950(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-success-5:
+        usage: 원시 팔레트 — 성공 단계 = Tailwind green-50(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-success-10:
+        usage: 원시 팔레트 — 성공 단계 = Tailwind green-100(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-success-20:
+        usage: 원시 팔레트 — 성공 단계 = Tailwind green-200(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-success-30:
+        usage: 원시 팔레트 — 성공 단계 = Tailwind green-300(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-success-40:
+        usage: 원시 팔레트 — 성공 단계 = Tailwind green-400(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-success-50:
+        usage: 원시 팔레트 — 성공 단계 = Tailwind green-500(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-success-60:
+        usage: 원시 팔레트 — 성공 단계 = Tailwind green-600(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-success-70:
+        usage: 원시 팔레트 — 성공 단계 = Tailwind green-700(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-success-80:
+        usage: 원시 팔레트 — 성공 단계 = Tailwind green-800(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-success-90:
+        usage: 원시 팔레트 — 성공 단계 = Tailwind green-900(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-success-95:
+        usage: 원시 팔레트 — 성공 단계 = Tailwind green-950(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-point-5:
+        usage: 원시 팔레트 — 강조(point, 로즈) 단계 = Tailwind rose-50(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-point-10:
+        usage: 원시 팔레트 — 강조(point, 로즈) 단계 = Tailwind rose-100(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-point-20:
+        usage: 원시 팔레트 — 강조(point, 로즈) 단계 = Tailwind rose-200(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-point-30:
+        usage: 원시 팔레트 — 강조(point, 로즈) 단계 = Tailwind rose-300(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-point-40:
+        usage: 원시 팔레트 — 강조(point, 로즈) 단계 = Tailwind rose-400(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-point-50:
+        usage: 원시 팔레트 — 강조(point, 로즈) 단계 = Tailwind rose-500(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-point-60:
+        usage: 원시 팔레트 — 강조(point, 로즈) 단계 = Tailwind rose-600(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-point-70:
+        usage: 원시 팔레트 — 강조(point, 로즈) 단계 = Tailwind rose-700(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-point-80:
+        usage: 원시 팔레트 — 강조(point, 로즈) 단계 = Tailwind rose-800(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-point-90:
+        usage: 원시 팔레트 — 강조(point, 로즈) 단계 = Tailwind rose-900(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-point-95:
+        usage: 원시 팔레트 — 강조(point, 로즈) 단계 = Tailwind rose-950(shadcn/ui 재스타일). 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-graphic-10:
+        usage: KRDS 원시 팔레트 — 그래픽(차트) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-graphic-30:
+        usage: KRDS 원시 팔레트 — 그래픽(차트) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-graphic-50:
+        usage: KRDS 원시 팔레트 — 그래픽(차트) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-graphic-70:
+        usage: KRDS 원시 팔레트 — 그래픽(차트) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-graphic-90:
+        usage: KRDS 원시 팔레트 — 그래픽(차트) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-gray-0:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 회색 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-gray-5:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 회색 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-gray-10:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 회색 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-gray-20:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 회색 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-gray-30:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 회색 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-gray-40:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 회색 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-gray-50:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 회색 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-gray-60:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 회색 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-gray-70:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 회색 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-gray-80:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 회색 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-gray-90:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 회색 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-gray-95:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 회색 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-gray-100:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 회색 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-primary-5:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 주조색(파랑) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-primary-10:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 주조색(파랑) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-primary-20:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 주조색(파랑) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-primary-30:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 주조색(파랑) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-primary-40:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 주조색(파랑) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-primary-50:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 주조색(파랑) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-primary-60:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 주조색(파랑) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-primary-70:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 주조색(파랑) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-primary-80:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 주조색(파랑) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-primary-90:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 주조색(파랑) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-primary-95:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 주조색(파랑) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-secondary-5:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 보조색(남색) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-secondary-10:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 보조색(남색) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-secondary-20:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 보조색(남색) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-secondary-30:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 보조색(남색) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-secondary-40:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 보조색(남색) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-secondary-50:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 보조색(남색) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-secondary-60:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 보조색(남색) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-secondary-70:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 보조색(남색) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-secondary-80:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 보조색(남색) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-secondary-90:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 보조색(남색) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-secondary-95:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 보조색(남색) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-point-5:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 강조(point, 빨강) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-point-10:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 강조(point, 빨강) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-point-20:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 강조(point, 빨강) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-point-30:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 강조(point, 빨강) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-point-40:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 강조(point, 빨강) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-point-50:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 강조(point, 빨강) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-point-60:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 강조(point, 빨강) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-point-70:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 강조(point, 빨강) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-point-80:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 강조(point, 빨강) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-point-90:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 강조(point, 빨강) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-point-95:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 강조(point, 빨강) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-danger-5:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 위험·오류 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-danger-10:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 위험·오류 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-danger-20:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 위험·오류 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-danger-30:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 위험·오류 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-danger-40:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 위험·오류 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-danger-50:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 위험·오류 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-danger-60:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 위험·오류 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-danger-70:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 위험·오류 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-danger-80:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 위험·오류 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-danger-90:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 위험·오류 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-danger-95:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 위험·오류 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-warning-5:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 경고 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-warning-10:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 경고 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-warning-20:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 경고 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-warning-30:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 경고 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-warning-40:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 경고 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-warning-50:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 경고 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-warning-60:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 경고 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-warning-70:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 경고 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-warning-80:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 경고 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-warning-90:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 경고 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-warning-95:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 경고 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-success-5:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 성공 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-success-10:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 성공 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-success-20:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 성공 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-success-30:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 성공 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-success-40:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 성공 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-success-50:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 성공 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-success-60:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 성공 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-success-70:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 성공 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-success-80:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 성공 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-success-90:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 성공 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-success-95:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 성공 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-information-5:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 정보 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-information-10:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 정보 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-information-20:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 정보 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-information-30:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 정보 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-information-40:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 정보 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-information-50:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 정보 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-information-60:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 정보 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-information-70:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 정보 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-information-80:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 정보 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-information-90:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 정보 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-information-95:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 정보 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-alpha-black100:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-alpha-black75:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-hc-alpha-black50:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-hc-alpha-black25:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-hc-alpha-black10:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-hc-alpha-black0:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-hc-alpha-white100:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-alpha-white75:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-hc-alpha-white50:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-hc-alpha-white25:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-hc-alpha-white10:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-hc-alpha-white0:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 투명도 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022).
+      palette-hc-graphic-10:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 그래픽(차트) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-graphic-30:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 그래픽(차트) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-graphic-50:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 그래픽(차트) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-graphic-70:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 그래픽(차트) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+      palette-hc-graphic-90:
+        usage: KRDS 선명한 화면(고대비) 모드용 원시 팔레트 — 그래픽(차트) 단계. 화면 CSS에서 직접 쓰지 않고 color-* 의미 토큰을 거쳐 쓴다(COLOR-022). {white_black}.
+  spacing:
+    note: KRDS number 원시 단계와 gap·padding 의미 단계. 1rem = 16px.
+    tokens:
+      space-scale-0:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-1:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-2:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-3:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-4:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-5:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-6:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-7:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-8:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-9:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-10:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-11:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-12:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-13:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-14:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-15:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-16:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-17:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-18:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-19:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-20:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-21:
+        usage: KRDS 원시 간격 단계(number). 화면 CSS에서는 space-gap-*·space-padding-* 를 먼저 고른다(SPACE-001).
+      space-scale-max:
+        usage: 반경 최댓값(알약 모양)용 큰 수 — radius-max 가 쓴다.
+      space-gap-1:
+        usage: 요소 사이 간격(gap·margin). 숫자가 클수록 넓다(SPACE-001).
+      space-gap-2:
+        usage: 요소 사이 간격(gap·margin). 숫자가 클수록 넓다(SPACE-001).
+      space-gap-3:
+        usage: 요소 사이 간격(gap·margin). 숫자가 클수록 넓다(SPACE-001).
+      space-gap-4:
+        usage: 요소 사이 간격(gap·margin). 숫자가 클수록 넓다(SPACE-001).
+      space-gap-5:
+        usage: 요소 사이 간격(gap·margin). 숫자가 클수록 넓다(SPACE-001).
+      space-gap-6:
+        usage: 요소 사이 간격(gap·margin). 숫자가 클수록 넓다(SPACE-001).
+      space-gap-7:
+        usage: 요소 사이 간격(gap·margin). 숫자가 클수록 넓다(SPACE-001).
+      space-gap-8:
+        usage: 요소 사이 간격(gap·margin). 숫자가 클수록 넓다(SPACE-001).
+      space-gap-9:
+        usage: 요소 사이 간격(gap·margin). 숫자가 클수록 넓다(SPACE-001).
+      space-gap-10:
+        usage: 요소 사이 간격(gap·margin). 숫자가 클수록 넓다(SPACE-001).
+      space-gap-11:
+        usage: 요소 사이 간격(gap·margin). 숫자가 클수록 넓다(SPACE-001).
+      space-gap-12:
+        usage: 요소 사이 간격(gap·margin). 숫자가 클수록 넓다(SPACE-001).
+      space-padding-1:
+        usage: 요소 안쪽 여백(padding). 숫자가 클수록 넓다(SPACE-001).
+      space-padding-2:
+        usage: 요소 안쪽 여백(padding). 숫자가 클수록 넓다(SPACE-001).
+      space-padding-3:
+        usage: 요소 안쪽 여백(padding). 숫자가 클수록 넓다(SPACE-001).
+      space-padding-4:
+        usage: 요소 안쪽 여백(padding). 숫자가 클수록 넓다(SPACE-001).
+      space-padding-5:
+        usage: 요소 안쪽 여백(padding). 숫자가 클수록 넓다(SPACE-001).
+      space-padding-6:
+        usage: 요소 안쪽 여백(padding). 숫자가 클수록 넓다(SPACE-001).
+      space-padding-7:
+        usage: 요소 안쪽 여백(padding). 숫자가 클수록 넓다(SPACE-001).
+      space-padding-8:
+        usage: 요소 안쪽 여백(padding). 숫자가 클수록 넓다(SPACE-001).
+      space-padding-9:
+        usage: 요소 안쪽 여백(padding). 숫자가 클수록 넓다(SPACE-001).
+      space-padding-10:
+        usage: 요소 안쪽 여백(padding). 숫자가 클수록 넓다(SPACE-001).
+  radius:
+    tokens:
+      radius-xsmall1:
+        usage: 모서리 반경 — 아주 작은 요소(체크 표시·배지 점). 같은 크기 단계의 컴포넌트는 같은 반경을 쓴다(SHAPE-001).
+      radius-xsmall2:
+        usage: 모서리 반경 — 아주 작은 요소(체크 표시·배지 점). 같은 크기 단계의 컴포넌트는 같은 반경을 쓴다(SHAPE-001).
+      radius-xsmall3:
+        usage: 모서리 반경 — 아주 작은 요소(체크 표시·배지 점). 같은 크기 단계의 컴포넌트는 같은 반경을 쓴다(SHAPE-001).
+      radius-small1:
+        usage: 모서리 반경 — 작은 컨트롤(태그·xsmall 버튼·툴팁). 같은 크기 단계의 컴포넌트는 같은 반경을 쓴다(SHAPE-001).
+      radius-small2:
+        usage: 모서리 반경 — 작은 컨트롤(태그·xsmall 버튼·툴팁). 같은 크기 단계의 컴포넌트는 같은 반경을 쓴다(SHAPE-001).
+      radius-small3:
+        usage: 모서리 반경 — 작은 컨트롤(태그·xsmall 버튼·툴팁). 같은 크기 단계의 컴포넌트는 같은 반경을 쓴다(SHAPE-001).
+      radius-medium1:
+        usage: 모서리 반경 — 버튼·입력 필드·셀렉트. 같은 크기 단계의 컴포넌트는 같은 반경을 쓴다(SHAPE-001).
+      radius-medium2:
+        usage: 모서리 반경 — 버튼·입력 필드·셀렉트. 같은 크기 단계의 컴포넌트는 같은 반경을 쓴다(SHAPE-001).
+      radius-medium3:
+        usage: 모서리 반경 — 버튼·입력 필드·셀렉트. 같은 크기 단계의 컴포넌트는 같은 반경을 쓴다(SHAPE-001).
+      radius-medium4:
+        usage: 모서리 반경 — 버튼·입력 필드·셀렉트. 같은 크기 단계의 컴포넌트는 같은 반경을 쓴다(SHAPE-001).
+      radius-large1:
+        usage: 모서리 반경 — 카드·패널. 같은 크기 단계의 컴포넌트는 같은 반경을 쓴다(SHAPE-001).
+      radius-large2:
+        usage: 모서리 반경 — 카드·패널. 같은 크기 단계의 컴포넌트는 같은 반경을 쓴다(SHAPE-001).
+      radius-xlarge1:
+        usage: 모서리 반경 — 모달·바텀시트. 같은 크기 단계의 컴포넌트는 같은 반경을 쓴다(SHAPE-001).
+      radius-xlarge2:
+        usage: 모서리 반경 — 모달·바텀시트. 같은 크기 단계의 컴포넌트는 같은 반경을 쓴다(SHAPE-001).
+      radius-max:
+        usage: 모서리 반경 — 알약 모양(태그·토글 트랙). 같은 크기 단계의 컴포넌트는 같은 반경을 쓴다(SHAPE-001).
+  shadow:
+    tokens:
+      shadow-1:
+        usage: 가장 낮은 띄움 — 작은 카드·칩 테두리 대신. 그림자 값을 애니메이션하지 않는다(MOTION-012).
+      shadow-2:
+        usage: 셀렉트·드롭다운 목록. 그림자 값을 애니메이션하지 않는다(MOTION-012).
+      shadow-3:
+        usage: 툴팁·팝오버·패널. 그림자 값을 애니메이션하지 않는다(MOTION-012).
+      shadow-4:
+        usage: 모달. 그림자 값을 애니메이션하지 않는다(MOTION-012).
+  layoutSpacing:
+    note: 페이지 레이아웃 간격과 카드 여백. 기본 값은 1024px 미만 기준이다. PC 값은 같은 이름에 -pc 를 붙인 토큰이고, bundle.css 는 값 없이 var() 로 바꿔 끼우기만 한다.
+    tokens:
+      gap-layout-header-breadcrumb:
+        usage: 페이지 레이아웃 간격 — header → breadcrumb. 1024px 이상에서는 gap-layout-header-breadcrumb-pc 값으로 바뀐다.
+      gap-layout-left-contents:
+        usage: 페이지 레이아웃 간격 — left-contents. 1024px 이상에서는 gap-layout-left-contents-pc 값으로 바뀐다.
+      gap-layout-contents-right:
+        usage: 페이지 레이아웃 간격 — contents-right. 1024px 이상에서는 gap-layout-contents-right-pc 값으로 바뀐다.
+      gap-layout-h1-h2:
+        usage: 페이지 레이아웃 간격 — h1 → h2. 1024px 이상에서는 gap-layout-h1-h2-pc 값으로 바뀐다.
+      gap-layout-h2-h2:
+        usage: 페이지 레이아웃 간격 — h2 → h2. 1024px 이상에서는 gap-layout-h2-h2-pc 값으로 바뀐다.
+      gap-layout-h2-h3:
+        usage: 페이지 레이아웃 간격 — h2 → h3. 1024px 이상에서는 gap-layout-h2-h3-pc 값으로 바뀐다.
+      gap-layout-h3-h3:
+        usage: 페이지 레이아웃 간격 — h3 → h3. 1024px 이상에서는 gap-layout-h3-h3-pc 값으로 바뀐다.
+      gap-layout-h3-h4:
+        usage: 페이지 레이아웃 간격 — h3 → h4. 1024px 이상에서는 gap-layout-h3-h4-pc 값으로 바뀐다.
+      gap-layout-h4-h4:
+        usage: 페이지 레이아웃 간격 — h4 → h4. 1024px 이상에서는 gap-layout-h4-h4-pc 값으로 바뀐다.
+      gap-layout-h4-h5:
+        usage: 페이지 레이아웃 간격 — h4 → h5. 1024px 이상에서는 gap-layout-h4-h5-pc 값으로 바뀐다.
+      gap-layout-h5-h5:
+        usage: 페이지 레이아웃 간격 — h5 → h5. 1024px 이상에서는 gap-layout-h5-h5-pc 값으로 바뀐다.
+      gap-layout-title-body-small:
+        usage: 페이지 레이아웃 간격 — title-body-small. 1024px 이상에서는 gap-layout-title-body-small-pc 값으로 바뀐다.
+      gap-layout-title-body-medium:
+        usage: 페이지 레이아웃 간격 — title-body-medium. 1024px 이상에서는 gap-layout-title-body-medium-pc 값으로 바뀐다.
+      gap-layout-title-body-large:
+        usage: 페이지 레이아웃 간격 — title-body-large. 1024px 이상에서는 gap-layout-title-body-large-pc 값으로 바뀐다.
+      gap-layout-breadcrumb-h1:
+        usage: 페이지 레이아웃 간격 — breadcrumb-h1. 1024px 이상에서는 gap-layout-breadcrumb-h1-pc 값으로 바뀐다.
+      gap-layout-contents-footer:
+        usage: 페이지 레이아웃 간격 — contents-footer. 1024px 이상에서는 gap-layout-contents-footer-pc 값으로 바뀐다.
+      gap-layout-text-text-large:
+        usage: 페이지 레이아웃 간격 — text-text-large. 1024px 이상에서는 gap-layout-text-text-large-pc 값으로 바뀐다.
+      gap-layout-text-text-medium:
+        usage: 페이지 레이아웃 간격 — text-text-medium. 1024px 이상에서는 gap-layout-text-text-medium-pc 값으로 바뀐다.
+      gap-layout-text-text-small:
+        usage: 페이지 레이아웃 간격 — text-text-small. 1024px 이상에서는 gap-layout-text-text-small-pc 값으로 바뀐다.
+      gap-layout-image-text-small:
+        usage: 페이지 레이아웃 간격 — image-text-small. 1024px 이상에서는 gap-layout-image-text-small-pc 값으로 바뀐다.
+      gap-layout-image-text-medium:
+        usage: 페이지 레이아웃 간격 — image-text-medium. 1024px 이상에서는 gap-layout-image-text-medium-pc 값으로 바뀐다.
+      gap-layout-image-text-large:
+        usage: 페이지 레이아웃 간격 — image-text-large. 1024px 이상에서는 gap-layout-image-text-large-pc 값으로 바뀐다.
+      padding-card-large:
+        usage: 카드 안쪽 여백 — large. 1024px 이상에서는 padding-card-large-pc 값으로 바뀐다.
+      padding-card-medium:
+        usage: 카드 안쪽 여백 — medium. 1024px 이상에서는 padding-card-medium-pc 값으로 바뀐다.
+      padding-card-small:
+        usage: 카드 안쪽 여백 — small. 1024px 이상에서는 padding-card-small-pc 값으로 바뀐다.
+      padding-card-xsmall:
+        usage: 카드 안쪽 여백 — xsmall. 1024px 이상에서는 padding-card-xsmall-pc 값으로 바뀐다.
+      gap-layout-header-breadcrumb-pc:
+        usage: gap-layout-header-breadcrumb 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-header-breadcrumb 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-left-contents-pc:
+        usage: gap-layout-left-contents 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-left-contents 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-contents-right-pc:
+        usage: gap-layout-contents-right 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-contents-right 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-h1-h2-pc:
+        usage: gap-layout-h1-h2 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-h1-h2 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-h2-h2-pc:
+        usage: gap-layout-h2-h2 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-h2-h2 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-h2-h3-pc:
+        usage: gap-layout-h2-h3 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-h2-h3 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-h3-h3-pc:
+        usage: gap-layout-h3-h3 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-h3-h3 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-h3-h4-pc:
+        usage: gap-layout-h3-h4 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-h3-h4 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-h4-h4-pc:
+        usage: gap-layout-h4-h4 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-h4-h4 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-h4-h5-pc:
+        usage: gap-layout-h4-h5 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-h4-h5 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-h5-h5-pc:
+        usage: gap-layout-h5-h5 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-h5-h5 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-title-body-small-pc:
+        usage: gap-layout-title-body-small 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-title-body-small 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-title-body-medium-pc:
+        usage: gap-layout-title-body-medium 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-title-body-medium 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-title-body-large-pc:
+        usage: gap-layout-title-body-large 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-title-body-large 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-breadcrumb-h1-pc:
+        usage: gap-layout-breadcrumb-h1 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-breadcrumb-h1 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-contents-footer-pc:
+        usage: gap-layout-contents-footer 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-contents-footer 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-text-text-large-pc:
+        usage: gap-layout-text-text-large 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-text-text-large 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-text-text-medium-pc:
+        usage: gap-layout-text-text-medium 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-text-text-medium 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-text-text-small-pc:
+        usage: gap-layout-text-text-small 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-text-text-small 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-image-text-small-pc:
+        usage: gap-layout-image-text-small 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-image-text-small 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-image-text-medium-pc:
+        usage: gap-layout-image-text-medium 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-image-text-medium 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      gap-layout-image-text-large-pc:
+        usage: gap-layout-image-text-large 의 PC(1024px 이상) 값. 직접 쓰지 않고 gap-layout-image-text-large 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      padding-card-large-pc:
+        usage: padding-card-large 의 PC(1024px 이상) 값. 직접 쓰지 않고 padding-card-large 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      padding-card-medium-pc:
+        usage: padding-card-medium 의 PC(1024px 이상) 값. 직접 쓰지 않고 padding-card-medium 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      padding-card-small-pc:
+        usage: padding-card-small 의 PC(1024px 이상) 값. 직접 쓰지 않고 padding-card-small 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      padding-card-xsmall-pc:
+        usage: padding-card-xsmall 의 PC(1024px 이상) 값. 직접 쓰지 않고 padding-card-xsmall 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+  fontSize:
+    note: 글자 크기. 기본 값은 1024px 미만 기준이다. PC 값은 같은 이름에 -pc 를 붙인 토큰이고, bundle.css 는 값 없이 var() 로 바꿔 끼우기만 한다.
+    tokens:
+      font-size-display-large:
+        usage: 글자 크기 — display-large. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032). 1024px 이상에서는 font-size-display-large-pc 값으로 바뀐다.
+      font-size-display-medium:
+        usage: 글자 크기 — display-medium. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032). 1024px 이상에서는 font-size-display-medium-pc 값으로 바뀐다.
+      font-size-display-small:
+        usage: 글자 크기 — display-small. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032). 1024px 이상에서는 font-size-display-small-pc 값으로 바뀐다.
+      font-size-body-large:
+        usage: 글자 크기 — body-large. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032).
+      font-size-body-medium:
+        usage: 글자 크기 — body-medium. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032).
+      font-size-body-small:
+        usage: 글자 크기 — body-small. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032).
+      font-size-body-xsmall:
+        usage: 글자 크기 — body-xsmall. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032).
+      font-size-label-large:
+        usage: 글자 크기 — label-large. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032).
+      font-size-label-medium:
+        usage: 글자 크기 — label-medium. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032).
+      font-size-label-small:
+        usage: 글자 크기 — label-small. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032).
+      font-size-label-xsmall:
+        usage: 글자 크기 — label-xsmall. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032).
+      font-size-heading-large:
+        usage: 글자 크기 — heading-large. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032). 1024px 이상에서는 font-size-heading-large-pc 값으로 바뀐다.
+      font-size-heading-medium:
+        usage: 글자 크기 — heading-medium. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032). 1024px 이상에서는 font-size-heading-medium-pc 값으로 바뀐다.
+      font-size-heading-small:
+        usage: 글자 크기 — heading-small. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032).
+      font-size-heading-xsmall:
+        usage: 글자 크기 — heading-xsmall. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032).
+      font-size-heading-xxsmall:
+        usage: 글자 크기 — heading-xxsmall. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032).
+      font-size-heading-xlarge:
+        usage: 글자 크기 — heading-xlarge. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032). 1024px 이상에서는 font-size-heading-xlarge-pc 값으로 바뀐다.
+      font-size-navigation-title-medium:
+        usage: 글자 크기 — navigation-title-medium. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032). 1024px 이상에서는 font-size-navigation-title-medium-pc 값으로 바뀐다.
+      font-size-navigation-title-small:
+        usage: 글자 크기 — navigation-title-small. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032).
+      font-size-navigation-depth-medium-bold:
+        usage: 글자 크기 — navigation-depth-medium-bold. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032).
+      font-size-navigation-depth-medium:
+        usage: 글자 크기 — navigation-depth-medium. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032).
+      font-size-navigation-depth-small-bold:
+        usage: 글자 크기 — navigation-depth-small-bold. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032).
+      font-size-navigation-depth-small:
+        usage: 글자 크기 — navigation-depth-small. 수치를 직접 쓰지 않고 이 토큰을 쓴다(TYPO-032).
+      font-size-display-large-pc:
+        usage: font-size-display-large 의 PC(1024px 이상) 값. 직접 쓰지 않고 font-size-display-large 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      font-size-display-medium-pc:
+        usage: font-size-display-medium 의 PC(1024px 이상) 값. 직접 쓰지 않고 font-size-display-medium 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      font-size-display-small-pc:
+        usage: font-size-display-small 의 PC(1024px 이상) 값. 직접 쓰지 않고 font-size-display-small 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      font-size-heading-large-pc:
+        usage: font-size-heading-large 의 PC(1024px 이상) 값. 직접 쓰지 않고 font-size-heading-large 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      font-size-heading-medium-pc:
+        usage: font-size-heading-medium 의 PC(1024px 이상) 값. 직접 쓰지 않고 font-size-heading-medium 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      font-size-heading-xlarge-pc:
+        usage: font-size-heading-xlarge 의 PC(1024px 이상) 값. 직접 쓰지 않고 font-size-heading-xlarge 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+      font-size-navigation-title-medium-pc:
+        usage: font-size-navigation-title-medium 의 PC(1024px 이상) 값. 직접 쓰지 않고 font-size-navigation-title-medium 를 쓴다 — bundle.css 의 @media 가 바꿔 끼운다.
+  fontWeight:
+    tokens:
+      font-weight-regular:
+        usage: 본문·레이블 기본 굵기(400).
+      font-weight-bold:
+        usage: 제목·강조 굵기(700).
+  lineHeight:
+    tokens:
+      font-line-height-base:
+        usage: 본문 행간 1.5(TYPO-004).
+      font-line-height-none:
+        usage: 아이콘·한 줄 컨트롤 전용 행간 1.
+  size:
+    tokens:
+      size-height-1:
+        usage: 컨트롤 높이 — 아이콘 점.
+      size-height-2:
+        usage: 컨트롤 높이 — 작은 아이콘.
+      size-height-3:
+        usage: 컨트롤 높이 — 아이콘.
+      size-height-4:
+        usage: 컨트롤 높이 — 텍스트 버튼.
+      size-height-5:
+        usage: 컨트롤 높이 — xsmall 버튼(32px).
+      size-height-6:
+        usage: 컨트롤 높이 — small 버튼·아이콘 버튼(40px).
+      size-height-7:
+        usage: 컨트롤 높이 — medium 버튼·입력(48px).
+      size-height-8:
+        usage: 컨트롤 높이 — 기본 large 버튼·입력(56px).
+      size-height-9:
+        usage: 컨트롤 높이 — xlarge 버튼(64px).
+      size-height-10:
+        usage: 컨트롤 높이 — 큰 컨트롤(72px).
+      size-height-11:
+        usage: 컨트롤 높이 — 가장 큰 컨트롤(80px).
+      layout-content-max:
+        usage: 본문 콘텐츠 최대 너비 1200px(LAYOUT-007).
+      layout-screen-margin-small:
+        usage: 768px 미만 화면 좌우 여백 16px(LAYOUT-004).
+      layout-screen-margin-medium:
+        usage: 768px 이상 화면 좌우 여백 24px(LAYOUT-004).
+      layout-target-min:
+        usage: 포인터 대상 최소 크기 24×24px(LAYOUT-002, WCAG 2.5.8).
+      layout-in-page-navigation-width:
+        usage: 콘텐츠 내 탐색(목차) 고정 너비(LAYOUT-018).
+      layout-help-panel-width:
+        usage: 도움 패널(help-panel)을 펼쳤을 때의 고정 너비(PC) 390px.
+  borderWidth:
+    note: '테두리 두께. variable-* 는 선명한 화면 모드에서 굵어진다: 그 값은 *-high-contrast 토큰이고, bundle.css 는 값 없이 var() 로 바꿔 끼우기만 한다.'
+    tokens:
+      border-width-variable-regular:
+        usage: '테두리 두께 — 버튼·입력·선택 컨트롤 외곽선(variable: 모드에 따라 굵어짐). (COLOR-011) 선명한 화면 모드에서는 border-width-variable-regular-high-contrast 값으로 바뀐다.'
+      border-width-variable-medium:
+        usage: '테두리 두께 — 버튼·입력·선택 컨트롤 외곽선(variable: 모드에 따라 굵어짐). (COLOR-011) 선명한 화면 모드에서는 border-width-variable-medium-high-contrast 값으로 바뀐다.'
+      border-width-static-regular:
+        usage: '테두리 두께 — 장식 테두리(static: 모드와 무관). 선명한 화면 모드에서도 같다. (COLOR-011) 선명한 화면 모드에서는 border-width-static-regular-high-contrast 값으로 바뀐다.'
+      border-width-static-medium:
+        usage: '테두리 두께 — 장식 테두리(static: 모드와 무관). 선명한 화면 모드에서도 같다. (COLOR-011) 선명한 화면 모드에서는 border-width-static-medium-high-contrast 값으로 바뀐다.'
+      border-width-variable-regular-high-contrast:
+        usage: border-width-variable-regular 의 선명한 화면 모드 값. 직접 쓰지 않고 border-width-variable-regular 를 쓴다 — bundle.css 가 [data-theme="high-contrast"] 에서 바꿔 끼운다.
+      border-width-variable-medium-high-contrast:
+        usage: border-width-variable-medium 의 선명한 화면 모드 값. 직접 쓰지 않고 border-width-variable-medium 를 쓴다 — bundle.css 가 [data-theme="high-contrast"] 에서 바꿔 끼운다.
+      border-width-static-regular-high-contrast:
+        usage: border-width-static-regular 의 선명한 화면 모드 값. 직접 쓰지 않고 border-width-static-regular 를 쓴다 — bundle.css 가 [data-theme="high-contrast"] 에서 바꿔 끼운다.
+      border-width-static-medium-high-contrast:
+        usage: border-width-static-medium 의 선명한 화면 모드 값. 직접 쓰지 않고 border-width-static-medium 를 쓴다 — bundle.css 가 [data-theme="high-contrast"] 에서 바꿔 끼운다.
+  breakpoint:
+    tokens:
+      breakpoint-small:
+        usage: 작은 모바일 기준 360px. (RESP-004)
+      breakpoint-medium:
+        usage: 태블릿 768px — 스크린 마진이 24px로 바뀐다. (RESP-004)
+      breakpoint-large:
+        usage: PC 1024px — 글자·레이아웃 간격이 PC 값으로 바뀐다. (RESP-004)
+      breakpoint-xlarge:
+        usage: 넓은 PC 1280px. (RESP-004)
+  motion:
+    note: 움직임 시간과 이징. 움직임 줄이기 설정(prefers-reduced-motion)에서는 컴포넌트가 전환을 끈다(MOTION-004). 그림자·레이아웃 값을 애니메이션하지 않는다(MOTION-012).
+    tokens:
+      motion-duration-instant:
+        usage: 단순 상태 피드백(눌림·체크 표시) 100ms (MOTION-011).
+      motion-duration-fast:
+        usage: 색·테두리 바뀜, 작은 전환. 큰 전환의 하한 200ms (MOTION-011).
+      motion-duration-base:
+        usage: 패널·시트처럼 큰 전환의 상한 300ms (MOTION-011).
+      motion-duration-slow:
+        usage: KRDS 기본 전환 0.4s 와 맞춘 값. 큰 요소에만 쓴다.
+      motion-duration-max:
+        usage: 전환 시간의 상한 500ms. 이보다 길게 움직이지 않는다 (MOTION-011).
+      motion-easing-standard:
+        usage: 제자리에서 바뀌는 전환(ease-in-out). KRDS 기본 이징.
+      motion-easing-enter:
+        usage: 들어오는 요소(ease-out) — 빠르게 시작해 천천히 멈춘다.
+      motion-easing-exit:
+        usage: 나가는 요소(ease-in) — 천천히 시작해 빠르게 사라진다.
+      motion-easing-linear:
+        usage: 일정한 속도. 스피너 회전처럼 반복되는 움직임에만.
+      motion-easing-emphasized:
+        usage: KRDS 컴포넌트 강조 전환 곡선 (0.4s 와 함께 쓴다).
+type:
+  groups:
+  - name: Display
+    family: family-base
+    styles:
+    - name: display-large
+      weight: bold
+      sample: 한눈에 보는 오늘의 작업
+    - name: display-medium
+      weight: bold
+      sample: 한눈에 보는 오늘의 작업
+    - name: display-small
+      weight: bold
+      sample: 한눈에 보는 오늘의 작업
+  - name: Heading
+    family: family-base
+    styles:
+    - name: heading-large
+      weight: bold
+      sample: 프로젝트 설정 안내
+    - name: heading-medium
+      weight: bold
+      sample: 프로젝트 설정 안내
+    - name: heading-small
+      weight: bold
+      sample: 프로젝트 설정 안내
+    - name: heading-xsmall
+      weight: bold
+      sample: 프로젝트 설정 안내
+    - name: heading-xxsmall
+      weight: bold
+      sample: 프로젝트 설정 안내
+    - name: heading-xlarge
+      weight: bold
+      sample: 프로젝트 설정 안내
+  - name: Body
+    family: family-base
+    styles:
+    - name: body-large
+      weight: regular
+      sample: 신청서를 제출하면 3일 안에 결과를 알려 드립니다.
+    - name: body-medium
+      weight: regular
+      sample: 신청서를 제출하면 3일 안에 결과를 알려 드립니다.
+    - name: body-small
+      weight: regular
+      sample: 신청서를 제출하면 3일 안에 결과를 알려 드립니다.
+    - name: body-xsmall
+      weight: regular
+      sample: 신청서를 제출하면 3일 안에 결과를 알려 드립니다.
+  - name: Label
+    family: family-base
+    styles:
+    - name: label-large
+      weight: regular
+      sample: 신청서 제출
+    - name: label-medium
+      weight: regular
+      sample: 신청서 제출
+    - name: label-small
+      weight: regular
+      sample: 신청서 제출
+    - name: label-xsmall
+      weight: regular
+      sample: 신청서 제출
+  - name: Navigation
+    family: family-base
+    styles:
+    - name: navigation-title-medium
+      weight: bold
+      sample: 전체 메뉴
+    - name: navigation-title-small
+      weight: bold
+      sample: 전체 메뉴
+    - name: navigation-depth-medium-bold
+      weight: bold
+      sample: 전체 메뉴
+    - name: navigation-depth-medium
+      weight: regular
+      sample: 전체 메뉴
+    - name: navigation-depth-small-bold
+      weight: bold
+      sample: 전체 메뉴
+    - name: navigation-depth-small
+      weight: regular
+      sample: 전체 메뉴

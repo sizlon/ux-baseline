@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema/locale-pack.schema.json",
+  "lang": "ja",
+  "name": "日本語",
+  "font_family": ["Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "sans-serif"],
+  "bundled_font": null,
+  "line_height": null,
+  "word_break": "normal",
+  "direction": "ltr",
+  "notes": "Noto Sans JP 는 함께 넣지 않았다 — 사이트가 따로 불러오지 않으면 시스템 일본어 글꼴로 보인다. keep-all 을 쓰지 않는다(띄어쓰기가 없어 줄이 끊기지 않는다)."
+}

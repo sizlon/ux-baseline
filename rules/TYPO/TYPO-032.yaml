@@ -23,6 +23,9 @@ automation:
   - tool: stylelint
     rule: declaration-property-unit-disallowed-list
     method: line-height px 금지
+  - tool: stylelint
+    rule: ux-baseline/token-family
+    method: font-size·font-weight·line-height·font-family 에 각 계열 토큰(--font-size-* 등)만 허용
   note: 인라인 style과 JS로 넣는 값은 stylelint 범위 밖(4단계 보완).
 rationale: 글자 크기 토큰은 rem 기반이고 PC(1024px 이상)에서 반응형 값으로 바뀐다. 직접 쓴 px 값은 브라우저 글자 크기 설정과 반응형 단계를 따르지 않는다.
 sources:

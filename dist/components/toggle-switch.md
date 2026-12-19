@@ -87,6 +87,9 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   border-color: var(--color-element-primary);
   transform: translateX(var(--space-scale-8));
 }
+.toggle-switch__input:checked + .toggle-switch__track .toggle-switch__thumb:dir(rtl) {
+  transform: translateX(calc(var(--space-scale-8) * -1));
+}
 .toggle-switch__input:focus-visible + .toggle-switch__track {
   outline: var(--space-scale-2) solid var(--color-border-primary);
   outline-offset: var(--space-scale-1);

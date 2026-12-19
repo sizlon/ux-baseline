@@ -1,71 +1,75 @@
-# 도입 안내 — `ux-baseline`
+**English** | [한국어](adoption.ko.md)
 
-ux-baseline 의 확정 룰을 다른 웹프로젝트에 적용하는 방법. 사람과 AI 코딩 에이전트가 같은 검사 결과를 보고 고치는 것을 전제로 한다.
+# Adoption guide — `ux-baseline`
 
-## 1. 설치
+How to apply ux-baseline's confirmed rules to another web project. It assumes that people and AI coding agents look at the same check results and fix them.
+
+## 1. Install
 
 ```sh
-npm i -D github:ngenieer/ux-baseline#v0.2.1
-npx playwright-core install chromium     # 브라우저 검사용. 이미 있는 Chromium 을 쓰려면 CHROMIUM_PATH 환경 변수
+npm i -D github:sizlon/ux-baseline#v0.2.1
+npx playwright-core install chromium     # for browser checks. To use an existing Chromium, set CHROMIUM_PATH
 npx ux-baseline init
 ```
 
-- CI 에서도 같은 명령으로 설치한다. 네트워크 제한으로 GitHub 에서 받지 못하면 릴리스의 `.tgz` 를 내려받아 `npm i -D ./ux-baseline-<버전>.tgz` 로 설치한다.
-- 버전은 태그로 고정한다(`#v0.2.1`). 올릴 때는 [CHANGELOG.md](../CHANGELOG.md) 를 먼저 본다.
+- Install with the same commands in CI. If network restrictions prevent downloading from GitHub, download the release `.tgz` and install it with `npm i -D ./ux-baseline-<version>.tgz`.
+- Pin the version with a tag (`#v0.2.1`). Read [CHANGELOG.md](../CHANGELOG.md) before upgrading.
 
-## AI 에게 웹페이지를 만들게 하기
+## Having an AI build web pages
 
-설치(1)를 한 번 해 두면, 그다음은 평소처럼 시키면 된다.
+After installing once (step 1), just ask as usual.
 
-1. **지침은 자동으로 읽힌다.** `init` 이 만든 `AGENTS.md`(ux-baseline 구역)·`CLAUDE.md`(`@AGENTS.md`)·`.claude/skills/ux-baseline/` 를 코딩 AI(Claude Code, Codex, Cursor 등)가 작업 시작 때 읽는다. 지침에는 "UI 를 바꾸면 `npx ux-baseline check` 를 돌리고 오류 0 이 될 때까지 고친 뒤 결과를 보고한다"가 들어 있다.
-2. **요청에 적으면 좋은 것**
-   - 무슨 화면이고 누가 쓰는지. 공공 서비스면 그렇다고 적는다(KRDS 기반 룰이 적용된다).
-   - 빈 결과·오류·로딩·확인 대화상자 같은 **상태**도 만들라고 적는다 — 위반이 가장 많이 나오는 곳이다. 상태는 `ux-baseline.config.json` 의 `states` 에 등록해 함께 검사하게 한다.
-   - 마지막 `check` 결과 줄을 그대로 보여 달라고 적는다.
+1. **The instructions are read automatically.** Coding AIs (Claude Code, Codex, Cursor, …) read the `AGENTS.md` (ux-baseline section), `CLAUDE.md` (`@AGENTS.md`) and `.claude/skills/ux-baseline/` created by `init` when they start. The instructions say: "when you change the UI, run `npx ux-baseline check`, fix until there are 0 errors, then report the result".
+2. **What to put in the request**
+   - What the screen is and who uses it. If it is a public service, say so (KRDS-based rules apply).
+   - Ask for **states** too: empty results, errors, loading, confirmation dialogs — that is where most violations appear. Register the states in `states` of `ux-baseline.config.json` so they are checked as well.
+   - Ask to be shown the last line of the `check` output as is.
 
-   예:
-   > 구청 누리집 공지사항 목록 페이지를 만들어 줘. 검색·표·페이지 이동이 있고, 검색 결과 없음·오류 화면도 만들어 줘. 상태는 states 에 등록하고, 끝나면 `npx ux-baseline check` 마지막 결과 줄을 그대로 보여 줘.
-3. **확인은 사람이 검사기로 한다.** AI 의 "지켰다"는 검증이 아니다. 직접 `npx ux-baseline check` 를 돌려 맨 위 줄(`오류 N / 경고 M`)을 본다. 오류가 있으면 보고서 전체를 AI 에게 붙여 넣고 고치게 한다 — 보고서에 어긴 룰 문장과 상세 파일 위치가 있어 바로 고칠 수 있다.
-4. **한계**
-   - 자동 검사가 모든 룰을 보지는 않는다. 문구가 알기 쉬운지, 감각 특성만으로 대상을 가리키지 않는지 같은 룰은 사람이 확인한다(시험 3 에서 검사 통과 뒤에도 이런 위반이 남았다 — trials/README.md).
-   - 검사 명령을 돌릴 수 없는 채팅 화면에서 시키면 검사 → 고침 단계가 빠진다. 프로젝트 폴더에서 일하는 코딩 AI 를 쓴다.
+   Example:
+   > Build the notice list page of a district office website. It has search, a table and pagination; also build the no-results and error screens. Register the states in states, and when done show the last line of `npx ux-baseline check` as is.
+3. **People verify with the checker.** The AI's "I followed the rules" is not verification. Run `npx ux-baseline check` yourself and read the top line (`errors N / warnings M`). If there are errors, paste the whole report to the AI and have it fix them — the report includes the violated rule's statement and the location of the detailed file, so it can be fixed directly.
+4. **Limitations**
+   - Automated checks do not see every rule. Rules such as whether wording is easy to understand, or whether something is referred to only by sensory characteristics, are checked by people (in trial 3 such violations remained after the checks passed — trials/README.md).
+   - In a chat window that cannot run the check command, the check → fix step is skipped. Use a coding AI that works in the project folder.
 
-## 2. `init` 이 만드는 것
+## 2. What `init` creates
 
-| 파일 | 성격 | 내용 |
+| File | Kind | Contents |
 |---|---|---|
-| `ux-baseline.config.json` | 프로젝트가 고친다 | 검사할 `html`·`css` glob, 제외할 `ignore`, 개발 서버 `urls`, 상태 재현 `states`, 토큰 위치 `cssDir`, 설치 버전 |
-| `stylelint.config.mjs` | 프로젝트가 고친다 | `extends: ["ux-baseline/stylelint"]` + `ignoreFiles`. 이미 있으면 건드리지 않는다 |
-| `.htmlvalidate.json` | 프로젝트가 고친다 | 플러그인 `ux-baseline/html-validate` + 프리셋 `ux-baseline:recommended`. 이미 있으면 건드리지 않는다 |
-| `vendor/ux-baseline/tokens.css`, `base.css` | 관리 파일 | 디자인 토큰(CSS 변수)과 기본 스타일. `update` 가 다시 쓴다 |
-| `AGENTS.md` 의 `ux-baseline` 구역 | 관리 구역 | 검사→고침 루프 지침 + MUST 룰 요약. 구역 밖의 내용은 건드리지 않는다 |
-| `CLAUDE.md` | 한 줄 추가 | `@AGENTS.md` (Claude Code 가 AGENTS.md 를 읽게) — 없으면 만들고, 있으면 줄만 더한다 |
-| `.claude/skills/ux-baseline/` | 관리 파일 | Claude 스킬: 카테고리별 상세 룰, 컴포넌트 규격 56개 |
-| `package.json` | 스크립트 추가 | `"ux:check": "ux-baseline check"` |
+| `ux-baseline.config.json` | edited by the project | `html` · `css` globs to check, `ignore`, dev server `urls`, state reproduction `states`, token location `cssDir`, installed version |
+| `stylelint.config.mjs` | edited by the project | `extends: ["ux-baseline/stylelint"]` + `ignoreFiles`. Left untouched if it already exists |
+| `.htmlvalidate.json` | edited by the project | plugin `ux-baseline/html-validate` + preset `ux-baseline:recommended`. Left untouched if it already exists |
+| `vendor/ux-baseline/tokens.css`, `base.css` | managed file | design tokens (CSS variables) and base styles. Rewritten by `update` |
+| `vendor/ux-baseline/color-scheme.js` | managed file | stores the user's color-mode choice (light · dark · system). Rewritten by `update` |
+| `vendor/ux-baseline/fonts.css`, `fonts/pretendard/` | managed file | Korean font Pretendard (SIL OFL 1.1, distributed with LICENSE.txt). `update` replaces only `fonts/pretendard/` |
+| `ux-baseline` section of `AGENTS.md` | managed section | check → fix loop instructions + MUST rule summary. Content outside the section is left untouched |
+| `CLAUDE.md` | one line added | `@AGENTS.md` (so Claude Code reads AGENTS.md) — created if missing, otherwise only the line is added |
+| `.claude/skills/ux-baseline/` | managed file | Claude skill: detailed rules per category, 59 component specs |
+| `package.json` | script added | `"ux:check": "ux-baseline check"` |
 
-관리 파일·구역은 손으로 고치지 않는다. 룰이 프로젝트에 맞지 않으면 룰 저장소(ngenieer/ux-baseline)에 고칠 내용을 올린다.
+Do not edit managed files and sections by hand. If a rule does not fit the project, propose the change to the rule repository (sizlon/ux-baseline).
 
-페이지는 `tokens.css` → `base.css` → 프로젝트 CSS 순서로 불러온다. 번들러를 쓰면 `@import "ux-baseline/tokens.css";` 처럼 패키지에서 바로 가져와도 된다(그때는 `cssDir` 사본을 쓰지 않아도 된다).
+Load (`fonts.css` →) `tokens.css` → `base.css` → project CSS, in that order. Without `fonts.css` the page uses system fonts. The language is set by `<html lang>` and the writing direction by `<html dir>`. To change brand colors and fonts, see [theming.md](theming.md). With a bundler you can import straight from the package, e.g. `@import "ux-baseline/tokens.css";` (then the `cssDir` copy is not needed).
 
 ## 3. `check`
 
 ```sh
-npx ux-baseline check                       # 설정의 html·css 전체
-npx ux-baseline check src/pages/signup      # 디렉터리·파일만
-npx ux-baseline check --url http://localhost:5173/   # 개발 서버 페이지 (렌더된 DOM 에 html-validate 도 돌린다)
+npx ux-baseline check                       # all html · css in the config
+npx ux-baseline check src/pages/signup      # only a directory or file
+npx ux-baseline check --url http://localhost:5173/   # a dev server page (html-validate also runs on the rendered DOM)
 npx ux-baseline check --report ux-report.md --json ux-report.json
 ```
 
-| 검사 | 도구 | 대상 |
+| Check | Tool | Target |
 |---|---|---|
-| 토큰 외 값, 초점 표시 제거, 단위·서체 규칙 | stylelint + 자체 규칙 | CSS 파일 |
-| 대체 텍스트·레이블·랜드마크·체계 결정(날짜 표기, 필수 표시, 오류 요약, 대화상자 버튼 문구) | html-validate + 자체 규칙 | HTML 파일·렌더된 DOM |
-| WCAG 2.2 A·AA (색 대비 포함) | axe-core | Chromium 에서 연 페이지 |
-| 320px 가로 넘침, Tab 초점 표시, 대화상자 초점·Esc·초점 가둠, 탭 방향키, 펼침 Enter, 입력 중 이탈 확인(경고) | 자체 브라우저 검사 | Chromium 에서 연 페이지 |
-| 감각 표현 문구 후보(COPY-001, 경고), 1초 안에 끝난 처리의 진행 표시 깜빡임(STATE-002, 경고) | 자체 검사 | HTML·스크립트가 만든 문구, `states` 실행 중 |
+| non-token values, removed focus indicators, unit and font rules | stylelint + custom rules | CSS files |
+| alternative text, labels, landmarks, system decisions (date format, required marker, error summary, dialog button wording) | html-validate + custom rules | HTML files and rendered DOM |
+| WCAG 2.2 A · AA (including color contrast) | axe-core | pages opened in Chromium |
+| horizontal overflow at 320px, Tab focus visibility, dialog focus · Esc · focus trap, arrow keys in tabs, Enter on disclosures, leave-while-editing confirmation (warning) | custom browser checks | pages opened in Chromium |
+| sensory-wording candidates (COPY-001, warning), progress indicators flashing for work that finished within 1 second (STATE-002, warning) | custom checks | text in HTML or produced by scripts, while running `states` |
 
-### 스크립트로 바뀌는 상태 검사 (`states`)
-`check` 는 페이지를 처음 연 상태만 본다. 입력 오류·로딩·결과·오류 화면·열린 패널처럼 스크립트로 바뀌는 상태는 `ux-baseline.config.json` 의 `states` 에 재현 단계를 적으면 그 상태에서도 axe-core·320px·초점 검사를 한다(전체 검사일 때).
+### Checking script-driven states (`states`)
+`check` only sees the page as first opened. For states changed by scripts — input errors, loading, results, error screens, open panels — write reproduction steps in `states` of `ux-baseline.config.json`, and axe-core · 320px · focus checks also run in those states (in a full check).
 
 ```json
 "states": [
@@ -73,16 +77,16 @@ npx ux-baseline check --report ux-report.md --json ux-report.json
   { "page": "index.html", "name": "서비스 오류", "steps": [{ "check": "#demo-error" }, { "click": "#submit" }, { "waitFor": "#error-box" }] }
 ]
 ```
-`page` 에 쿼리·해시를 붙일 수 있다(`"index.html?demo=empty"`) — 시간·데이터에 따라 달라지는 상태는 페이지가 쿼리로 재현 모드를 받게 만들어 둔다.
-단계: `click`(선택자) · `fill`([선택자, 값]) · `check`(선택자) · `select`([선택자, 값]) · `press`(키) · `waitFor`(선택자가 보일 때까지) · `wait`(ms). 실행할 수 없는 단계는 오류(`state-step`)로 보고한다.
-상태를 재현하는 동안 진행 표시(`[role=progressbar]`·`progress`·`.spinner`, 다르면 설정 `progressSelector`)가 1초 미만으로 보였다 사라지면 STATE-002 경고를 낸다.
-AGENTS.md 지침이 AI 에이전트에게 상태를 더할 때 states 도 더하라고 한다.
+`page` may carry a query or hash (`"index.html?demo=empty"`) — for states that depend on time or data, make the page accept a reproduction mode through the query.
+Steps: `click` (selector) · `fill` ([selector, value]) · `check` (selector) · `select` ([selector, value]) · `press` (key) · `waitFor` (until the selector is visible) · `wait` (ms). A step that cannot run is reported as an error (`state-step`).
+While reproducing a state, a progress indicator (`[role=progressbar]` · `progress` · `.spinner`, or the `progressSelector` setting) that appears and disappears within 1 second produces a STATE-002 warning.
+The AGENTS.md instructions tell AI agents to add to `states` whenever they add a state.
 
-- 보고서는 위반을 룰 ID 로 묶고 룰 문장과 상세 파일 위치(`.claude/skills/ux-baseline/references/<CAT>.md`)를 붙인다. 오류 = MUST 근거, 경고 = SHOULD·MAY 근거.
-- 종료 코드: 오류가 있거나 Chromium 이 없어 브라우저 검사를 못 하면 1. `--no-browser` 는 정적 검사만 하고, 보고서에 그 사실을 적는다.
-- 자동 검사가 없는 룰(확정 룰의 일부)은 사람이 확인한다. 어떤 룰이 검사되는지는 패키지의 `lint/rule-map.yaml`(`configured: true`)에 있다.
+- The report groups violations by rule ID and attaches the rule statement and the location of the detailed file (`.claude/skills/ux-baseline/references/<CAT>.md`). Error = based on a MUST rule, warning = based on SHOULD · MAY.
+- Exit code: 1 if there are errors, or if browser checks could not run because Chromium is missing. `--no-browser` runs only the static checks and says so in the report.
+- Rules without an automated check (some confirmed rules) are checked by people. Which rules are checked is in the package's `lint/rule-map.yaml` (`configured: true`).
 
-### CI 예 (GitHub Actions)
+### CI example (GitHub Actions)
 ```yaml
 - run: npm ci
 - run: npx playwright-core install --with-deps chromium
@@ -92,14 +96,14 @@ AGENTS.md 지침이 AI 에이전트에게 상태를 더할 때 states 도 더하
 ## 4. `update`
 
 ```sh
-npm i -D github:ngenieer/ux-baseline#v<새 버전>
+npm i -D github:sizlon/ux-baseline#v<new version>
 npx ux-baseline update
 npx ux-baseline check
 ```
-토큰·기본 스타일·AGENTS.md 구역·스킬을 새 버전으로 바꾼다. `stylelint.config.mjs`·`.htmlvalidate.json`·`ux-baseline.config.json` 의 프로젝트 설정은 그대로 둔다.
+Replaces tokens, base styles, the AGENTS.md section and the skill with the new version. Project settings in `stylelint.config.mjs`, `.htmlvalidate.json` and `ux-baseline.config.json` stay as they are.
 
-## 5. 검사 설정 조정
+## 5. Adjusting the checks
 
-- 클래스 이름이 규격과 다르면 자체 규칙 옵션으로 바꾼다(예: `ux-baseline/sr-only-*` 의 `classNames`) — lint/README.md 의 표.
-- 외부 UI 키트 CSS 는 `ignoreFiles`·`ignore` 로 뺀다(CF-049).
-- 규칙을 끄는 것은 룰을 어기는 것이다. 오탐이면 룰 저장소에 알린다 — 시험에서 찾은 오탐은 검사기를 고쳐 왔다(trials/README.md).
+- If your class names differ from the specs, change them with the custom rule options (e.g. `classNames` of `ux-baseline/sr-only-*`) — see the table in lint/README.md.
+- Exclude external UI kit CSS with `ignoreFiles` · `ignore` (CF-049).
+- Turning a rule off means breaking the rule. If it is a false positive, report it to the rule repository — false positives found in the trials have been fixed in the checkers (trials/README.md).

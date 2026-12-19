@@ -54,6 +54,7 @@ ux-baseline 확정 룰. 자동 생성 파일이다.
 | LAYOUT-057 | SHOULD | 툴팁·맥락적 도움말·코치마크 팝오버는 모든 화면 너비에서 뷰포트 안에 전부 보이게 하고, 활성화 버튼과 안내 대상 본문 요소를 가리지 않는 방향으로 표시한다. |
 | LAYOUT-058 | SHOULD | 한 과업의 코치마크 팝오버 너비는 가장 긴 지시 사항 텍스트를 기준으로 정해 모든 단계에서 같게 한다. |
 | LAYOUT-059 | SHOULD | 페이지 단위 음성지원 버튼은 페이지 상단 또는 주요 제목(h1) 옆에, 영역 단위 음성지원 버튼은 해당 카드·소제목·약관 등 정보 단위의 제목 옆에 둔다. |
+| LAYOUT-060 | SHOULD | CSS에서 가로(인라인) 방향의 여백·안쪽 여백·테두리·위치·모서리·정렬은 left·right 물리 속성과 값 대신 inline-start·inline-end·start·end 논리 속성과 값으로 쓴다. |
 | LAYOUT-005 | MAY | 한 화면(같은 뷰포트 너비) 안에서는 레이아웃 그리드의 칼럼 수를 하나로 통일한다. |
 | LAYOUT-006 | MAY | 레이아웃 그리드의 거터(칼럼 사이 간격)를 칼럼 너비의 절반 이하로 둔다. |
 | LAYOUT-008 | MAY | 상세 정보 페이지는 본문을 탭으로 나누지 않고 한 화면에 이어서 제공하며, 주요 단락 이동은 콘텐츠 내 탐색으로 한다. |
@@ -1230,6 +1231,29 @@ ul ul, ol ol { padding-inline-start: 0; } /* 하위 목록이 상위와 같은 �
 <h1>전입신고 안내</h1>
 …
 <footer><button type="button" class="tts">이 페이지 듣기</button></footer>
+```
+
+## LAYOUT-060 가로 방향은 논리 속성으로
+
+- 강도: **SHOULD**
+- 룰: CSS에서 가로(인라인) 방향의 여백·안쪽 여백·테두리·위치·모서리·정렬은 left·right 물리 속성과 값 대신 inline-start·inline-end·start·end 논리 속성과 값으로 쓴다.
+- 측정 기준: 작성한 CSS에 (1) 이름에 left·right 가 들어간 속성(margin-left, padding-right, border-left, border-top-left-radius, scroll-margin-right 등)과 left·right 속성이 없고, (2) text-align·float·clear 의 값이 left·right 가 아니다. 대응: margin-inline-start·end, padding-inline-*, border-inline-*, inset-inline-start·end, border-start-start-radius 등, text-align: start·end, float: inline-start·inline-end.
+- 판정 방법: stylelint property-disallowed-list·declaration-property-value-disallowed-list 로 검사한다. dir="rtl" 화면 확인은 실제 브라우저에서 한다.
+- 자동 검사: partial (stylelint/property-disallowed-list, stylelint/declaration-property-value-disallowed-list)
+- 적용 대상: 작성한 CSS
+- 예외: 세로(블록) 방향의 top·bottom·margin-top 등은 대상이 아니다(가로쓰기에서 글자 방향과 무관).
+- 예외: 글자 방향과 무관하게 화면의 물리적인 한쪽에 고정해야 하는 요소(예: 지도 위 나침반)는 사유를 주석으로 남기고 lint 예외로 둔다.
+- 결정 CF-071: 표의 양적 데이터 셀은 text-align:end, 텍스트·명목 데이터 셀은 text-align:start 로 쓴다. 가로쓰기 LTR(한국어·영어) 화면에서 계산 결과는 오른쪽·왼쪽 정렬이라 TYPO-016 의 판정 기준(이미 'LTR 에서 end 포함')을 그대로 만족한다. RTL 화면에서의 숫자 열 정렬 방향은 이 결정이 정하지 않는다 — RTL 대응 범위가 최소 대응이라, 필요해지면 출처를 확인해 별도로 정한다.
+- 근거: 물리 속성은 글자 방향이 바뀌어도 같은 쪽에 남아, 아랍어·히브리어처럼 오른쪽에서 왼쪽으로 쓰는 언어(dir="rtl")에서 여백·테두리·정렬이 거꾸로 놓인다. 논리 속성은 글자 방향에 따라 실제 쪽이 정해지므로, 스타일시트를 한 벌만 두고 html 의 dir 만 바꿔 화면 배치가 뒤집힌다(W3C 국제화). 언어 팩(:lang·dir 전환)을 같은 컴포넌트 CSS 위에 얹으려면 필요하다.
+- 출처: W3C_I18N_HTML_DIR Quick answer; Using logical properties in CSS; CSS_LOGICAL_1 §1 Introduction; §4 Flow-Relative Box Model Properties; §4.2; §4.4
+
+좋은 예 — 논리 속성·값만 써서 dir="rtl" 에서 여백·테두리·정렬이 오른쪽으로 옮겨 간다.
+```css
+.card { margin-inline-start: var(--space-gap-3); border-inline-start: var(--border-width-static-regular) solid var(--color-border-gray); text-align: start; }
+```
+나쁜 예 — dir="rtl" 에서도 여백·테두리가 왼쪽에 남고 글이 왼쪽에 붙는다.
+```css
+.card { margin-left: var(--space-gap-3); border-left: var(--border-width-static-regular) solid var(--color-border-gray); text-align: left; }
 ```
 
 ## LAYOUT-005 칼럼 수 혼용 금지

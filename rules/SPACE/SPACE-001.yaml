@@ -18,6 +18,9 @@ automation:
   - tool: stylelint
     rule: scale-unlimited/declaration-strict-value
     method: 간격 속성에 var(--space-*)·0·auto만 허용
+  - tool: stylelint
+    rule: ux-baseline/token-family
+    method: margin·padding·gap·inset 에 간격 계열 토큰(--space-*·--gap-*·--padding-*·--layout-*)만 허용
   note: 인라인 style 속성과 JS로 넣는 값은 stylelint 범위 밖 — eslint 커스텀 규칙 또는 런타임 검사로 보완(4단계).
 rationale: 간격 값을 스케일 밖에서 고르면 화면마다 간격이 달라져 일관성이 깨진다.
 sources:

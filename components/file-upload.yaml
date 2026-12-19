@@ -1,6 +1,7 @@
 id: file-upload
 title: 파일 업로드
 status: confirmed
+kind: composite
 summary: 업무 처리에 꼭 필요한 서류·사진 파일을 폼과 함께 제출받을 때 쓴다.
 use_instead:
 - when: 파일이 없어도 업무를 처리할 수 있는 경우
@@ -39,6 +40,7 @@ anatomy:
   note: 허용 형식, 파일당 최대 크기와 단위, 최대 개수를 쓴다(FORM-059). input 의 aria-describedby 로 연결한다.
 - part: 드롭 영역
   class: file-upload__dropzone
+  kind: container
   element: div
   required: true
   note: 끌어다 놓기 안내 문구와 파일 선택 버튼을 담는다. 끌어다 놓기는 파일 선택 버튼의 대안일 뿐이다(A11Y-021).
@@ -55,10 +57,11 @@ anatomy:
     는 확장자 변형을 모두 담는 MIME 타입으로 쓴다(FORM-060).'
 - part: 파일 선택 버튼(보이는 모양)
   class: file-upload__button
+  kind: control
   element: span
   required: true
   note: aria-hidden="true". 입력이 초점을 받으면 이 요소에 초점 표시를 그린다(A11Y-016). 같은 화면의 제출 버튼보다 낮은 강조(윤곽선) 스타일이다(FORM-064). 높이
-    56px(size-height-8)(LAYOUT-002).
+    40px(size-height-6)(LAYOUT-002).
 - part: 개수
   class: file-upload__count
   element: p
@@ -73,6 +76,7 @@ anatomy:
   note: 다중 업로드는 ul/li, 단일 업로드는 file-item 하나를 p 대신 div 로 둔다(A11Y-007).
 - part: 파일 항목
   class: file-item
+  kind: container
   element: li
   required: true
   note: 하위 블록. 파일 이름·형식과 크기·상태·삭제 버튼을 담는다.
@@ -88,6 +92,7 @@ anatomy:
   note: '''[PDF, 1.2MB]'' 형식. 이름이 잘려도 이 부분은 줄이지 않는다.'
 - part: 삭제 버튼
   class: file-item__delete
+  kind: control
   element: button
   note: 텍스트 '삭제' 에 aria-describedby 로 파일 이름을 연결한다(A11Y-025). 높이 40px(size-height-6)(LAYOUT-002).
 - part: 항목 오류
@@ -141,7 +146,7 @@ css: |-
     align-items: center;
     gap: var(--space-gap-4);
     padding: var(--space-padding-8);
-    border: var(--space-scale-1) dashed var(--color-border-gray-dark);
+    border: var(--border-width-static-regular) dashed var(--color-border-gray-dark);
     border-radius: var(--radius-large1);
     background-color: var(--color-surface-gray-subtler);
     text-align: center;
@@ -172,10 +177,10 @@ css: |-
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-block-size: var(--size-height-8);
+    min-block-size: var(--size-height-6);
     padding-inline: var(--space-padding-7);
-    border: var(--space-scale-1) solid var(--color-button-secondary-border);
-    border-radius: var(--radius-medium3);
+    border: var(--border-width-variable-regular) solid var(--color-button-secondary-border);
+    border-radius: var(--radius-medium1);
     background-color: var(--color-button-secondary-fill);
     color: var(--color-text-primary);
     font-size: var(--font-size-label-medium);
@@ -211,7 +216,7 @@ css: |-
     align-items: center;
     gap: var(--space-gap-2) var(--space-gap-3);
     padding: var(--space-padding-4) var(--space-padding-6);
-    border: var(--space-scale-1) solid var(--color-border-gray-light);
+    border: var(--border-width-static-regular) solid var(--color-border-gray-light);
     border-radius: var(--radius-medium3);
   }
   .file-item--error {
@@ -236,7 +241,7 @@ css: |-
     min-block-size: var(--size-height-6);
     padding-inline: var(--space-padding-4);
     border: 0;
-    border-radius: var(--radius-medium3);
+    border-radius: var(--radius-medium1);
     background-color: var(--color-button-text-fill);
     color: var(--color-text-basic);
     font-size: var(--font-size-label-small);

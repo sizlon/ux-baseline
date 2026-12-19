@@ -145,9 +145,9 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   align-items: center;
   min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-6);
-  border-radius: var(--radius-medium3);
+  border-radius: var(--radius-medium1);
   background-color: var(--color-button-primary-fill);
-  color: var(--color-text-inverse-static);
+  color: var(--color-text-on-primary);
   font-size: var(--font-size-label-medium);
   font-weight: var(--font-weight-bold);
   text-decoration: none;
@@ -155,8 +155,8 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .structured-list__action {
   min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-4);
-  border: var(--border-width-static-regular) solid var(--color-button-tertiary-border);
-  border-radius: var(--radius-medium3);
+  border: var(--border-width-variable-regular) solid var(--color-button-tertiary-border);
+  border-radius: var(--radius-medium1);
   background-color: var(--color-button-tertiary-fill);
   color: var(--color-text-basic);
   font-size: var(--font-size-label-medium);

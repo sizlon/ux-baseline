@@ -96,6 +96,12 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .accordion__trigger[aria-expanded="true"]::after {
   transform: rotate(-135deg);
 }
+.accordion__trigger:dir(rtl)::after {
+  transform: rotate(-45deg);
+}
+.accordion__trigger[aria-expanded="true"]:dir(rtl)::after {
+  transform: rotate(135deg);
+}
 .accordion__panel {
   padding-block: var(--space-padding-6) var(--space-padding-8);
   padding-inline: var(--space-padding-7);

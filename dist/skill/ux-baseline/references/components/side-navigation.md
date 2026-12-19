@@ -58,7 +58,6 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   color: var(--color-text-bolder);
   font-size: var(--font-size-navigation-title-medium);
   font-weight: var(--font-weight-bold);
-  word-break: keep-all;
 }
 .side-navigation__item {
   border-block-end: var(--border-width-static-regular) solid var(--color-divider-gray-light);
@@ -69,7 +68,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   align-items: center;
   gap: var(--space-gap-3);
   inline-size: 100%;
-  min-block-size: var(--size-height-8);
+  min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-3);
   border: 0;
   background-color: var(--color-action-secondary);
@@ -89,6 +88,12 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 }
 .side-navigation__toggle[aria-expanded="true"]::after {
   transform: rotate(-135deg);
+}
+.side-navigation__toggle:dir(rtl)::after {
+  transform: rotate(-45deg);
+}
+.side-navigation__toggle[aria-expanded="true"]:dir(rtl)::after {
+  transform: rotate(135deg);
 }
 .side-navigation__toggle:hover,
 .side-navigation__link:hover {
@@ -112,7 +117,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   font-size: var(--font-size-navigation-depth-medium);
 }
 .side-navigation__link--top {
-  min-block-size: var(--size-height-8);
+  min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-3);
   border-radius: 0;
   font-size: var(--font-size-navigation-depth-medium-bold);

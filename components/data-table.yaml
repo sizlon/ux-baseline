@@ -1,6 +1,7 @@
 id: data-table
 title: 표
 status: confirmed
+kind: composite
 summary: 행과 열의 관계가 의미를 갖는 데이터(항목별 사용료·이용 단위·통계 등)를 비교해 읽게 할 때 쓴다.
 use_instead:
 - when: 요소를 격자로 배치하려는 레이아웃 목적

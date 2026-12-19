@@ -127,7 +127,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   gap: var(--space-gap-4);
   inline-size: 100%;
   padding: var(--padding-card-small);
-  border: var(--space-scale-1) solid var(--color-border-gray);
+  border: var(--border-width-static-regular) solid var(--color-border-gray);
   border-radius: var(--radius-large1);
   background-color: var(--color-surface-white);
   box-shadow: var(--shadow-2);
@@ -154,13 +154,16 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   block-size: var(--size-height-6);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-medium3);
+  border-radius: var(--radius-medium1);
   background-color: var(--color-button-tertiary-fill);
   color: var(--color-icon-gray);
   cursor: pointer;
 }
 .calendar__nav:hover {
   background-color: var(--color-button-tertiary-fill-hover);
+}
+.calendar__icon:dir(rtl) {
+  scale: -1 1;
 }
 .calendar__icon {
   inline-size: var(--space-scale-10);
@@ -182,7 +185,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   block-size: var(--size-height-6);
   min-inline-size: var(--size-height-6);
   padding: 0;
-  border-radius: var(--radius-medium3);
+  border-radius: var(--radius-medium1);
   color: var(--color-text-basic);
   font-size: var(--font-size-body-medium);
   text-align: center;
@@ -204,7 +207,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .calendar__day--range-start,
 .calendar__day--range-end {
   background-color: var(--color-button-primary-fill);
-  color: var(--color-text-inverse-static);
+  color: var(--color-text-on-primary);
   font-weight: var(--font-weight-bold);
 }
 .calendar__day--selected:hover,
@@ -265,8 +268,8 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .calendar__button {
   min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-6);
-  border: var(--space-scale-1) solid var(--color-button-tertiary-border);
-  border-radius: var(--radius-medium3);
+  border: var(--border-width-variable-regular) solid var(--color-button-tertiary-border);
+  border-radius: var(--radius-medium1);
   background-color: var(--color-button-tertiary-fill);
   color: var(--color-text-basic);
   font-size: var(--font-size-label-medium);
@@ -275,7 +278,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .calendar__button--primary {
   border-color: var(--color-button-primary-fill);
   background-color: var(--color-button-primary-fill);
-  color: var(--color-text-inverse-static);
+  color: var(--color-text-on-primary);
   font-weight: var(--font-weight-bold);
 }
 ```

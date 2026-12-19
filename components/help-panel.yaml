@@ -1,6 +1,7 @@
 id: help-panel
 title: 도움 패널
 status: confirmed
+kind: overlay
 summary: 양이 많거나 복잡한 과업 화면에서 본문 옆에 펼쳐 두고 화면 단위 도움말·관련 서비스를 보여 주는 패널이다.
 use_instead:
 - when: 한두 문장으로 끝나는 간단한 안내
@@ -37,6 +38,7 @@ anatomy:
   note: 펼침·접기 버튼을 감싼다(APG 아코디언 머리글과 같은 구조). 루트의 aria-labelledby 가 이 id 를 가리킨다.
 - part: 펼침·접기 버튼
   class: help-panel__toggle
+  kind: control
   element: button
   required: true
   note: 접근 가능한 이름 '도움말'(상태와 관계없이 같다), aria-expanded 로 펼침 상태, aria-controls 로 패널 본문을 가리킨다. 여닫는 버튼이 하나이므로 닫은 뒤 초점이
@@ -52,6 +54,7 @@ anatomy:
   note: 따라하기 패널을 함께 제공할 때만 둔다. role="tablist". 처음에는 '도움' 탭을 선택한다(NAV-060, COPY-041).
 - part: 탭
   class: help-panel__tab
+  kind: row
   element: button
   note: role="tab", aria-selected, aria-controls.
 - part: 탭 패널
@@ -74,6 +77,7 @@ anatomy:
     넣는다(NAV-013, NAV-012, CF-002).
 - part: 도움 아이콘 버튼
   class: help-panel__trigger
+  kind: control
   element: button
   note: 본문의 도움 대상 레이블·제목 바로 다음에 두고, 누르면 패널에 그 항목의 상세 도움말을 표시한다(LAYOUT-056).
 markup: |-
@@ -120,7 +124,7 @@ css: |-
   .help-panel {
     position: sticky;
     inset-block-start: 0;
-    inline-size: 24.375rem;
+    inline-size: var(--layout-help-panel-width);
     max-block-size: 100dvh;
     overflow-y: auto;
     padding: var(--space-padding-10);
@@ -150,6 +154,9 @@ css: |-
     font-size: var(--font-size-heading-small);
     font-weight: var(--font-weight-bold);
   }
+  .help-panel__toggle-icon:dir(rtl) {
+    scale: -1 1;
+  }
   .help-panel__toggle-icon {
     inline-size: var(--size-height-3);
     block-size: var(--size-height-3);
@@ -164,7 +171,7 @@ css: |-
     min-block-size: var(--size-height-5);
     padding-inline: var(--space-padding-4);
     border: var(--border-width-variable-regular) solid var(--color-button-tertiary-border);
-    border-radius: var(--radius-medium1);
+    border-radius: var(--radius-small1);
     background-color: var(--color-button-tertiary-fill);
     color: var(--color-text-basic);
     font-size: var(--font-size-label-small);
@@ -179,6 +186,7 @@ css: |-
   }
   .help-panel__tab[aria-selected="true"] {
     border-color: var(--color-border-primary);
+    /* stylelint-disable-next-line ux-baseline/token-family -- 강조 막대 4px: border-width 토큰에 4px 단계가 없고 선명한 화면에서도 두께가 같아야 한다 */
     border-block-end-width: var(--space-scale-3);
     color: var(--color-text-primary);
     font-weight: var(--font-weight-bold);
@@ -239,7 +247,7 @@ css: |-
     min-block-size: var(--size-height-5);
     padding: 0;
     border: 0;
-    border-radius: var(--radius-medium1);
+    border-radius: var(--radius-small1);
     background-color: transparent;
     color: var(--color-icon-gray);
     vertical-align: middle;
@@ -345,5 +353,6 @@ kit_differences:
 - KRDS 키트는 섹션 제목 안에 span.krds-btn 로 만든 가짜 도움말 아이콘을 둔다(초점·역할 없음) — 이 규격은 도움 대상 옆에 실제 button 을 둔다(LAYOUT-056, A11Y-025).
 - KRDS 키트 패널은 position fixed 로 본문 위에 겹친다 — 이 규격은 본문 옆에 나란히 두어 초점 받은 본문 요소를 가리지 않는다(LAYOUT-001).
 notes:
-- 패널 너비 24.375rem 은 KRDS 키트 PC 너비(39rem, 루트 62.5% 기준 390px)를 16px 루트로 옮긴 값이다.
+- 접기 꺾쇠는 패널이 놓인 쪽(inline-end)을 기준으로 한 방향 아이콘이다. 오른쪽에서 왼쪽으로 쓰는 문서(dir="rtl")에서는 :dir(rtl) 에서 좌우를 뒤집는다(scale — 열림·닫힘 회전과 함께 적용된다)(LAYOUT-060).
+- 패널 너비 24.375rem(토큰 layout-help-panel-width)은 KRDS 키트 PC 너비(39rem, 루트 62.5% 기준 390px)를 16px 루트로 옮긴 값이다.
 - markup 의 help-panel-layout 래퍼와 본문 예시는 패널과 본문을 나란히 놓는 배치를 보이기 위한 것이다. 따라하기 탭 패널 내용은 tutorial-panel 규격을 넣는다.

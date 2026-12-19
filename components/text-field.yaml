@@ -1,6 +1,7 @@
 id: text-field
 title: 텍스트 입력 필드
 status: confirmed
+kind: composite
 summary: 한 줄 텍스트(이름·이메일·전화번호·검색어 등)를 입력받을 때 쓴다.
 use_instead:
 - when: 여러 줄 텍스트가 예상되는 경우
@@ -34,6 +35,7 @@ anatomy:
   note: 형식 힌트는 플레이스홀더가 아니라 여기에 쓴다(FORM-017). 입력 박스의 aria-describedby 로 연결한다.
 - part: 입력 박스
   class: text-field__input
+  kind: control
   element: input
   required: true
   note: 본인 정보 필드는 autocomplete 값을 지정한다(FORM-001). 복사·붙여넣기를 막지 않는다(FORM-018).
@@ -70,10 +72,10 @@ css: |-
   }
   .text-field__input {
     inline-size: 100%;
-    min-block-size: var(--size-height-8);
+    min-block-size: var(--size-height-6);
     padding-inline: var(--space-padding-6);
-    border: var(--space-scale-1) solid var(--color-input-border);
-    border-radius: var(--radius-medium3);
+    border: var(--border-width-variable-regular) solid var(--color-input-border);
+    border-radius: var(--radius-medium1);
     background-color: var(--color-input-surface);
     color: var(--color-text-basic);
     font-size: var(--font-size-body-medium);

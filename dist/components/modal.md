@@ -50,7 +50,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-6);
   border: var(--border-width-variable-regular) solid var(--color-button-tertiary-border);
-  border-radius: var(--radius-medium3);
+  border-radius: var(--radius-medium1);
   background-color: var(--color-button-tertiary-fill);
   color: var(--color-text-basic);
   font-size: var(--font-size-label-medium);
@@ -94,7 +94,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   min-block-size: var(--size-height-6);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-medium3);
+  border-radius: var(--radius-medium1);
   background-color: transparent;
   color: var(--color-icon-gray);
 }
@@ -134,7 +134,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
   min-block-size: var(--size-height-6);
   padding-inline: var(--space-padding-6);
   border: var(--border-width-variable-regular) solid var(--color-button-tertiary-border);
-  border-radius: var(--radius-medium3);
+  border-radius: var(--radius-medium1);
   background-color: var(--color-button-tertiary-fill);
   color: var(--color-text-basic);
   font-size: var(--font-size-label-medium);
@@ -142,7 +142,7 @@ ux-baseline 컴포넌트 규격. 자동 생성 파일이다. 표준 마크업·C
 .modal__action--primary {
   border-color: var(--color-button-primary-fill);
   background-color: var(--color-button-primary-fill);
-  color: var(--color-text-basic-inverse);
+  color: var(--color-text-on-primary);
 }
 .modal__trigger:focus-visible,
 .modal__close:focus-visible,

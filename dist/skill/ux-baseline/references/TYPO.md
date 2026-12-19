@@ -90,7 +90,7 @@ ux-baseline 확정 룰. 자동 생성 파일이다.
 - 룰: font-size·font-family·font-weight·line-height 값은 타이포그래피 토큰(var(--font-size-*), var(--font-family-*), var(--font-weight-*), var(--font-line-height-*))에서만 고르고 CSS에 수치나 서체 이름을 직접 쓰지 않는다.
 - 측정 기준: 작성한 CSS에서 font-size·font-family·font-weight·line-height(및 font 단축 속성을 펼친 값)가 var(--font-*) 또는 키워드(inherit, initial, unset, revert)다. line-height에 px 단위가 0건이다. KRDS 키트 등 외부 CSS 파일은 검사 대상 파일에서 뺀다(stylelint 실행 대상·.stylelintignore, CF-049).
 - 판정 방법: stylelint scale-unlimited/declaration-strict-value(expandShorthand)와 unit-disallowed-list(line-height px)로 검사한다.
-- 자동 검사: partial (stylelint/scale-unlimited/declaration-strict-value, stylelint/declaration-property-unit-disallowed-list)
+- 자동 검사: partial (stylelint/scale-unlimited/declaration-strict-value, stylelint/declaration-property-unit-disallowed-list, stylelint/ux-baseline/token-family)
 - 적용 대상: 작성한 CSS (외부 키트 CSS 제외, CF-049)
 - 예외: 외부 라이브러리·KRDS 키트 원본 CSS(CF-049)
 - 예외: 아이콘 글꼴처럼 서체 자체가 콘텐츠인 경우의 font-family
@@ -329,13 +329,14 @@ body{font-family:"Pretendard GOV",sans-serif;font-size:1rem} /* 16px */
 - 판정 방법: 수동+스크립트: 열마다 데이터 유형(양적/명목/텍스트)을 사람이 표시하고, 스크립트로 해당 열 셀의 계산값 text-align을 확인한다.
 - 자동 검사: none
 - 적용 대상: table td
+- 결정 CF-071: 표의 양적 데이터 셀은 text-align:end, 텍스트·명목 데이터 셀은 text-align:start 로 쓴다. 가로쓰기 LTR(한국어·영어) 화면에서 계산 결과는 오른쪽·왼쪽 정렬이라 TYPO-016 의 판정 기준(이미 'LTR 에서 end 포함')을 그대로 만족한다. RTL 화면에서의 숫자 열 정렬 방향은 이 결정이 정하지 않는다 — RTL 대응 범위가 최소 대응이라, 필요해지면 출처를 확인해 별도로 정한다.
 - 근거: 숫자를 오른쪽 정렬하면 자릿수와 단위 기호(, % KB 등)가 같은 위치에 놓여 비교가 쉽고, 텍스트·명목 데이터는 왼쪽 정렬해야 일정한 위치에서 읽기를 시작할 수 있다(KRDS 표).
 - 출처: KRDS 컴포넌트 > 표 > 사용성 가이드라인 (가이드라인 PDF 2025.08 462·464~465쪽)
 
-좋은 예 — 양적 데이터는 오른쪽, 날짜(명목 데이터)는 왼쪽 정렬이다
+좋은 예 — 양적 데이터는 오른쪽(LTR 에서 end), 날짜(명목 데이터)는 왼쪽 정렬이다. 정렬 값은 논리 값으로 쓴다(LAYOUT-060)
 ```html
 <td class="num">1,234</td><td>2026. 10. 18.</td>
-<style>td.num{text-align:right}</style>
+<style>td.num{text-align:end}</style>
 ```
 나쁜 예 — 양적 데이터를 가운데 정렬해 자릿수 비교가 어렵다
 ```html
@@ -600,7 +601,7 @@ body{font-size:1.7rem}
 - 룰: 한국어 본문·제목 텍스트 블록에 word-break: keep-all을 지정해 한글을 어절(띄어쓰기) 단위로 줄바꿈한다.
 - 측정 기준: :lang(ko) 범위의 p, li, dd, h1~h6 요소의 계산값 word-break가 keep-all. KRDS 키트 CSS를 쓰는 프로젝트는 키트 CSS 파일을 불러오지 않은 상태로 렌더링한 계산값으로 판정한다 — 키트 CSS가 정한 값은 판정하지 않는다(CF-049).
 - 판정 방법: Playwright로 해당 요소의 getComputedStyle().wordBreak 를 수집한다.
-- 자동 검사: none
+- 자동 검사: partial (stylelint/ux-baseline/keep-all-lang-ko)
 - 적용 대상: :lang(ko) p, :lang(ko) li, :lang(ko) dd, :lang(ko) h1~h6
 - 결정 CF-049: TYPO-017·020을 유지한다. KRDS 키트를 쓰는 프로젝트는 키트 CSS를 검사 대상에서 빼고 프로젝트 CSS에만 적용한다: 선언을 보는 검사(stylelint — TYPO-020·COLOR-022·TYPO-032)는 키트 CSS 파일을 실행 대상(.stylelintignore)에서 빼고, 계산 스타일로 판정하는 검사(TYPO-017·TYPO-020)는 키트 CSS 파일을 불러오지 않은 상태로 페이지를 렌더링해 판정한다.
 - 결정 CF-052: AI-008: 사용자가 중단한 AI 응답 끝에 '생성 중단됨' 텍스트를 표시한다(MAY). AI-009: AI 결과마다 다시 생성 버튼을 두고 이전 결과를 다시 볼 수 있게 한다(MAY). 보존 방식(버전 탐색 또는 목록)은 둘 다 허용한다. COPY-029: 가로 배치 라디오·체크박스 레이블 길이 판정 기준은 '브레이크포인트 토큰 너비 360·768·1024·1280px(RESP-004)마다 한 줄'로 정한다(MAY). STATE-036: KRDS의 '인증 실패 반복'을 '같은 인증 절차에서 연속 2회 이상 실패'로 정한다(MAY). TYPO-017: 한국어 텍스트 블록의 기본 줄바꿈은 어절 단위(word-break: keep-all)로 정한다(MAY). TYPO-020: 한국어 본문에 word-break: break-all을 쓰지 않는다(MAY). 긴 URL·코드는 overflow-wrap: anywhere로 처리한다. TYPO-028: 본문 letter-spacing 기본값은 0이고 음수 값을 쓰지 않는다(MAY). TYPO-029: 0이 아닌 letter-spacing은 em 단위로 쓴다(MAY). KRDS 표의 px 자간은 글자 크기로 나눠 em으로 환산한다. 모두 강도 MAY로 두고, 근거는 UXB_SYSTEM_CHOICE(CF-052)로 표시한다.
@@ -684,7 +685,7 @@ p{text-wrap:balance}
 - 룰: word-break: auto-phrase를 쓸 때는 같은 규칙 블록에서 그 앞에 word-break: keep-all을 먼저 선언하고, 해당 요소의 lang이 ko로 판별되게 한다.
 - 측정 기준: word-break: auto-phrase 선언이 있는 모든 규칙 블록에서 그 앞에 word-break: keep-all 선언이 있고, 적용 요소 또는 조상 요소의 lang 속성이 ko(또는 ko-로 시작)다.
 - 판정 방법: stylelint 커스텀(선언 순서) + DOM 검사(:lang(ko) 일치 여부).
-- 자동 검사: none
+- 자동 검사: partial (stylelint/ux-baseline/keep-all-lang-ko)
 - 적용 대상: word-break: auto-phrase 를 쓰는 요소
 - 근거: auto-phrase는 실험 기능이라 미지원 브라우저는 선언을 무시하므로 앞의 keep-all이 폴백이 된다. 지원 브라우저도 content language를 모르면 normal(음절 단위)로 동작해 keep-all보다 나빠지므로 lang 지정이 전제다.
 - 출처: CSS_TEXT_4 word-break: auto-phrase; MDN_BCD css.properties.word-break.auto-phrase
